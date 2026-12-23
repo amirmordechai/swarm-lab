@@ -4,7 +4,7 @@
 
 We scaled autonomous CUDA coding agents (`pi` + `Gemini 4 Neon`) from **1 serial agent** to **150 agents across 20 adaptive waves** on NVIDIA **SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line NVFP4 fused decoder layer) on a single **`g4-standard-96`** VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — cutting kernel latency from **19.5527 ms → 0.9844 ms (19.86×, Sub-1ms)**.
 
-![Live 2-Agent Architecture Loop](docs/assets/04_architecture_loop.gif)
+![150-Agent × 20-Wave Replay](docs/assets/03_swarm_150_waves.gif)
 
 ---
 
@@ -30,7 +30,7 @@ We scaled autonomous CUDA coding agents (`pi` + `Gemini 4 Neon`) from **1 serial
 └── docs/                         # GitHub Pages interactive blog + assets + 8 clickable run reports
 ```
 
-![150-Agent × 20-Wave Replay](docs/assets/05_swarm_150_waves.gif)
+![Live 2-Agent Architecture Loop](docs/assets/05_architecture_loop.gif)
 
 ---
 
