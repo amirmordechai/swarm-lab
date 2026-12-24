@@ -15,6 +15,10 @@
   .lead { font-size:16px; color:#334155; max-width:960px; margin:0 0 24px; }
   .intro-box { background:#ffffff; border:1px solid var(--line); border-left:4px solid var(--indigo); border-radius:14px; padding:18px 22px; margin:0 0 22px; color:#334155; font-size:15px; line-height:1.62; box-shadow:0 4px 16px rgba(15,23,42,0.03); }
   .intro-box p { margin:0 0 10px; }
+  .link-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .link-pill { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:#f8fafc; border:1px solid #cbd5e1; color:#1e293b; text-decoration:none; font-size:12.5px; font-weight:700; }
+  .link-pill:hover { background:#eef2ff; border-color:#818cf8; color:#3730a3; }
+  .watch-note { font-size:13.5px; color:#334155; background:#f8fafc; border-left:3px solid #2563eb; border-radius:0 8px 8px 0; padding:9px 14px; margin:0 0 12px; line-height:1.5; }
   .section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 28px; margin-bottom:22px; box-shadow:0 4px 18px rgba(15,23,42,0.04); }
   .sec-num { font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:var(--indigo); margin-bottom:4px; }
   h2 { margin:0 0 14px; font-size:21px; letter-spacing:-0.3px; }
@@ -132,9 +136,15 @@
   <h1>One Research Agent vs. 150: When Agent Swarms Scale — and When They Collapse</h1>
   <div class="subtitle">Breaking Sub-1ms (19.86×) on SOL-ExecBench (RTX PRO 6000)</div>
   <div class="intro-box">
-    <p style="margin-bottom:0;">
+    <p>
       Autonomous research swarms are accelerating toward real scientific breakthroughs and abundance in 2027, measured on verifiable arenas like <b>GPU MODE</b>, <b>Highload.fun</b>, the <b>SAIR Mathematics Distillation Challenge</b>, <b>Optimization Arena</b>, and <b>NVIDIA SOL-ExecBench</b>. We chose <b>NVIDIA SOL-ExecBench</b> for its real production GPU kernels and ~25s deterministic verification — scaling <code>pi</code> + <code>Gemini 4 Neon</code> from 1 research agent to 150 agents across 20 adaptive waves to cut kernel latency from <b>19.5527 ms → 0.9844 ms (19.86×)</b>.
     </p>
+    <div class="link-strip">
+      <a class="link-pill" href="https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200" target="_blank">↗ NVIDIA SOL-ExecBench Kernel #206 Leaderboard</a>
+      <a class="link-pill" href="https://github.com/amirmordechai/swarm-lab-sol-execbench" target="_blank">↗ GitHub Repo</a>
+      <a class="link-pill" href="https://github.com/amirmordechai/swarm-lab-sol-execbench/tree/main/examples" target="_blank">↗ Reproducible Experiments</a>
+      <a class="link-pill" href="https://github.com/amirmordechai/swarm-lab-sol-execbench/blob/main/benchmarks/README.md" target="_blank">↗ Adapt to Other Benchmarks</a>
+    </div>
   </div>
 
   <!-- ================= SECTION 1: MULTI-AGENT TOPOLOGIES ================= -->
@@ -395,6 +405,9 @@
         <span>SPEND <b id="cc-usd">$0</b></span>
         <span>ELAPSED <b id="cc-time">0m</b></span>
       </div>
+    </div>
+    <div class="watch-note">
+      <b>What to watch:</b> Track the accumulating message &amp; verified-kernel counter on the right-hand <b>Shared Message Board</b>, red <b>×</b> rings where our unseen hidden <code>seed=999</code> anti-cheat gate catches precision/reward-hacking failures, and the <b>Speedup Progression</b> curve crossing the <code>1.00 ms</code> barrier in Wave 14 (<code>19.86×</code>).
     </div>
     <canvas class="ed-canvas" id="cc-canvas" width="1120" height="620"></canvas>
     <div class="viz-ctrl">
@@ -4231,6 +4244,26 @@ if (urlParams.has('only')) {
     document.querySelectorAll('.viz-ctrl, #arch-play, .rep-btn').forEach(el => el.style.display = 'none');
     if (targetId === 'sec-matrix') {
       document.querySelectorAll('#sec-matrix th:last-child, #sec-matrix td:last-child').forEach(el => el.style.display = 'none');
+    }
+  }
+  if (urlParams.get('bare') === '1') {
+    document.body.style.background = '#ffffff';
+    wrap.style.padding = '8px';
+    const tgt = document.getElementById(targetId);
+    if (tgt) {
+      tgt.style.border = 'none';
+      tgt.style.boxShadow = 'none';
+      tgt.style.padding = '4px';
+      tgt.style.background = '#ffffff';
+    }
+    document.querySelectorAll('.sec-num, #' + targetId + ' > h2, #' + targetId + ' > .muted, .watch-note').forEach(el => el.style.display = 'none');
+    if (targetId === 'sec-arch') {
+      document.querySelectorAll('#sec-arch .viz-top').forEach(el => el.style.display = 'none');
+    }
+    if (targetId === 'sec-command') {
+      document.querySelectorAll('#sec-command .viz-title').forEach(el => el.style.display = 'none');
+      const vt = document.querySelector('#sec-command .viz-top');
+      if (vt) { vt.style.justifyContent = 'center'; vt.style.borderBottom = 'none'; vt.style.padding = '2px 0 8px'; vt.style.marginBottom = '4px'; }
     }
   }
 }

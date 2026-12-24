@@ -31,7 +31,7 @@ We scaled autonomous research agents (`pi` + `Gemini 4 Neon`) from **1 serial ag
 └── docs/                         # GitHub Pages interactive blog + assets + 8 clickable run reports
 ```
 
-![Live 2-Agent Architecture Loop](docs/assets/05_architecture_loop.gif)
+![Live 2-Agent Architecture Loop](docs/assets/04_architecture_loop.gif)
 
 ---
 
