@@ -1,0 +1,25 @@
+# Thin layer on top of NVIDIA's official sol-execbench:latest image.
+# Adds Google Antigravity CLI (`agy`) + google-genai + datasets
+# so Google Antigravity research agents run directly alongside the GPU + sol-execbench CLI
+# using unattended GCE ADC authentication (`AGY_ADC_AUTH=true`).
+FROM sol-execbench:latest
+
+USER root
+
+RUN apt-get update -y && apt-get install -y curl ca-certificates git jq && rm -rf /var/lib/apt/lists/*
+
+# Install Google Antigravity CLI (`agy`) native Linux binary into /usr/local/bin
+RUN curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --dir /usr/local/bin && \
+    chmod +x /usr/local/bin/agy && \
+    /usr/local/bin/agy --version
+
+# Add google-genai (for Wave Director + LLM Kernel Referee + naive 1-shot) and datasets (SOL-ExecBench download)
+RUN uv pip install --python /venv/bin/python google-genai datasets pyyaml
+
+# Fix fbtriton==3.7.1 packaging bug: driver.py looks for launch.h in backends/nvidia/,
+# whereas the wheel installs it in triton/runtime/launch.h.
+RUN ln -sf /venv/lib/python3.12/site-packages/triton/runtime/launch.h \
+           /venv/lib/python3.12/site-packages/triton/backends/nvidia/launch.h
+
+USER root
+WORKDIR /workspace

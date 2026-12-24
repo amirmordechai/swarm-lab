@@ -1,11 +1,26 @@
 # One Research Agent vs. 150: When Agent Swarms Scale — and When They Collapse
-### Breaking Sub-1ms (19.86×) on SOL-ExecBench (RTX PRO 6000)
+### Breaking 0.78 ms (25.23×) on SOL-ExecBench (RTX PRO 6000)
 
-> **Interactive Report & Traces:** Open [`docs/index.html`](docs/index.html) locally (or view all 8 per-experiment reports in [`docs/reports/`](docs/reports/)) · **Target Benchmark:** [NVIDIA SOL-ExecBench Kernel #206](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200)
+> **Interactive Report & Traces:** Open [`docs/index.html`](docs/index.html) locally (or view all 7 per-experiment reports in [`docs/reports/`](docs/reports/)) · **Target Benchmark:** [NVIDIA SOL-ExecBench Kernel #206](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200)
 
-We scaled autonomous research agents (`pi` + `Gemini 4 Neon`) from **1 serial agent** to **150 agents across 20 adaptive waves** on NVIDIA **SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line NVFP4 fused decoder layer) on a single **`g4-standard-96`** VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — cutting kernel latency from **19.5527 ms → 0.9844 ms (19.86×, Sub-1ms)**.
+We scaled autonomous research agents (**Google Antigravity CLI (`agy`)** + **`Gemini 4 Neon`**) from **1 solo agent** to **150 agents across 15 adaptive waves** on NVIDIA **SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line Qwen3-14B NVFP4 fused decoder layer) on a **`g4-standard-96`** VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — cutting kernel latency from **19.5749 ms → 0.7759 ms (25.23×)**.
 
-![150-Agent × 20-Wave Replay](docs/assets/03_swarm_150_waves.gif)
+![150-Agent × 15-Wave Replay](docs/assets/03_swarm_150_waves.gif)
+
+---
+
+## Key Results (Lower Runtime is Better ↓)
+
+| Experiment | Structure | Best Runtime | Speedup | Verified / Evals |
+| :--- | :--- | :---: | :---: | :---: |
+| **PyTorch Baseline** | Reference implementation | `19.57 ms` | `1.00×` | `16/16` |
+| **Exp 5 (Collapse)** | 10 Agents × 30m (1 Flat Wave) | `1.70 ms` | `11.52×` | `1 / 32` |
+| **Exp 3 (Fleet)** | 3 Independent × 60m | `1.34 ms` | `14.62×` | `6 / 25` |
+| **Exp 4 (Swarm)** | 3 Shared Message Board × 60m | `1.18 ms` | `16.61×` | `15 / 28` |
+| **Exp 2 (Solo)** | 1 Long Agent × 180m | `1.04 ms` | `18.90×` | `16 / 30` |
+| **Exp 6 (100 Waves)** | 100 Agents — 10 Waves × 10 | `0.91 ms` | `21.42×` | `122 / 184` |
+| **Exp 7B (150 Deep)** | +50 Agents — 10 Waves × 5 | `0.91 ms` | `21.53×` | `163 / 231` |
+| **Exp 7A ★ (150 Wide)** | **+50 Agents — 5 Waves × 10** | **`0.78 ms`** | **`25.23×`** | **`176 / 248`** |
 
 ---
 
@@ -14,21 +29,20 @@ We scaled autonomous research agents (`pi` + `Gemini 4 Neon`) from **1 serial ag
 ```text
 .
 ├── core/                         # Benchmark-agnostic swarm engine
-│   ├── run_agent.py              # Single pi + Gemini 4 Neon coding agent harness
+│   ├── run_agent.py              # Single agy/pi + Gemini 4 Neon research agent harness
 │   ├── run_multi.py              # Parallel multi-agent / adaptive wave runner + Shared Message Board
 │   ├── wave_director.py          # 1× Gemini 4 Neon Wave Director (adaptive lane planner)
 │   ├── plot_curve.py             # Interactive HTML learning-curve + trace report generator
 │   └── prompts/                  # Generic swarm prompts (base, anti-plateau, shared board)
 ├── benchmarks/                   # Pluggable benchmark adapters
 │   ├── README.md                 # Guide: how to adapt swarm_lab to GPU MODE, Highload.fun, SAIR, etc.
-│   └── sol_execbench/            # NVIDIA SOL-ExecBench adapter (Dockerfile, VM bootstrap, eval_kernel.py, prompts)
+│   └── sol_execbench/            # NVIDIA SOL-ExecBench adapter (Dockerfile.swarm_agy, VM bootstrap, eval_kernel.py, prompts)
 ├── examples/                     # Ready-to-run scripts & winning solution from our study
-│   ├── README.md                 # Step-by-step commands to reproduce Exps 1–7B
-│   ├── run_exp1_2_3_4_serial_and_3agent.sh
-│   ├── run_exp6_100agents_10waves.sh
-│   ├── run_exp7_150agents_deep_vs_wide.sh
-│   └── winning_solution/         # Verified 19.86× (0.9844 ms) kernel w14_a117 (2,947 lines CUDA/C++)
-└── docs/                         # GitHub Pages interactive blog + assets + 8 clickable run reports
+│   ├── README.md                 # Step-by-step commands to reproduce all 7 agy experiments
+│   ├── run_exp_vm1_solo_fleet_swarm_and_wide150.sh
+│   ├── run_exp_vm2_flat_100waves_and_deep150.sh
+│   └── winning_solution/         # Verified 0.7759 ms (25.23×) kernel w15_a149 (4,479 lines pure CUDA/cuBLASLt64)
+└── docs/                         # Interactive blog + assets + 7 clickable run reports
 ```
 
 ![Live 2-Agent Architecture Loop](docs/assets/04_architecture_loop.gif)
@@ -37,8 +51,8 @@ We scaled autonomous research agents (`pi` + `Gemini 4 Neon`) from **1 serial ag
 
 ## Quickstart
 
-1. **Set up the NVIDIA SOL-ExecBench container & dataset:** see [`benchmarks/sol_execbench/README.md`](benchmarks/sol_execbench/README.md)
-2. **Verify our `19.86×` (`0.9844 ms`) kernel or reproduce our experiments:** see [`examples/README.md`](examples/README.md)
+1. **Set up the NVIDIA SOL-ExecBench + `agy` container & dataset:** see [`benchmarks/sol_execbench/README.md`](benchmarks/sol_execbench/README.md)
+2. **Verify our `0.7759 ms` (`25.23×`) kernel or reproduce our experiments:** see [`examples/README.md`](examples/README.md)
 3. **Adapt `swarm_lab` to another autoresearch benchmark (GPU MODE, Highload.fun, SAIR, Optimization Arena):** see [`benchmarks/README.md`](benchmarks/README.md)
 
 ---

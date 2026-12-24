@@ -60,6 +60,10 @@ def _find_all_sessions(run_dir: Path) -> dict[str, Path]:
     out: dict[str, Path] = {}
     for d in sorted(run_dir.glob("*_sessions")):
         aid = d.name.removesuffix("_sessions")
+        agy_tr = d / "agy_transcript.jsonl"
+        if agy_tr.exists():
+            out[aid] = agy_tr
+            continue
         files = sorted(d.glob("*.jsonl"))
         if files:
             out[aid] = files[-1]
@@ -96,10 +100,89 @@ def _trim_thought(raw: str, max_chars: int = 285) -> tuple[str, str]:
     return heading, body
 
 
+def _parse_agy_iterations(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Parse Antigravity CLI (`agy`) transcript.jsonl or stream-json round_*.jsonl into unified iterations."""
+    from datetime import datetime
+
+    iters: list[dict[str, Any]] = [{"num": 1, "label": "v1", "first_think": "", "tool_calls": 0, "events": []}]
+    t0: float | None = None
+
+    def _rel_m(iso_ts: str | None) -> float:
+        nonlocal t0
+        if not iso_ts:
+            return 0.0
+        try:
+            dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            return 0.0
+        if t0 is None:
+            t0 = dt
+        return max(0.0, (dt - t0) / 60.0)
+
+    for rec in records:
+        rtype = rec.get("type", "")
+        rel_m = _rel_m(rec.get("created_at"))
+        if rtype == "USER_INPUT":
+            txt = str(rec.get("content", "")).strip()
+            if txt:
+                iters[-1]["events"].append({"kind": "user", "rel_m": rel_m, "text": txt})
+        elif rtype == "PLANNER_RESPONSE":
+            txt = str(rec.get("content", "") or "").strip()
+            if txt:
+                if not iters[-1]["first_think"]:
+                    iters[-1]["first_think"] = txt
+                iters[-1]["events"].append({"kind": "thinking", "rel_m": rel_m, "text": txt})
+            closed_iter = False
+            for tc in (rec.get("tool_calls") or []):
+                name = tc.get("name", "tool")
+                args = tc.get("args") or {}
+                cmd = args.get("CommandLine") or args.get("command") or json.dumps(args, indent=2)
+                iters[-1]["tool_calls"] += 1
+                iters[-1]["events"].append({"kind": "toolCall", "rel_m": rel_m, "name": name, "args": str(cmd)})
+                if "eval_kernel.py" in str(cmd):
+                    lbl = str(cmd).split("--label")[-1].strip().splitlines()[0].strip("\"' ") if "--label" in str(cmd) else f"v{iters[-1]['num']}"
+                    iters[-1]["label"] = lbl
+                    closed_iter = True
+            if closed_iter:
+                iters[-1]["_expect_eval_result"] = True
+        elif rtype in ("GENERIC", "TOOL_RESULT"):
+            txt = str(rec.get("content", "") or "")
+            is_eval = "=== EVAL STEP #" in txt
+            iters[-1]["events"].append({"kind": "toolResult", "rel_m": rel_m, "name": "tool", "text": txt, "is_eval": is_eval})
+            if is_eval or iters[-1].pop("_expect_eval_result", False):
+                iters.append({"num": len(iters) + 1, "label": f"v{len(iters)+1} / wrap-up", "first_think": "", "tool_calls": 0, "events": []})
+        elif rec.get("event") == "step_update":
+            su = rec.get("step_update") or {}
+            st = su.get("step_type", "")
+            if st == "agent_response" and su.get("text_delta"):
+                txt = str(su["text_delta"]).strip()
+                if txt and not iters[-1]["first_think"]:
+                    iters[-1]["first_think"] = txt
+                if txt:
+                    iters[-1]["events"].append({"kind": "text", "rel_m": 0.0, "text": txt})
+            elif st == "tool" and su.get("state") == "DONE":
+                ti = su.get("tool_info") or {}
+                tname = ti.get("name") or su.get("tool_name") or "tool"
+                params = ti.get("parameters") or {}
+                cmd = params.get("CommandLine") or params.get("command") or json.dumps(params, indent=2)
+                out = str(ti.get("output") or "")
+                iters[-1]["tool_calls"] += 1
+                iters[-1]["events"].append({"kind": "toolCall", "rel_m": 0.0, "name": tname, "args": str(cmd)})
+                is_eval = "=== EVAL STEP #" in out or "eval_kernel.py" in str(cmd)
+                iters[-1]["events"].append({"kind": "toolResult", "rel_m": 0.0, "name": tname, "text": out, "is_eval": is_eval})
+                if is_eval:
+                    if "--label" in str(cmd):
+                        iters[-1]["label"] = str(cmd).split("--label")[-1].strip().splitlines()[0].strip("\"' ")
+                    iters.append({"num": len(iters) + 1, "label": f"v{len(iters)+1} / wrap-up", "first_think": "", "tool_calls": 0, "events": []})
+    return [it for it in iters if it["events"]]
+
+
 def _parse_session_iterations(session_jsonl: Path | None) -> list[dict[str, Any]]:
     if not session_jsonl or not session_jsonl.exists():
         return []
     records = [json.loads(l) for l in session_jsonl.read_text(encoding="utf-8", errors="ignore").splitlines() if l.strip()]
+    if records and (records[0].get("type") in ("USER_INPUT", "PLANNER_RESPONSE") or "event" in records[0]):
+        return _parse_agy_iterations(records)
     iters: list[dict[str, Any]] = [{"num": 1, "label": "v1", "first_think": "", "tool_calls": 0, "events": []}]
     t0: int | None = None
 

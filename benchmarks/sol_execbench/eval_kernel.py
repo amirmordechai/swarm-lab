@@ -292,12 +292,24 @@ def _live_pi_cost_usd(session_dir_str: str) -> float:
         return 0.0
     total = 0.0
     for jf in sdir.glob("*.jsonl"):
+        if jf.name.startswith("agy_transcript"):
+            continue
         for line in jf.read_text(encoding="utf-8", errors="ignore").splitlines():
             if not line.strip():
                 continue
             try:
                 rec = json.loads(line)
             except json.JSONDecodeError:
+                continue
+            if rec.get("event") == "step_update":
+                su = rec.get("step_update") or {}
+                usage = su.get("usage")
+                if isinstance(usage, dict) and su.get("state") == "DONE":
+                    total += (
+                        (int(usage.get("input_tokens", 0) or 0) * NEON_IN_PER_1M)
+                        + (int(usage.get("cache_read_tokens", 0) or 0) * NEON_CACHED_PER_1M)
+                        + (int(usage.get("output_tokens", 0) or 0) * NEON_OUT_PER_1M)
+                    ) / 1_000_000.0
                 continue
             msg = rec.get("message") if isinstance(rec, dict) else None
             if not isinstance(msg, dict) or msg.get("role") != "assistant":

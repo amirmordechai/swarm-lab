@@ -30,4 +30,5 @@ Every evaluation acquires the GPU lock cleanly, runs all 16 official workloads (
 ## Core Workflow
 1. Read `{RUN_DIR}/experiments.md` first to see the PyTorch baseline latency and any prior attempts.
 2. Profile or diagnose the actual hardware bottleneck (memory bandwidth vs. tensor-core compute vs. launch overhead vs. intermediate HBM round-trips).
-3. Keep your best verified kernel safe in `{RUN_DIR}/best_solution/` so failed experiments never lose progress.
+3. Before each `eval_kernel.py` submission, write a concise 2-sentence `PLAN:` note explaining the bottleneck you diagnosed and the specific optimization you are testing.
+4. Keep your best verified kernel safe in `{RUN_DIR}/best_solution/` so failed experiments never lose progress.
