@@ -1,7 +1,7 @@
 # One Research Agent vs. 150: When Agent Swarms Scale — and When They Collapse
 ### Breaking Sub-1ms (19.86×) on SOL-ExecBench (RTX PRO 6000)
 
-> **Interactive Report:** [https://amirmordechai.github.io/swarm-lab-sol-execbench/](https://amirmordechai.github.io/swarm-lab-sol-execbench/) (source in [`docs/index.html`](docs/index.html))
+> **Interactive Report & Traces:** Open [`docs/index.html`](docs/index.html) locally (or view all 8 per-experiment reports in [`docs/reports/`](docs/reports/)) · **Target Benchmark:** [NVIDIA SOL-ExecBench Kernel #206](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200)
 
 We scaled autonomous research agents (`pi` + `Gemini 4 Neon`) from **1 serial agent** to **150 agents across 20 adaptive waves** on NVIDIA **SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line NVFP4 fused decoder layer) on a single **`g4-standard-96`** VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — cutting kernel latency from **19.5527 ms → 0.9844 ms (19.86×, Sub-1ms)**.
 
