@@ -29,7 +29,18 @@ LANE_COLORS = {
 }
 
 
-def _find_winning_code(run_dir: Path) -> tuple[str, str]:
+def _find_winning_code(run_dir: Path, best_rec: dict[str, Any] | None = None) -> tuple[str, str]:
+    if best_rec is not None:
+        aid = str(best_rec.get("agent_id") or "")
+        st = int(best_rec.get("step") or 0)
+        for cand in [
+            *sorted((run_dir / f"{aid}_best").glob(f"step_{st:02d}_*")),
+            *sorted((run_dir / f"{aid}_best").glob(f"step_{st}_*")),
+            *sorted((run_dir / "best_solution").glob(f"step_{st:02d}_{aid}_*")),
+            *sorted((run_dir / "best_solution").glob(f"step_{st}_{aid}_*")),
+        ]:
+            if cand.is_file():
+                return cand.name, cand.read_text(encoding="utf-8", errors="ignore")
     best_dir = run_dir / "best_solution"
     if best_dir.exists():
         py_files = sorted(best_dir.glob("step_*.py"))
@@ -515,6 +526,16 @@ def build_report(run_dir: Path, out_html: Path, title: str | None = None) -> Non
         raise SystemExit(f"No attempts in {attempts_path}")
 
     baseline = json.loads((run_dir / "baseline.json").read_text(encoding="utf-8")) if (run_dir / "baseline.json").exists() else {}
+    expected_total = int(baseline.get("total") or 0)
+    if expected_total > 0:
+        for a in attempts:
+            if a.get("status") == "PASS" and (
+                int(a.get("passed") or 0) != expected_total or int(a.get("total") or 0) != expected_total
+            ):
+                a["status"] = "FAIL"
+                a["speedup"] = 0.0
+                a["is_new_best"] = False
+                a["error"] = f"[PARTIAL_ABORT] Only {a.get('passed')}/{a.get('total')} workloads completed (expected {expected_total})"
     summaries = [json.loads(sf.read_text(encoding="utf-8")) for sf in sorted(run_dir.glob("*_summary.json"))]
     naive_meta = _load_naive_meta(run_dir)
     session_files = _find_all_sessions(run_dir)
@@ -683,7 +704,12 @@ def build_report(run_dir: Path, out_html: Path, title: str | None = None) -> Non
     scoreboard_html = ""
     thought_curve_html = _build_thought_curve_html(agent_pts, sessions_by_agent, base_ms, is_multi)
     traces_html = _build_traces_html(session_files, sessions_by_agent)
-    win_fname, win_code = _find_winning_code(run_dir)
+    best_pass_rec = max(
+        (p for p in agent_pts if p.get("status") == "PASS"),
+        key=lambda x: float(x.get("speedup", 0.0)),
+        default=None,
+    )
+    win_fname, win_code = _find_winning_code(run_dir, best_pass_rec)
     win_lines = len(win_code.splitlines()) if win_code else 0
 
     page_title = html.escape(title or f"Experiment Report — {prob_name}")
