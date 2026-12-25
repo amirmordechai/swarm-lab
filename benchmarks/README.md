@@ -8,7 +8,7 @@
 
 | Benchmark | Folder | Target Metric | Verification Gate |
 | :--- | :--- | :--- | :--- |
-| **NVIDIA SOL-ExecBench** | [`benchmarks/sol_execbench/`](sol_execbench/) | Kernel runtime (`ms`, lower is better) & speedup (`×` over PyTorch reference) | 16 public workload shapes + unseen hidden `seed=999` + independent LLM Kernel Referee |
+| **NVIDIA SOL-ExecBench** | [`benchmarks/sol_execbench/`](sol_execbench/) | Kernel runtime (`ms`, lower is better) & speedup (`×` over PyTorch reference) | All 16/16 public workload shapes + unseen hidden `seed=999` + independent LLM Kernel Referee |
 
 ---
 
@@ -21,17 +21,19 @@ Write a CLI script invoked by each research agent via bash (e.g. `python3 /opt/s
 
 Your evaluator should:
 1. **Serialize hardware access** if measuring latency/throughput (e.g., `fcntl.flock` per GPU or pinned CPU cores so parallel agents compile/think simultaneously while benchmarking one candidate at a time).
-2. **Run anti-cheat / generalization checks** (hidden test inputs/seeds, static checks, or an independent LLM Referee) *before* awarding a score.
+2. **Enforce full workload completion & anti-cheat checks** (verify `passed == expected_total` and `exit_code == 0`, plus hidden test inputs/seeds and an independent LLM Referee) *before* awarding a score.
 3. **Append one JSON record to `attempts.jsonl`** and print a clean summary to stdout so the agent and Wave Director can parse it:
 
 ```json
 {
-  "step": 245,
-  "agent_id": "w15_a149",
+  "step": 246,
+  "agent_id": "w15_a147",
   "status": "PASS",
-  "speedup": 25.23,
-  "geomean_ms": 0.7759,
-  "label": "v3 pure-cuBLASLt64 + METH_FASTCALL + fused-NVFP4 FlashGQA",
+  "passed": 16,
+  "total": 16,
+  "speedup": 21.94,
+  "geomean_ms": 0.8921,
+  "label": "v2 1-launch 0spill persistent-320t S1 + inline graph-tbl",
   "hidden_seed_ok": true
 }
 ```
@@ -41,7 +43,7 @@ When `status == "PASS"` beats a threshold or sets a new record, copy the verifie
 ### 2. Domain Prompts (`prompts/`)
 Add a `prompts/` folder with:
 - `base.md` — task specification, exact evaluator command, hardware specs, and rules against reward hacking.
-- `lane_*.md` — 3–5 distinct research-angle starting prompts (e.g., for Highload.fun: SIMD/AVX-512, mmap+SWAR, multi-threaded partitioning; for SAIR: Lean 4 tactic search, magma counterexample SAT solver, algebraic rewrite rules).
+- `lane_*.md` — 3–5 distinct research-angle starting prompts.
 
 ### 3. Execution Environment (`Dockerfile` or Setup Script)
 Provide a `Dockerfile` (or VM setup script) that installs your benchmark's toolchain/verifier alongside:

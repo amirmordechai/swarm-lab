@@ -59,13 +59,14 @@
   .v-wbtn { background:#f8fafc; color:#475569; border:1px solid #cbd5e1; border-radius:6px; padding:4px 8px; font-size:11px; font-family:ui-monospace,monospace; font-weight:700; cursor:pointer; }
   .v-wbtn.act { background:#16a34a; color:#fff; border-color:#16a34a; }
 
-  /* Insights — Titles Only */
+  /* Insights */
   .ins-titles { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   .ins-tcard { border:1px solid var(--line); border-top:4px solid var(--indigo); border-radius:13px; padding:18px 18px; background:linear-gradient(180deg,#fbfcff,#ffffff); }
   .ins-tcard.c2 { border-top-color:#2563eb; }
   .ins-tcard.c3 { border-top-color:#16a34a; }
   .ins-k { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:var(--muted); margin-bottom:6px; }
   .ins-h { font-size:16px; font-weight:800; color:var(--ink); line-height:1.35; margin:0; }
+  .ins-note { margin-top:14px; font-size:13px; color:#475569; background:#f8fafc; border-left:3px solid #94a3b8; border-radius:0 8px 8px 0; padding:10px 14px; line-height:1.55; }
 
   /* Thought-to-Action Cards */
   svg { width:100%; height:auto; display:block; }
@@ -127,10 +128,10 @@
 <div class="wrap">
   <div class="badge">SOL-ExecBench • RTX PRO 6000 • Antigravity CLI (agy) Research Swarms</div>
   <h1>One Research Agent vs. 150: When Agent Swarms Scale — and When They Collapse</h1>
-  <div class="subtitle">Breaking 0.78 ms (25.23×) on SOL-ExecBench (RTX PRO 6000)</div>
+  <div class="subtitle">Breaking 0.90 ms (21.94×) on SOL-ExecBench (RTX PRO 6000)</div>
   <div class="intro-box">
     <p>
-      Autonomous research swarms are accelerating toward real scientific breakthroughs and abundance in 2027, measured on verifiable arenas like <b>GPU MODE</b>, <b>Highload.fun</b>, the <b>SAIR Mathematics Distillation Challenge</b>, <b>Optimization Arena</b>, and <b>NVIDIA SOL-ExecBench</b>. We chose <b>NVIDIA SOL-ExecBench</b> for its real production GPU kernels and ~25s deterministic verification — scaling <b>Google Antigravity CLI (<code>agy</code>)</b> + <code>Gemini 4 Neon</code> from 1 research agent to 150 agents across 15 adaptive waves to cut kernel latency from <b>19.5749 ms → 0.7759 ms (25.23×)</b>.
+      Autonomous research swarms are accelerating toward real scientific breakthroughs and abundance in 2027, measured on verifiable arenas like <b>GPU MODE</b>, <b>Highload.fun</b>, the <b>SAIR Mathematics Distillation Challenge</b>, <b>Optimization Arena</b>, and <b>NVIDIA SOL-ExecBench</b>. We chose <b>NVIDIA SOL-ExecBench</b> for its real production GPU kernels and ~25s deterministic verification — scaling <b>Google Antigravity CLI (<code>agy</code>)</b> + <code>Gemini 4 Neon</code> from 1 research agent to 150 agents across 15 adaptive waves to cut kernel latency from <b>19.5749 ms → 0.8921 ms (21.94×)</b> across all 16/16 workloads.
     </p>
     <div class="link-strip">
       <a class="link-pill" href="https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200" target="_blank">↗ NVIDIA SOL-ExecBench Kernel #206 Leaderboard</a>
@@ -141,9 +142,116 @@
     </div>
   </div>
 
-  <!-- ================= SECTION 1: MULTI-AGENT TOPOLOGIES ================= -->
+  <!-- ================= SECTION 1: BENCHMARK EXPLAINER FOR A REGULAR READER ================= -->
+  <section class="section" id="sec-benchmark">
+    <div class="sec-num">1. The Task</div>
+    <h2>What Are the Agents Optimizing? One GPU Layer Inside Token Generation</h2>
+    <svg viewBox="0 0 980 510" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;border-radius:14px;border:1px solid #e2e8f0;">
+  <defs>
+    <radialGradient id="be-bg1" cx="88%" cy="12%" r="46%"><stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.52"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="be-bg2" cx="15%" cy="92%" r="42%"><stop offset="0%" stop-color="#dcfce7" stop-opacity="0.52"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <marker id="be-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="be-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="510" fill="#ffffff" rx="14"/>
+  <rect width="980" height="510" fill="url(#be-bg1)" rx="14"/>
+  <rect width="980" height="510" fill="url(#be-bg2)" rx="14"/>
+
+  <!-- TOP FLOW: TOKEN GENERATION THROUGH QWEN3-14B -->
+  <rect x="24" y="20" width="932" height="106" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="45" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace" fill="#4f46e5">EVERY TIME AN LLM GENERATES A TOKEN, IT RUNS 40 TRANSFORMER LAYERS ON THE GPU</text>
+
+  <!-- Prompt Pill -->
+  <rect x="44" y="60" width="166" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="127" y="81" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Input Tokens</text>
+  <text x="127" y="98" text-anchor="middle" font-size="12" font-family="ui-monospace,monospace" fill="#64748b">"Explain CUDA..."</text>
+
+  <line x1="210" y1="84" x2="246" y2="84" stroke="#64748b" stroke-width="2.2" marker-end="url(#be-arr-s)"/>
+
+  <!-- Qwen3-14B Stack -->
+  <rect x="254" y="56" width="462" height="56" rx="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="272" y="75" font-size="12.5" font-weight="800" fill="#334155">Qwen3-14B (40 Decoder Layers)</text>
+  <!-- Layer pills -->
+  <rect x="272" y="82" width="52" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="298" y="97" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace" fill="#64748b">L1</text>
+  <rect x="332" y="82" width="52" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="358" y="97" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace" fill="#64748b">L2</text>
+  <text x="401" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#94a3b8">···</text>
+
+  <!-- Highlighted Target Layer -->
+  <rect x="420" y="79" width="176" height="28" rx="7" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="508" y="97.5" text-anchor="middle" font-size="12.5" font-weight="900" font-family="ui-monospace,monospace" fill="#3730a3">TARGET LAYER (×40)</text>
+
+  <text x="613" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#94a3b8">···</text>
+  <rect x="632" y="82" width="66" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="665" y="97" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace" fill="#64748b">L40</text>
+
+  <line x1="716" y1="84" x2="752" y2="84" stroke="#64748b" stroke-width="2.2" marker-end="url(#be-arr-s)"/>
+
+  <!-- Output Token Pill -->
+  <rect x="760" y="60" width="176" height="48" rx="10" fill="#0f172a"/>
+  <text x="848" y="81" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">Next Token Out</text>
+  <text x="848" y="98" text-anchor="middle" font-size="11.2" font-family="ui-monospace,monospace" fill="#86efac">Faster layer = Faster AI</text>
+
+  <!-- Zoom connector from Target Layer into GPU Box -->
+  <line x1="508" y1="107" x2="508" y2="146" stroke="#4f46e5" stroke-width="2.6" stroke-dasharray="5,3" marker-end="url(#be-arr)"/>
+
+  <!-- GPU CONTAINER BOX -->
+  <rect x="24" y="154" width="932" height="334" rx="16" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <rect x="38" y="166" width="904" height="38" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="54" y="190" font-size="14" font-weight="900" font-family="ui-monospace,monospace" fill="#3730a3">NVIDIA RTX PRO 6000 BLACKWELL GPU · 1 FUSED DECODER LAYER (SOL-EXECBENCH #206)</text>
+  <text x="926" y="190" text-anchor="end" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace" fill="#4f46e5">SAME EXACT MATH</text>
+
+  <!-- What happens inside the layer (4 crisp stages) -->
+  <text x="42" y="226" font-size="13" font-weight="800" fill="#475569">What this single GPU kernel computes on every forward pass (16 batch × sequence workloads):</text>
+  <rect x="42" y="238" width="194" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="139" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">1 · Pre-Norm (RMSNorm)</text>
+  <line x1="236" y1="257" x2="258" y2="257" stroke="#94a3b8" stroke-width="2" marker-end="url(#be-arr-s)"/>
+
+  <rect x="264" y="238" width="218" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="373" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">2 · NVFP4 Q / K / V MatMul</text>
+  <line x1="482" y1="257" x2="504" y2="257" stroke="#94a3b8" stroke-width="2" marker-end="url(#be-arr-s)"/>
+
+  <rect x="510" y="238" width="222" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="621" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">3 · Attention + RoPE (GQA)</text>
+  <line x1="732" y1="257" x2="754" y2="257" stroke="#94a3b8" stroke-width="2" marker-end="url(#be-arr-s)"/>
+
+  <rect x="760" y="238" width="178" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="849" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">4 · Output Projection</text>
+
+  <!-- KERNEL A: PYTORCH REFERENCE (SLOW) -->
+  <rect x="42" y="294" width="896" height="82" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="62" y="320" font-size="16" font-weight="900" fill="#991b1b">Kernel A — Standard PyTorch Reference</text>
+  <text x="62" y="341" font-size="13.5" font-weight="600" fill="#7f1d1d">Launches ~15 separate steps, repeatedly writing &amp; re-reading slow GPU memory between ops</text>
+  <!-- Slow full-width bar -->
+  <rect x="62" y="352" width="490" height="14" rx="7" fill="#ef4444"/>
+  <text x="564" y="364" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace" fill="#b91c1c">100% baseline</text>
+  <!-- Right metric -->
+  <text x="920" y="330" text-anchor="end" font-size="30" font-weight="900" font-family="ui-monospace,monospace" fill="#dc2626">19.57 ms</text>
+  <text x="920" y="355" text-anchor="end" font-size="13.5" font-weight="800" font-family="ui-monospace,monospace" fill="#991b1b">~51 layers / sec (1.0×)</text>
+
+  <!-- KERNEL B: SWARM-OPTIMIZED (FAST) -->
+  <rect x="42" y="390" width="896" height="84" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.2"/>
+  <text x="62" y="416" font-size="16" font-weight="900" fill="#14532d">Kernel B — 150-Agent Swarm Kernel (w15_a147 · Verified 16/16)</text>
+  <text x="62" y="437" font-size="13.5" font-weight="600" fill="#166534">Fuses stages into on-chip SRAM + CUDA Graph + SM120 NVFP4 Tensor Cores (95.4% latency cut!)</text>
+  <!-- Fast tiny proportional bar (0.89 / 19.57 * 490 = 23px!) -->
+  <rect x="62" y="448" width="490" height="14" rx="7" fill="#dcfce7"/>
+  <rect x="62" y="448" width="24" height="14" rx="7" fill="#16a34a"/>
+  <text x="98" y="460" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace" fill="#15803d">4.6% runtime (21.9× faster on same GPU!)</text>
+  <!-- Right metric -->
+  <text x="920" y="426" text-anchor="end" font-size="30" font-weight="900" font-family="ui-monospace,monospace" fill="#15803d">0.89 ms</text>
+  <text x="920" y="450" text-anchor="end" font-size="13.5" font-weight="800" font-family="ui-monospace,monospace" fill="#15803d">~1,121 layers / sec (21.9×)</text>
+</svg>
+  </section>
+
+  <!-- ================= SECTION 2: MULTI-AGENT TOPOLOGIES ================= -->
   <section class="section" id="sec-topologies">
-    <div class="sec-num">1. Multi-Agent Topologies</div>
+    <div class="sec-num">2. Multi-Agent Topologies</div>
     <h2>When Does Each Topology Win — and Why?</h2>
     <svg viewBox="0 0 980 450" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;border-radius:14px;border:1px solid #e2e8f0;">
   <defs>
@@ -287,9 +395,9 @@
 </svg>
   </section>
 
-  <!-- ================= SECTION 2: CLEAN LEFT -> RIGHT TL;DR ================= -->
+  <!-- ================= SECTION 3: CLEAN LEFT -> RIGHT TL;DR ================= -->
   <section class="section" id="sec-tldr">
-    <div class="sec-num">2. TL;DR — Scaling Results</div>
+    <div class="sec-num">3. TL;DR — Scaling Results</div>
     <h2 style="margin-bottom:4px;">Agents &amp; Structure → Resulting Kernel Speed</h2>
     <div class="muted" style="margin-bottom:14px;font-size:13px;"><b>NVIDIA SOL-ExecBench</b> • <code>Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention</code> (Qwen3-14B) • <b>NVIDIA RTX PRO 6000 Blackwell</b> • <code>agy</code> + <code>Gemini 4 Neon</code></div>
     <div class="tldr-hdr">
@@ -372,21 +480,21 @@
           <img class="tldr-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAADcCAYAAAAbWs+BAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAAAAAAAAPlDu38AAAAJcEhZcwAALiMAAC4jAXilP3YAAAAHdElNRQfqDA8NHC7U4azSAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTE1VDEzOjI3OjUyKzAwOjAw10sn3QAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0xNVQxMzoyNzo1MiswMDowMKYWn2EAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMTVUMTM6Mjg6NDYrMDA6MDA47cG+AACAAElEQVR42u39ebRl13kfBv6+fc69b6x679U8F2YQECmSEjWYsiwpGjiJg2nZ1rLdsR3HtuS4lThx3Gm3h6RtR07S7RXLyXJWloc4aTvxJEsiCZA0RVLWQFGWTIoTCBBAAVUo1PiGevO995z99R97f8M+9xbqAawqQF51sArvvXvPsM/e3/j7hg3cO+4d9457x73j3nHvuHfcO+4d9457x73j3nHvuHfcO+4d9457x+t50Os9gHvHvWOvx2/+2+eARLM1gNE7vuPB13tIr/oIr/cA7h33jr0ezzwzh+efn3nsS18e/JWmmZ/91V+9+noP6VUf9xju3vE74mBm/MKT17CxTR++8PLUT11d7r/9+RcrXLi49XoP7VUd9xju3vE74vi1zzf4mz/95vnry+0PXb0+vb/u8d/4A7//wGNz87NYWdl9vYe356N+vQdw77h33OpYvj7AgYM086ufW//+lbXqLbvDGi+e331gc6M90KsG/QZh+HqPca/HPQ1373jDHivLI6wuNwCov72J79rZaf/C2jovAj08/zzT5359Y33f/tnRcBSwvNq83sPd03FPw9073nDH9ZUhAITIfJzBf4LA79gZ8JsvXeX7BoMeVTVhMKpObO8OP3Rjo3ms6tFq5Di4vjz8EoC1Qwf7r/cr3PS4x3D3jjfUkZmtZsafAfCTAD0UgXp7O+K5F3YBmgUFxu4ohEuX4/eNhvQuBh4A8X4Q/iEx/vb1leGzhw68MZnuHsPdO94Qx/WVERABMN4G4B0A/pvIWOQIEAhXr41w/RqhCgQwo2lq3FgffP/WVqTpGQoUCAT8WSY+QMB/dG1tOCQmPrTUe71frTju+XD3jtf9uLa8g8gtgfghBv4/kfH/jBH7uQU4AswB588PMBzUCAFgJnAMuHyFq0tXRoEZ4EiIEWCmB5jxPyPSh2NkXLveJGZ+gxz3NNy94/U/qIcA/i5m+vsx8mMcQcwAI/0b7rZ47twAkXsgigAITISt7RrnXhjgzOk+iCKICMT83UT4biJ8DxGdoRD/FRgvvN6vKMc9DXfveF2Pa8tDgOP7mPFfcaSHYiSKEYgRaFsGR8a16yNcvkKoqgpEABEhEBBCjfMXhhgOkyaMMWk6jgQw3gTgv2Kms/wGymC8x3D3jtftuLo8QKS2YtDv4YgPxhj7HDkxW2ag2ALnzu1ie5sAEMABAKMKQL8XcO0a4dr1BswBsWG0Let1MeIIgD8XgIXl5TeGWXmP4e4dr8uxvDJCA0LF1fuY8ROtYzRlmkjYHTDOvThCRA1kMzNpuQgQsL1LeP6FHTQto20JTcNo24jIAKd/3xuBvxwJb7r2BvDl7jHcveN1OThG9EF/nBl/hyPvRwRiZMTMbG3D4Ba4fLXBlesRIVQAZeOQkrYjAJF7eO5cg41NxqgB2kiILaV7JU13gJn+CzD98Sri6Mr115fp7jHcveOuHtdXRinWFsJhBv4YM86wMx/bltK/htG0wPPndrG72wMRAwGgkPw3IgKDwRxw6RLj5UtDxJbRNkATCW2bzUoGYmQG8ywD34neCNeXX79MsHsMd++468eIAQb/BDO+N0aC/GsztN+2EW0Ebqy3eO75IYAaRMlvqypGCFnJISAysLVT4elnBxg2IQMnQOSk5TgyOIJipD/FoP84tvVJEEmA/a4f9xju3nHXjqvLAzDzVA38YUT6Q9wScQTAnDRR0kbJF2sJL5wf4Nr1AOYAooAQgFAxQuDMcKkalVDjxfMj3NhoEUGIzBk0yZouadB+ZLyTmf4OgEOvV+31vTjcveOOHysJIdzHwHcw8w9G4Kc48jwzEJkTIskMjkAbGU0kDHaBp78xwKip0a8jAgghEJAD3wQAnP4mABsbNc6f38WBxTlwBk3AAFcEIPl+EXSoInwQwKXA/J8tLw9HB+9y3uU9DXfvuCPHcBixu9PObG0239XvV48y8Gdi5J9tI/5Lbmk+ZYdwzhAh1UgcAzgCly4PcekyowoBgRKzVQGoiVAHqHlZVYxeD6irGudeHGJ3N+Z7cv4XM/rJSfNFBAb+QEv4VjDhyurdNS3fOBHBVziYGQDw289cwNGDC7PPPn/u6Gc/+8u8szvc99hjj3376tp6b31jHTs7u2jbFhzZrgVAFJLTnV+XkewXJkr3jgCI87Psd0i6g7uXTZw47VG/YGawfZOfluNHSdCmZyNj1pRMqGIxmMAEkNyUSC5N34GTkwIDDmQ8oJDHEcExumemexCJZgBAMd2bSTM6BHfXETGD8j2TSZd/RwAoPZmylgEHgCmdV9WYnurzieNH9z360P1vO3L44LfPzs4+XNdT/X5dI4SQzT5G0wBNA7Qt0DSEJjIGA8Jnf/kGnnk2oFfVqCoGVUAVKKV2ITFVWjrTdlU9wO9+5xQefmAKBCAERlUBdQ2EilBX6WcIaKvAnyfCfzOq8MleBO5WsvMbluGeOncJU/3+1Kc+/UuHrl1bfsvm9va3bW7tvOXK1auH6rp+fGVlDTs7g97UVP9g08bQtjERGqAUQ0AmXntN4ydWwuL8NymZczkYtnvJBXat/pYZTog/5vOM7Twho3s90RiDE5E7NUJHyX70+lbFZ8Sc3p1FiMicmNBRuQLSOcg31xETqiwvCBQIQAAR2b2IEgMi/yRKtyFCCBXXdY9nZ2Zo//w+Wlw8gBPHjuDsmZM4ffoojhw+iOmpWcS2wmDAGLWJfV66OMSn/802hoPp5LcRQCGBJWVoIKd/CfMx49iREb7ve/djdiozW8WoKkLdo8SANSFUARUBoeIvg/BhAj176MDd8a7eUAz3b37jt3HqxInp3/riV972S7/8uTev3lh/z/r6xtu2tndPDEej6aaJaGOLGDkvcpLmqkEmvZ5SunJL8gGIjdjZTtc/We7JmeHSjRiceUNYM1E0jzGBG4X7jkDygM75VDCvDaa8J5u6c19zHl3Uq4M7LY2ZsoY03taxdMeepRKDEIj0J1EAEyFQSAwowoQCCBWIEmrIMi5O2pA4JO0balShwlR/Cvvm9+Hw4YM4c/okHrr/AZw+dRIL++bRNhV+5dfX8PKlnjJzIEMmq6rB3GzA5nbQd2pi8gPbSEAc4dveVuPxR6dR1RG9rNnqOiBkE7Sqgmi6SIR/TlX8M8RYBcB3WtO97gwnRPbJX/rc4U995le/89ryjf9wbX3jXVeuXd83GDTEzESBUIW0aLLwIaR/VahAVZXMJYWuTKsI/ejfpRIpNOIY58mtujfwxM4MzlqBx/jN3YdZA7aSApHultVn/rzDXmODZK8rhZnQZfYJEoSo/F55mpSL2V/nNK8yVzYvA1XKfJQ1XkAAEIz12+iCzwmej0w5D7IGhR4C9QDU6FV9HDywhEcfeQBHDr8JL12cBriHrEBREaEKaTyLCwM89lgfX/higzb2EJmyKQo0I2A4YszNDPADv2cfDh8KmcGAugrZtGRUgVBVQAiEEHhAFX6WwP8HgCfBjMOHpu4Yvb9uKGWMKbv7Z5/47KFf/43f+r0XXr70J69eW/vWrZ3dftO0JFK5qir0+n1M9afR6/dR9yo1Ydq2RRuj+izMKq7TD2WQ/Ew2hae+mvg4hFwLIkSWSVDtSPIqIx9caAdvHQLGDDoK/Z8j7tKuzUwQ4YZnZjBxyXCZAbomNMTsLHgwpndxfOfc2ny9+Jv5GSK4nIWgM6NDIASqkKPSCMhCsa7yCVXWgGmssU2M17Ypk4RjjYiAlbUd/PZXruG+0w9gdmZf0miZOeqQmIMj49jRGo89OoUXXhxifZPQtPn1RkAMjECEjc0evvSVbXzPd89helrWhEFtFlilS9En4MdDwENEdBJEn7623DxPFO+IX3fXGY6Z8Zd/+mfwrz72qZmvPfP8H/ry1575UxcvXX377rDpUUajer0++lNTmJ6eQa+XCghHoyF2BzsY3BhgNByiGTVoY4u2bbNmSCYikSMIoU0v6JUIxecZ99dg9GWaqKsFGchoi3u3zrX5ROJSMylMMaYRGSzGYMfPtOvy5wKgUHqwMAV3xi1z43W+igESQZN9MfW/QhozJY0VXBIjgTIDERAqEKV/wf9OFSjkfwgIVKOqa9R1H3XdR78/g+npGYSqB+aAtiEEzOPo4W/F9PQBEDFCBVQ10KuBOmeYEFqcPVvhyJEejh2rMTgPVE0AOCORLVBVAFDhpZcjnnpmF9/6LbMgimhbOEuAvMZPYovoHQH0FiL+R0TxpwFcur4yHN5uprurDPeZX/13AIDhYPD4P/vZJ//y5WvLH7qxuTXNAKqqRq/fx/z8PszOzAFE2NnewvL1q9je3sZwNAS30TGVkJ7SHCZpH6U9xwRiCioaIjcSmpxkc3JGH/VeDvXsMKPXLMLkRNHGCCAQZcuNC6FwM2YzcEXMV9ZzPEN3QSESHxOGoBATOJACHEDMsa0qDYRj0kzqp1Gm0YRqEhMoiHbN34srnYEVcAXEpPWYCe2IEZsGw8DY3WlQV0P0+jOYmp7D9MxRLO17FHMzR9OSBEKogH4N1D1Cr04abm424uzZaUxPR5w9U+HKFcaACG0b0GZABLmSoI09fP3pIab623j0kRmVtDULbkwFuRCIONA0Av4IQJGIfzrQ1oVrywMQAYcO3B4z864x3D/5F09ia2tr7if/8//6x8+dv/gXV9c3728iE4WAfm8K+/YvYHZuDu1whOXr17G5uY7hcIDYRpmRlCVeII4ZWczESOQIlTsKTs2zLvd1eI49A8P8KgXv/B3IAXpK3k45ZuHgARqISVv+rRrImZ0SfLCBOoSR9MHlRDvNBpLxeTTIhRLymGVeScOyzh/2DAcYWEXJlEzeW/Lf0n8VQPaPQoWACiHUIKpTEjIqEGq0Q2CEaRxafBBzMydy+Cb5bP2a0Osxev1UhlPVjPvOBhw5XIMIOHl8CvNzO2hboN8PGaFOJmXbAhQjmqaHL3x5hN3hDr7lTdOYnkICjnI4pZZ3AyeTGwGBMRcCfpIJCwiz/y0Rngewc7v44I4z3LmXr+In/uxfwM5g5/S//P898ReuLd/409uDYQ+BUPd62De/H/P79mEw2MWVS5ewubGOpmk0ZlRA4zwJB/QQO8x87NAii+klE5zRN++PpHsYYevdM+NMMEDL5yuwKQ6kNw8nXKWCgsbu1RUtlAEXZmecFuhrPs8/r9C8eXCxEAmO2YOqY6IqizLz6QKHjPmEjLNkv00ZKCSTMlRqagaqQUiMRqGHKtTpHFQgmsLczAkcPfIWzM8fQ53RxCokKL+ugV6PMNUn9PuEmekWDz0wjX4vMdfSYo0TxwlbO87XJGDYMEJDQAO0TBiN+vjtLw+xtraFt75lBocO1tmZT/+qDPQwgAoplMJMCBV9kBlHAX4GwP/32vLwucO3ISvljqKU/8s//Mf4jS88hUMHF9507sWX/t7zL778zsigEAJmZ+exuHQQRAHXr1/F2upyYjSN/1icpWM3OrzuZv7TTRiToWTE/rZyYYky6H1YOdlAlcnaxT9ZnhM9d+hgA5WopGpn7i4JI+bPCUDgqEQRs8eH4o1s0ibweSY20VgEVog/ZCFHAFVZeASNrSUmERZM5wQKxkChRhAmCzUo9J1WqxFCH6HqoaIe+v0FLO6/H4sLD6Hfn0ddE+qK0atD1miEqSnC9AwwPVNhqs84cWyE7/nueUxPh+wNRFx4aYRf/twA2zt9NA1jOGLsDhjDETAcMobDHExvgLZtsbTQ4K1v6eOB+6cxM5PiciBKMbmQ/L8qMEJFOcjOTAEDgP4EEX+RmZ8jwuCb8evuiIZbvbEGAmhh/0IYtf/Xu37hiU/+1Wur69/JTKiqGgsLS9i/sIDNzQ1cu3IFu7upVXUQn8IDAo4BHd4hcBw8C04WH+yYBP5siHmVbmcmHHNpAqaLnJaAM+u41BY+ftZVQFxoNHYwYQfdkftln8lMy2QOJY3HimJ2r54gCuyuHi/IGS0+9MFqftqJQQLc5DNNckIxKoDqzKTpX2KwxIRV6CdtV01hemoJSwuncPDAA5iaWgJzhUDI2SCEumb0ekmj9frIvwNzMy0efrBvzJZHcexoH2fPDPH8CxF1L4CqVK7DnNHQKiGbCIxANdY3A379N4Y4/9IIjz06jZMn+uj3gVYhbVtLIgIiEYGnQsDfyrP1R5nx8W+GN+4Iw/X7U5idnj7wj//lx37fL/3a5//6yvr2YaIKdd3DoUNHMDU1hSuXL2F1dQUcMzNR7DCRUJEAEeNxJianlTohAHLMK5cURFhClqYV/Hk+wE3s2MF0qw0h+WplooZoye44vf4pRIbTVV4DJj8rsgszFK9dCifFhMb4mE1DdbxZKs4ptWDiN86gSZX90mCMF7IPRzWIejkUkPy0QLOYnT2ExYWzOHDgDGamF3IxaUI/QyBUNaOuK/RrJA3XJ/SnCP0eoVe1OH2acPz4OGjR6zEef9M0trZ3sbyWxhJbRhsJbcw+NAgNWXI0cx/nX2K8fGkHhw7u4IH7+jh9egqLCwE9YgRKdBUjAxUhRFAkPhpSUOE0ocb15RFAwKEDr74F3x1huP/57/+fGI2Gb/3Cl5766+cuXD4MBExN9XDo8FEwR1w4fw5bm5tFvKsEHBzjdMJVQu7ioxGSadUNdSv6pzG2kqJZb2z2f6nxsgnpCLocH4HH+dV9MAH6l4GIn6juB0PzyMkAjag+5hjUk95LUtm8Ce60qMX6HHcKLsLk+dBpbBiamWdEQgGMgBCS+ckUCnAkcJ1vHkA8jSosYt/8CSwtPICF/ScwNTOXcjEpzWny1VIAuu5l5qozs/UDej1C3Wtx9EiLRx+eRV3JtFHhZx9Y7OHtb2H85hcHWG566PVCbj6U3TQktzMVt6b2DQHAcNDHuRcizp0bYnFhF/ffF/DwQzM4ebyHuTnxvZM5H1pCDDyigN8HGp07FHqfWo6vrXL8tvpw//wjn8T/9Hf/Ad70yIOPPfXsC39/c2f0uygETPWmceToMewOBrj40osYDgZivBVMQuyIREJFgi6SZ75x38nMPdMo5L8qOdZB9MGABtFoipZHQze9Bsg+lDF5Cbykz6NpR4HaYQAJgQuCB5XCgvUsSxsL8om8VComE/7RexUmpZMEHET4hJz5IqPNek8D1CEjhsH8NEqmY0VVouCql322CuAKAVOoe4uYmzmB/fNnMT9/AtPTB1FXfVBOGq7rlOFfB0LdS2Zkv0fo9QlTvYB+H0mz1YR+v8Xpk4zHH5vC/n3ZvyQvlExgMDMuXR7hC1/axdXlGoNBwGiI9K9hDEcRo5EkSjOaEdAMgVFLqYogMgJFzM40OHqE8cD9fZw928fhQ33MTBNCiAkfSvP310Pgn+ZA24jA4VfZaPa2Mtz/+L/871jYP//wv/rYJ/+3Cy9ffycoYGp6GkePnsDu7i4uXjiP0Wgw8fFiGk3yPQq2pCT9vYHHXeL1jDDpLw+Te0DG+zIANPMEpBpxYhVA9J/mLBLRcPDMbWORcEHXqi2ZxTEeiwZKjBs5MVz5lnJ/sjFIaEBcUDLYKI26cr4ZARnWTylYApbIv14KZivqOIPp/hLm505g39wZzM2eQr+/iDrMZD88MXiQBOIaqHpAr6ZUUtMHpvohASRTieFmZyIOHWA8cLbGyZN99PsCVAl4QzaJ+topxrm6HvHMNwY490LExlaFdhTQNMDuIGJ3EDEcUmbEmIEURox53UKeJGYQWvT7LQ4dCjh7NuD+s1M4dqyH+X0V6hobYP4CM/+VONz6pdCbweFD03vmkdvCcJtb25ibnaGvPf3c4f/6v/uZv/H8hUv/cdNE9Pp9HDt2Ak3T4sKF82iGwwnSN/3yio6+eTJjn2HCdV0zNPFTF1hxKqHwd7L6Y4DR5nQoZwq6qZMwgEQBEtLM2dyNxVi970XZf/FUM+Zf6juSmZSEZEbKM6Jlzid5YW/MxX0FeMrfhuDmL2Q0knKAvlLkMlBiQElORphCXc9hZvoYFvadxdLCWezfdwrTU0sAemjbNA57dfP/6ooQeqxabWoKmJoKmJoCpqeBfXPAkcMR99/Xx6mTfczOSHK698tvTrbyPk0Tce16i+dfHOLlixGraxW2doCdHWCwCwwHwKiJaBvpDNa9E4Gz5mvaCFDEzEyDI4cj7jvbx/33TeHosTru31c9NTNFfwmh/Y2mjS8fWpzZE6/cFob71V//d3jnd709/L/+xt/+q5/9tX/7Fze3d+sQKhw7dhwhVDj/4gsYDbuFfl6d8Ct85bXShBIa54oJY8k58hlNuleW/gUzFgsYE8LlykBItZbTbpyu54CEKDrN5tnIZ8iEwvOSBDPu+FVm2krpSWLUqGavR3gSommIrKW6IYcaxBcDtG4Oud6Ng8bcNG1LfqeAQLOYmj6Oxf2P4ODio1hYOIWZ6cWUfMymY1OoItX4icmdBEIyI0OdatN6/YDp6YjFhRZHDgecPkk4e2YaR470MD3VrYlmOJcNk5nNWTCccnTbSFjfaHHh4gDnzjW4eJGxvMLY3uqllnqRcy+V7KtF8YEJ3LLW2pk/klLLer0G8/siTp+ucPwofmv/QvV3lg70/9XuLq//7u+cvyWvfNOgyerqDSwu7q/+yn/7M9/5+d/60h/bHYzqKgQcOHgY/f4UXnzhHEajYR53mb/YresSQiJFKyeZSuUnkvnhzymgeE/A3d+LOBjBl9wYpO+4X+NvtvRlsLscqWZaOob3aWkaHXB+K7lwghCaZmAhuvfpvKOiqfkTdv6iz1J2A6KO4Ej/i2BU2ZwkIALz88dw35l3Y9/8o6ireYQqpKpqb0qQ5apYekEWaimAaIzOKbj94P2Et7x5GieOT2GqHya4FAIAmWUw6bAoB+kzqgAsLQTs3zeDU8cZL7wwwJe+OsA3vhFBMRWnAqQNhxQEY6T0tBRNyPuLiBCoMRz2cO16xJWrQ8zObn/72bM7f/PNj/evD0f8Mezh+KYYbm1lFQuL++qvPv3cyRcvvvzXbmxsnSEKmJubx8L+RVx86Tx2d7Z1Stibb2DLBhHGI6MjjT55k72wO8mKLN3UJ1+rExMb890maDQXVC/DAt7m8PezvErRTuYoxXHwYvyJ7ktBxQRvJRU+KoTgGLt8q+5bQh5umsGf4Udlhm2e0TQWMsSYCNjYvoivP//zWNz3AA4svQlL+x/AzOxBVKFvFQiFseKRX/c5cy4WJezsBnz1qQaXr27i1IkB7jvbx8njPczP16gqWQ8RWYSb8FpnbVgJZTBkXLk6wrkXhjh/foQr1yI2Nmq0MeT7BjsflkUkqHEgyn6yVDgwwA36/RYnDjGOHOULBw7Mf+LkiblPzM01n9nd5VsNEMA3yXBVKsGd/d/+8b/4wefOXXwng1DXPRw8eAirq8u4sbaWmGYM0+6QIhnx+dPU8GL/jfdTSL/3kl3jR/55zuQcXytvCubnqdQWxhJmpc7o0v0toFCOMqGaaeGYPLLp31P8Q1d5rT9IBdJk/9fmk9x49M5dcyzTWIT4hBabEys1q0d37waj5gqury5jdf3rmJ46goV9Z7C0cD/27zuJ6ekDCDSN2Fa54zEX2hlAYjRC6sSQ37Vp+lhfJzw3AC5dGeHAUoNTJwLOnunjwFKNqjIE9WbmuZ9FImAwBF6+NMCzz4/w0ksRq2uEnd0+RkNCk01FZsr9U5Dq9BwajByLUwrjFjPTQywuEc6crvDg/VM4e2Ya+/eH356Z5p+p0L4AYHtufm8+3GtmuOXVFczun53+ytPPfsf5l6/8+e3dwQyFgMXFJcTIuHbtqi2/k9QFsZAjWK/dvH/VZU4lfpPiBemp3xPVwMlPKPMQu4demHdnQTJtKVON1s91wZXYpX4uZYlqd9PyLhCiC8tErhdLJ0FazakCQrVnsJMDxUSpClahJpkkqi2lnEkvMwGh96FUpEMhgGkXg9FlXFtdwcr61zHVW8Tc7DHsnzuBuZlTmOofQVXNJjOMQ2qsRQQEZylkqyBGRjOqUFWE3UEPyyuMzU3ChZcHuP/MCI88PI25WVIGVk3vS7Dy/YgJ15ZHeObZIS5dDtjYqrGzm306Ts/iFlrGE6WpEMPoQmVqg9npiCNHGGdO93H69HwKEcxSjh0yiPjcYLv9aqg4vhoo5DUzXF3XCFQvfeqXfu1D5y9eflPkiJn+NObm5nHp5ZcxGg1TsLRTVmLL6Mwb7jBBR3qx/5ucJFYJ2lGPGSwYK8KEoHMFRxRjMlNKgJdcjiK+ItszLMdyXC+Xf5tJRJPYXQLYLnNGtbdom2w+WzzSIFKrkS05zwNMHqT1YifF98h8R6eDxQcLRE7PMBgRRC0YQwxHKxitr2F9/VlU1X7MTB3CvvmzmJs7jZnpQ6jCbNbsPl0vmZZNy0DD4AGDY9DgdBNrPP1sxMbWNt78+DQW94diZF1bommACy8N8cw3GtzYqLCraGTq3txG+xdzO4bYppYM2hqDW/T6LQ4fZDzwQI0H75/D0aM9zExnnIBtVfLcnQh1XTMwfDUZJ6+J4dbW1rCwbz8+8slf4V/7/Be/f3tnQEQB+/cvYXtnGzfWVxNRBG/YT/A0uIxD3Yxk9VNDOEorQ5nBfAcDJMWZ6dyjWEAY6KG1Y6YYNOPEH2OKl9G9s3NY86c+Bga13Lwy0c+93ysskhmNXV1b4bvIs7wVIL8X5eP5KwFTuPTZqHiLMthALD8ZHFvN7WRitLyO7d1t7AyuoLrxNcxMHcP++fuwsO8UZmYXUVXBDIMWaMV3SvSOtiWF6UOocOkyoRnt4O1vncbC/mqiTxoj8MILQ3zlqQbbuz2MhsBgwBgMUvLyaAQ0Eq4QjZbDAU0TATTYv9DizKkeHrx/BidP9rB/PqDupXzVGFnLhlJ6GzI4xA3fjFRf4XhNDJdgXz713/3M33v/hYuXHyQQpqdmMDMzi4sXz6NpmpTwyi63EBa8ZTUZx8fr0ULPOTLFcVIdWdZAwiHJHcuAgNaz8Zgy6kp6ICrKJaCMoaAdTc3l+MYPP04pdnEMmDmLnTBSHSNgTSEr8txlYkdx945eoswmbN+XvpznPBsf1Jdk4UOHoJqPk1paNAiUGI2oQgwVQqzAIYKoQYwb2N7ZxWBwDRubz2Nh4TQOHjiLubklgGtEApoIhFFiPq4jYq5V81rw0pWA+qs7+I5vm8P0dOkBEwHXV1p87ekGGxt9jJrUDzNVCqTqgVFuwxfbJDYjgDa2IGpw/Chw3319nDk9h8WlgKl+KmKNnPYoCFUSVBUxUrI2SU5pBLDBoIrAryrH61Uz3PLyMub6TCtr67/70tXlP7UzGM0k7baAwe4utjY3jaZVMaRFDAoKYCKhGoxdmpC+CFRKRFKIzPk86qc4U8mJIO9CipDMjRkKcvcsaBf41C2rKPBqqiBafaCBFOmrzNBqJTotlO8M5684DEjfkYoPx1v9+fmw/FBT8DpELmSPmxmXdBZNOSbfNmat2irIkF5HqhpyfxlOKGDqjDbEYLiC5ZUtbGxdxOK+k1haOovZ2YNgBLSUEpjVtFO/M33WthUuXGQcOzrCIw9NF2QzGgHPPjvC+noPwxFhmDXbYMjJnGzElEz+GgPo10McOww8cHYKx472MDPDqGpGFXLyfFHLmABnkCQFSOEvLzPwT8C8C3p1LPSqGY4J6M8t9V9+5vk/eOHi5bfFGDE1NYPpmVlcvXIZbRtLa6YwhzzJegLJhOGzCoCyGkCZJF3nfbeODnKGm62f+VBwoQRpIhrNXIPL6aTOCB1RkJp2fsT+J2xsXlOYxHGgj9N8vqrbzjQG6wIocCflic7d47IZlQcu2k/MVRLfhU0gKMgkvmMGNzjmVnepAWuQMVLrBEsA0CRzMaZ6MkZAytZpEeMQo8E6lpsdbGxewcL+M1havA+9Xm4Y5HxMkiFnyRNCjXMvNDh1MmJ2JugcXL0+xOWrKSdyNGIMBhGDATAYpQ5eMSKDIgRGgwP7Wzz80BROnEjt08Ft6t4XKlSUd1WFH0BeDjEls1VG4C9F8FcJwKEDewdMgNfCcMlPOvCLn/21zZcuXgYRYXZ2FjFGbG5ugCBlNmmyYiZrpliyGU+Qr2RIoiO1/FyHqDnmcdToiKdAFwp3yyCTEvXz2fZyS3ZELCeSjKXDIF12Y1+pDhgBZ5ONMtcrOtY5Nxu4WXjEsXEWTOYfjC5PTzjJ1RBpnZ2eF1XgaMUBRyASEFoQRUQOCFwj5iLxilsEToHw5LsTYq4AR2iM+3PD/0FcxbXrW9jcvIbDhx7D/NxRAJWGdlj/T6lzV0W4vky4dGmIBx9IeYtNw3jx/AjbOz00I6jPNhgxhoOk3dLjCMwDnD7FePxNs9i/D0j7gSeDMPWnpNxolvRfegMAQVozCvNhHcBfmw39q9utzwve2/GqGG5lbQ2BwsLyytrR3/zCl04PRw2qUGF2dg5bWxtomlFGJrv+iHO7HUIgpqM2xGFDB8f8O9ESLrOkhGJ86wF2zNjBbAozi6AZ95w16s0gXr0Xd8ZXcos8nwWBYNO4pj3Sb5LhAC61GWUTxmsbH1DWBAIdlPk95XCcf9fxi1nbMsO0qjTVBYMQ1cJQhDHmSnBKsSvK2rSNGWBgTt21YvLFApASuzn5fZFaMKfNFQNabG+/jJcvbePwocexuHAWjBqi4wicGsDm5q0A4dyLA5w+PYV+j7B2Y4RLl1PcbThgjIYRw1GqEGhGqX1eap++heWVr+DMmcOYmbkfMaaCV6qAqkr7FYQQE+Ol5rBapxcqGLMFloSTlwBaa9qGaqruMGjCQF1Xx5574cIPXr5y/X4CoVf3Udc9bKxfNV/LE4+1uHd9gY14x0wwzXDvAhKl2ahAiDMOOaNoYzxTgHnetvTM64mYVAOrVvbIZ3Fj7jzIweuF+ceF4EkG1yvBXA6C5rGv8m3ySEKeC/ancOd8Zzc4M5g5asij8InzcwkBsQBhZP7aNNctwCH1mgwhmZbCxzEgWTbUgtEihLRLInMPoBqhYoyaNVy5+iW0scXS0gMA6mwWp27LYRTzfQkvXyasrI5w7MgUXr44xI0byYwcjRjNKJfdNFL3BuwONnDt2pdwY+NZnHtxE2/91tOoQ0iaLaR2CnVmLMr7FoTcUj1pvfQZpe2xtgj8URA+GiI9NQG33tPx6hiOCP2p/vTy6vqP7+yOjiME9GemEGOL3d1tk5YubiEapXD8CyTSU52Zhp6IWbi2ow00t1GRPI8ATho/lCmVYdlIXxhFiEshaHa6paNBvG8kfe8luyaZ/2JKOh1Gjj8UQDF9xI6ZyJnSALKd5J8NA1qKVyUtZfJTa4chJ0lfVSjthFzgKnEL8uZm+j1BI5wtzhaIpJUIIYqgSpoqIoI4og0xrWdIzXsDMZg3cO36V4AQsLR4HwIFVC3QtACNdNnRRuDChQEWF3p44XyTzcmY4P8WaFqLu41Gu1jfeg5bu+fBPMKlS1cwHO5ibmYm9y4BqhARqiAdmFGRbBjiTU3kNuv0IoH/dzA+HYmHh15jQ6E9M9zy6g20oYfBqP3hq9dX37E7TJ21pqdnsLu7i6ZpzEfxKQC6jN7s8kQkoII3PR09kfg8DhxhdmlSDql3WRKKGhbIQ2b2rN1U46o/49muk0zFmtLsCNB5hOTG4B6a7lPqMtHsVkhq9436/NJchvMtxWQlmUZXUiRADxVmKtv7scxTyHFQMadjapXAZoameWogldxpjwEkkEnX1EAxSVOsqErmJTNALThUIK4QqUHFPaRuBQ0YfYCSVmnbDVy/9jVMT82j3z+CyEDbQF2IyIQwDDh3rsWhg0NcutxiMKjRNEimZMNo8nbFo1GDldVnMWgvgqqIyC3W1tawtraGQwdmUWVklCrbYSdth5UYrapM2xERE9G/BuEfbvRfenL/6AwOLr32jMg9X0kA6nZ4eNiGH3/+xQto2ha9uod+r4/VzRUHdnApTZ0YH+tL4ghESUOwjo5E9saOpR5lGFtWXAT+JJOyAzYYcOP9HjbG6jDq+P0mf8yCXsIJkUIAmcYZ2wXHZXQAop24PAcAAjnNWQI43QB8mTBuc5HOCymOlsEVjlHLd5gF6gcsvpMLi6jVUiQGAyFr05i1GaUQQqAICi1irLQ6PCImhkOdr01vGAKhaW9geeVp7Nu3H8zTaFsTYjEmoOmll1vMfm2A1bUKLZNVcLcicyK2tq9ieflpzMy3CIHB3GB7dxeXrlzFIw8eT1pL9xhIuZOys2pV5Z1WAzgEDALwMwz8nbbml+aaU98UswGvhuES6vZnBoPhWy689DIIQKgqVKHGcDCAX1VSAAJWwjHGhJ3DaxmK4/SeaTVk70fdMtVmHT4gCzV7TVTCG47pHVOWyB4mE33HW/V+0fj7RWW1QutIDRucDwrA7zGn82nWqwkb53MpaJIo1GlDNR9MY+ebEbFligAJ9hekUjQwVfmamM8L+R0k6x4pqhxi7lUJIGa/jVMTWKLUYCRS0ozcbaZLBHDqbbm1fRlrNy7g8KGHEqTf5H2/c0X2ymrAb3+ZMRhWSPmYsic4I3Xs2sXq2jcwam+gbmqEmsA8QtOMcOnyVU2+CJQ2CAlB/DnKZmZCL4nwORD+ZQR/GsBLR/ffnpbne2K4ldUbCERVBB7f2tntX7++BlDaaAMAhsMUbLcOV0pSRraCdhUpD+IreK1IZiJNoO1JMIo34MjTYfcizwuqeUPho+mJavZ2wRs5w1dVd4gfcNrBtJoGEFz2jP/GNA8X3zogcfw9nH/HJlf89EIXRWQfQ8dLuaKdNVWMHYopWrZSs4M1MJznTh4TSZkqzU4AoQVi6lvJFEFVBcSISBEVGEGfmSvKEUDYxfL157F/31FM9fcnlzXKLDMaChgOg8ZhJQk6vU3E1tYlbO+8jMgjDEctZntTSB5ki+vLy2hig5pq9c1CINRZq9XJxByC8AkQ/fcAfgXYS2nQ3o89a7g2xqOB6NvWNzZxY2MzIZZVjbZt0DYjmA8U4SLLJaFlAim1V5f4uuU4cMRcXlk03hozQ9WZKaW/ahIGHNM4wN35m9m/mZi+xe5J0vLAfDkN+OfPlUn01uYBmaZ2U8ddrVgm//q+kV1cxft6frbHZjEmk85v+Gon+LKnaFku4s8R1I1QP5WTZqTc0YtJ9oKICIgIUXpYZrFChJgrzmUH1TYSdnaXsbZ6AYcPf4uW0QASfHaIaRAiSANv4g6urzyPNu4AiIhNg0D9pGE5Ym39BkbNELMzlZrOCRgJyI2k1xDo/yLCXwJ4+dDB279t1S0ZbnVlAy0aBK4eZcLi+sYmdnd2QQCqqkJsW6fZdIXSujlJbKlPIomdViOT7KXX4DPDg5pLUoCresBbrWy/sNcE+kxhIjg/Sk8oedb5WKadxQ0yH0awHVWa7o0LF1EH6Vqga+EYFMAgskwP5Z7CChBCIxuzU4rKqN1mSSJAYAOSXNMEJnlTwr13DjtoUSgBqStLNjNzKMCvJcmGIAQEiog5Y5iIU9u6SOBQJXMUDYAq+4XJZL2+/ALm50+jrhbK9RVhkIkkt8hECMDGxmVsb10B8wjMDWKM4MCgkCoctra2MBoOUVWzakpSBm2qQFsh0D+ggP8BjOXeq8wg2etxaw1nWuFRMA5tbW0rIlmFgLZpwLEt7XFNE03mAncIWf0lEpaKbscXKh7tTVKDM8t7de/tWN4hjxmAEF+xk0JVtFZ3vyUtRRmNt34pnWqjzCgG5Xe6lbgXckJH5kz+T9Y2sjg8RlQkWrrRMhxYU5bfivDx2Tclu7IKE63uIvN/OboWfzmIbWIqFP4mQ0xEqchv099UgTkBExI+IDQIHFICQAx5fYdoI2F7Zxkrq+dx8MC35O+SKrb907MYDjItQ6yunkfTbCPGERgt2jxOCgTmFsPdXQxGA90rXALrIWAnBPrrRPT3GbQCAhbozuyEekuG4yoijlpUVXUKIGxt76CRtgOB0DSNTbYuaNcE80wkcH3prRgg0GWBknBM0lvRKsNYy6QgWU5k4dz4mCAX4+qQqLfv9DX8FZ6x1WLWt+WcvFtqenc3VTXqFul9DYF0ikOxQgV1FAzJ1+nJrMxt2yqXEkKz3+A+d+61xitd8riEPMrsoTZ3+ZLnSM/LkAVAQJv7PgbKXbJCYjSOFdrQoGLKgAelXikAGC2WV5/H/NxZ9Kp9uRrEEqsFeOGY9gbYHi5jc+sKWh6hjUnDgXIj1yoBPKNmiKYZpQwS2XOOCCFgh4g/P1vvXNtt+zhwYO5WbPGajz1puOmpKRo1zeMAYzgcKvARiJT5bLeVnPZTeJpOJnH286jgsXyaa0EgNC6UkaU0ZZCDRWo7AleqZ3uqsqRroDK5S1e5OYgmJ6PUfr4iwAfRicy0NARRWU/9OfaACdkZujNngdGUOKsvdSoH70UXpXQqBTycv+sZW56FzHzR5kS7e6H8PC0RJ3/LE4iUDYiQQdCOZ5Q69iDGAIQUuzUzMoCYEDLDxVxhy5zM0J3tq9javoL9++ZTEbBKBNJ3bjM9ra6+hMFwHRxHiLFBjDnvs23ymkc0bUTbjHLeJPLuqoQAxADm3WZ6AuJ2e489MFzu8ZA1T5QKwZwHGGN0lpKp+6LSG3K9Ixb2BprShft9glMCuGeh4DF5VonvITnyHgHN72FAqGcqSXUyf63w4zoaJf2flNEo102x0yYWkyYjSNd4p+hEQrGLXJRgbReBZa+4DJqSPE7TbmKS+moD7wZmQRShCct+ypCBI9uyKxqiicxsLhgujEEswf1KTdrAbc7DTP4aI+QWdb6qnBADA7yFGzfOY272LELoIYhGlifn+49Gm1i7cQFtu5uYjRtwbACKYB6BqM2/R8SYNG0KC0B8yn8Ooq+A4x3VbsBeTMpI4FiB4wgIua4oL5o55Z5IHJOIJ+OJRLVSqY0sqZbL+3QWvoiKO1NNyK3QNCRpW8I0MrYMXQvTOZiw0MwOp7BQR9lrxXrvy/jE3/E+Tb6WHauqlWrIqJmSbgBuesYsdb2791RZ36es23N+oH7g8Fg1fe07vwSkkwoVOmaNdLJgkCPWlPwygf6ZUtZHoLTHW+AmaUOkWFsgsk7I6IEQsLF5EaPhJqb6B3KrPScA81i2tq5iZ+caIo8QeQTmVuvyIjcwx4MzwBJyFkkEUbgAor/PHK9b8fGdO27NcGjRtiM1n1LEH6pN9Dy1/9kRVE7Bcos8luufMRYhX+PhrqTnwmdT5ptQtOoz65UsBOgL5i/oVk3IDVFFG8mzxrSuj76RmTkq6e29PNN0jdXxeQC6FkAppLJW9KCLmoodoSS3FMGoIyy7erF7rqnAcuWLYL5bM4WEBEgSU9m7vUC2FvLGjVq2FVN9XP4oEKWdiQmgSGhDMmMDAKIaw+EqtrYuY7p/AFaXll+xBSJa3FhPYEmqx0saLsX7cpUCEqMz5U1EArKWAwLxUxXx1xjA0oHZW7HDN33sgeGQIF15SeWsNK1RJHTHyXez7hJ+C68cfpXHMzm8z+Vow9276HpVBNTJfne0IgsVCAVxF/d2AEgxKgdwuA/SFZTMG2m4asxqzFFEQYq37ZhwMl9+Bbj8vTsE6hC6fx/2Y6auZWH3o86oVIMx3E5DNmKv+kyrIrWeI9H6YpqnygIreG/yRqy52o/TDqtJCBI4JFQ4+Xa7uLH+Ag4sPYQQetlsN1N6NNrExuYFxDjIHyZzMnKbQJPYIsZsYjIhUNoDnMEJKSW6vrA4t3OzJrO3+9gTaEIhOeIkNU5g9cI1rix2uyy2y1MkT8zcITl24L3nGfnUV1MqM3BCiTtExJnRfNKytecTBk4JulaKUqZVSxNXAdelVk/prROEJ38Pd1/ZPUDP8YE6cP7etJRvuaCACovJK8LDFeiyE3CCK+lrdPxir+xV8NmUKpiSNbbv/GDV+4X+zVuE+b40YklI5YTNKeu8xPyOOWSQs04CtYjcJHNPa20lQT1ie+ciWt5AHQ5ACIqyebi9cwmD0UpCJWNUDRdjkysSUtgqxjZ36Urvnhu6jwB8cnVl87Vxz2s49sRwzGYiacNVZ+qJhJRDdF9pWpUL3kXpjFaMwbi4xm4icHYBhqjPmH+XOJIWtMpzM1N6iFS1ChsxsBsyj72A01gmaFCc66hOYlzwTr+voODSsvPmZTF+FMymvpuTQwZUmkolP6SOBi32KZC3i+6ijha1usGkybrxeHW/wdkv6/iyudcnxzYH2yNiSHFcimnzjJA9OyYGQg/DZg07u5cxN3cgAZyZhkKI2Ny8gLbZQqpAaLN2y6Zl26aYHCeNx2kDiNzolUHEFwF8+pY8cBuPW5uUxClFp9OugADdJcX74d6BH2MW7hhTfrveielTME0pZqL+8KwqycymBZmCCgLVMB3/iUBA4LTQzEiomWlvqT3z4JDPHlHmmRBsM42X/2Iz2uRarz1LszEnFru4l2j75LqyzbKzENWU9d97HeQWhZRpYY5xsZDOHIZoujIumJQ26XwZAmrrr211c7lOip8l+5JDayelzC5tKxGjCMYKMe5g/caLOHjgUWjiOgW07SY2t1LeJMcWxE1GIrNZiQZtO0x/c6spYiqTU+OI5rWxzms79pRLqeUwnbgUMlF0TSdx1l/xnkJeYxm39n1pwnHhmtlZwd0t5DZrsicBuU0Ind9WoIXSFiBlvIAtkMshWmflbBIJ9QlCJttZaR0cS0aEaYAugNPtc2kKxpzV7vbfxo+l/yfM5dFNM+l8+3I5h80c7Zh+9kOERwntFK/iji6LFn/pe8U8b1Gfq3OTgbPIKc1K4rgBOY+SIm5sXMBwtI5evahuzs7mNezsXoe07Uu+YdJ0LY8AbgBOMTluW3CFnCUTi2HeTNbfiWNPcTj7tesUYAw187rHNGCW6YWJQyg3yvDLZ1XFcn5hBrl7qPYhYbY8JnKmo7Rs8GJA/BLmnP6QUbRIyuOaX5h9UsqOI0fRXGTcYhZTZ96co+RJku3FLFNHxt6BkBR4cn6UBzP8zETFEIthiObxtarFzj/qr6b7mPXPpe+IJGTYDUR0GoNyxMWY2brDs1tPSdBigFslCgkPAE0qkA0BoU1MuLNzFZubl3BgcQmRGSG2WF29gNFoI/lv3GazsTHmi22KE8dkYqb3EaIkAFhh4NV3Avomjr2hlK3EMsTp9OIhMWLwXaqcBWhhIEUAFEAYc886T9Z+IELQOevEQFJReZSLIPMumQEIFJTpuBhUyC1AnDqgRCRo3f2Kqgd5CWeeOnGv2tQRqr0bKcOMNUYSn0qBjI5HK018yD0S7tFuAo0haFxquxuk9YiO6R344xKyu1q5CJbL0It3oc6LMzTOl60jEXAJcJEWDVCTUnaDiBEIocnaLVlRcbSBldUXsTD/CJgrNO021m6cQ4yDxEyO2SK3Kf+TU9K0teojZ1swGGElgHb5Fajwdh+3ZDiilIvWRrEDYKgT6woWGyJysVjen4D7jW0BM7RcSlxWZlWfjQNQkHTWXLkVdQqs5O2WcmCeidCGCjh8BNyMUN1Y01ib9rzmKi24DDFKAab5jRA/D7nWywMGOd5DWWsrkqfAi5ibRqbjgCE57Zivm5TrWco6FFQey36fBiDlUbBso+VXhJVBi+5q/hytkiCrwGAvBBxaKmvqtbkK2Pz+JGil6MVkZXDVphABCDE2qRMYRQCpOHVt9XnsHNlEVe3H9s5VbGy+lFK5MkMha7KEVraIaJBsVWRtB4BbpU4ACwD6RLR9Z9nMjj1kmiAzmflJpLtKOLMNcI1b2VbFLZi3pQqziGLJji6eZh2lJulDVjeOKSCE1B2GKWs8BLQEjM4+gEMf+BCa7S3c+NhH0F++hsAMjm3SamiBmJzxKDEkdhkqUWIQsfAFrcd/LHKDlUjd0hojupO8NnGARelWWSJB975mmnfbW3SKJgVI4QxKqB9q6zWpon1ijxkvRL2vKEylMsWgTtbvo64l57mMeVmTpktxgTRGSxOj3Gpvc+s8NjcvY9/8HNZWn8dwsAZCkzQY2ixQXPdnbrPmyz4cA5KClt/jZaKwzXGSa3Nnjlv7cJT2O9aIi/cvzPZRU49hsQ515iF2e1TCEoTNS2RNYferzCapNfFXs0ukGJJAVUgNBwOBqgoUAhoKGJ06jf0f+BCGZ86iArBAFdaf/Aj61685YFGohBAyCMNRikoZCBEUQ3GuEnn2wywtyzQwuekp4D0uwSal5kmWDTufzmkZvURlmp3XsTbdqPOnhdlXJoF37RA35PwcluUuQyBMTiOLaWKaPRcOQLo3W4vj1BksghGyP6duS+T8ThGEiFG7ihtrz2Fu9hhWVp9CbLeSYOWYGdhM1ij+IokJHdX3FKuEiBeY2j4Cuvth37FjTyglZ4BhrOsvStSQXbDbaMUZHa6/SRd+sSaspVS1Oq2cfpUJR/sRE7TjC1HI/c96aEOF9swZLP7oBxBPnoKk1vbe9CbsD4SNJz+K+uqVkkjkh7RyizlILgsEAuueL9LhyjSURgf0I6sUK0AI9m9JOgkCDkXkjYd0aFmruKnR58QoeeTqBlqwXKAnG4VTpM4v7mgyvV3HGSh8dDb01zUiKugGJfMzS/WcmbbSB0VCBdQmN4YD1NTUKYoNVteewsLCYWxsvIDIw1wrx7mqIb9p1nTqt8aYUVlWYZeFxmrSqROg1zt07D0sIJOmC+Vsf5SFgYqRFaaoYziXh6RkwAJh27OKfdDcAupYsluXNmJNlclENWKo0Nx3Hxbe/0G0J06k1LS8qCMA/UcfxT4wNp74CHpXL+e7VUoeFAnSr5JYNnnIm1lgfOOJCNY95IxcvZ7rELRmlkhcTSi3fD9MIOASjChDMqJ1qDjb/Gzxi/1DunpWf7cFUEea8toxuiaYWyDHvMQlwyrKKVqe2tylOZnsMc8mgUFtzgPTqUlXr28+g+deWMFgtIyQ8yOlyDn917pNMpN2ZGleJAJSNC/4LDMeayN9fk/cchuOW6ZHl9u7dh135+gLaFKwhSxaVGnq/Gm3DHkYQujuMcUaKr+ylqCQQykRCE0gjM6cxf4f/QDiiRNoc3mO+ZnAEAw8/Ajm3v0+DA4dQQwVEKrURaauwHWVzVP7SVXqxJsAmsqeq8CEgTxeY4k5pT5r4c922Cs4QeMsA2+525y7b9hcZzsvfxVRclIhscQCKYEcH1A3QoARLFJ8TEGtDqN5vVYmOqQBUd6VlKXVHrfQnXfE/EPKGuE2+18xwf5NewNrN54DeICIRoPcHLOvlgETViErNBTTOX5EjOeY8VuB2j0xy+049oBSEioQNKMmDzgX0bu1FSrzEtXNvfPlgNLXSR/4LBQDSqizjuJpMWUTUoAbEFqq0J49g33vf78ym1xo2iHJ55YZ4ZFHMIf3Y/OJj6G/fBkhB605NqAYUn1aKxq2BmALQ3lzi/SupNpAkFp9N0EXOsSd+C2XrjjMv4MtZc0/3m+Eu3Osc+vQ0+iehTxVnDSydzALPKqTqFwSAwoJSO4SsXGQ10zWWle1kMHmm1lMoErCJCakWRv9Ctiklk96dpSbMmUNZhOn6WfRfJfEzA7gS5e/HcQHiXHlVnxwu449Bb65LSUAue9E8lE2dWyt8qK4WIwVmwqLkpbKe37VP9nupZNOsAl1Cx9BaM+cxeL7P4Tm5Em0Er9SJZRB6agyDy2A8PAjmH8PYesTH0Nv+RpClQASNE1BJZ4JUnlXawkj2XSWdKzSvpM5KlFFvSkXEtcyQJxpOGZYFnakzKR9Fyjv9CnaiE0QFFE2LyvkfOH/jlHTcTydqWfroAuoaJRSe2YMFBJFW6kjNfuBdvBK8yc4J7m580PyrkuxRuq+JJ9be7DYjcR5eAmg3bvowu0NpUSvBg+HsKVl+07Xw5Q1S4ctL04y5RfJycGLG1lwgcD0Qp1epQG2CZWz2pkZHPy+78fo1KnUZlviZ1ktsqbzlInJEZQ0XSBs/+uPo7d8LSfRBqQOwQRQC2oYXLMFx1sXKihSwBJTa8xJ+Y+1EZHN3XhGCWAt2suQgZzjM/S9cHNmnDcvwW4aSJ9TVFkpL/m8U/8E7yyYANVcT79SPj/Wr60wYn4vrx2TA8cJwQQDzhyUFuuA9C/1mABpa3jJ1ZTkdEjepk+TE0Gmlev8ubZtbhw5dGhPzHI7jj35cIru6KekdjFkMcl+SYKkA3+LdJVz/QQouQijkRnfhTzLcs7lSyqJDgZY+8JvgZaX3SbwTke4CgAlwxxD5EAIDz+C/e95P9pjJ8G9PtDrg+saqOvkx+V/LL6ddqKR+2jNthUOB7K5cuTLQN4p0OjHixW3a0Kp+SPnoO642WeggZm0ZUKQ9ZD0Jr4yWz7HW6pdgZcJohyrszJY14h0Lf0ydvtLKZwPTiHOnB2CnKqlpkFGHaMUr3ILlqLSmP5pep4UoeaSHPVKVQq5QTAe6fem69W19dvCTHs5bslwzv9WCcxK5nmp3awqgxZ+QlkSUpqk4tUboZGqf5sgHvP+3f0CoSJG/PpT2Pj4E+ivrqZtiWA6xI/cSMPYMhJADz6Ife96D5ojxxHrGuhV4F6dgRRt1YvcgSbFgCQcEXIDVKSKcjWryMbgd9eRmdA8gcyAmnEilRHwLMsmrGAAlC8qFQHH7nlwz0zTakCPjE4SiYuMFrdoXmCAAYqspqTzWPNvTii4Rdd9AMnWk4WJpDUFs2xbmgV9m/9FpK2Oc/aI9LnMjMZampMYMqLJjCuB7ghbCdHkeJg5LtzN7OVbN3FInTJL87EgZYAmDLg094sSUSjB51gOy0ZjaJNdD/+P1VzQOyujQsu3GUCPGfSNZ7Dxrz+J3tpazu+0Piw6dNGO3vknQkMM3H8/9v3Iu9AePgau+6C6TlpN/4W0y0wgYzpKzJYriDOTBcu8KRxSX6dn5hBrmEXI10IZmmwME1be7/X3cT/sejFtLdcMnpWNUVyNIZV3KJ9entJlS2dQm8B2bnfhkwmIEy1DhJHiahQlY4Q7tJBT8mLWhDHRDrssk/Qvrb3SnT7b+813M5NyjyZlMxppZgUFu4TVMZ14pZPwHUJiM4AsTuQAh3RzOJvR+Q0yfaTnqMnKEVXbgr/+FNY+8XHQyorzNQpgLjFG7kvom8c0YNB992PhR96NeOR4ChFks5LrAA5iVgYLG1SV3aNImHb6JSOqDKl+doZbR2N1XDDkvTC89wwxGa2vj9dU6XvONxesMJLIeRQo51gKl9NupZzrdKZ2z7HPxez3oI9peOcwWhwy+7/JPHThAc7aEknLUTY5ObaquSKMdhip5w5HCTtkCmO29/bMBtoPukMdX29y7KFNUdqCqID+dWHK4ZeM5wNBEYVDQR2Z6JhI/EWRv0VVtExbjuWkrNSkFSXfjmODqhmCn/oKNj7+BKqVFQC5uWjHh0i8VohcMBLT4f77sO+HfgSjQ0cRQ1AtR3Xe9aFKTJjSyCqXOJ0DJnK/IKlY1pPYxxrRIWLvJ1tWijPbCxfEubkeJJFLGVbwWayKa49+U/Hucim9YmSzaER3CH+a4DOLohB1prhLgeuepRqdxVSUd2HTWsmDyz5drgiQbBK5nzBuTP5eAUhl2lIhfxePPfhwnax5BVDKxWC/Ktobn1Fg88WNcws1t8DQyZYJN6OEBPksKCSqZmOOsqkzuB0hNEPg61/D9ic/jt7KqltkAyZ8J0RvIjMYI47g++/D/A+9C8NDRxCrOjNZT326pOnqlDBd14D6cyEHyaVNn6bDYFyTcUEo4yEXz2dU0K6OllmJMl16E5uDkpbTO/gYjP4j5SzvRZCAYZ0YnP6u/qMwW8lQmt0hZnPWvLK3QWek+T2EoXJwPDOcJChrOYY+N+VcillqmIPdMxZ/YUSMSHeR6fag4Qghb0vVnRBz4mTSCzJwjOl9JfnOpSooeNAR4Q6CVlkq5+mpYs+3trlz24LaFnVsgGe+jq1PPoneygqIgjSPyQwhTzEzSBghMjDkiPjA/dj3I+/B6NARtLKnUVWBhAFDMjMRAmIVchgp6TIRKizmrwqjTIMiUDRzX3xjldOqfX2YAek2Tht4B1V+LeEZXS/VFqXZatKmlPoFyK/yj8uNUtBlQi5uWTzXibU8CfDMqZ57HkeUvEin5bxPx2yWj2zcKJ+rAV082yHhoOeJsD6mDO7gsafOl6TBSGjGtTcbkNN0SOB45y276FkiPj95hXTvPFOfzfBlg/Yl5xq1vKlzaz+5yYwXI+rYgp59Bluf+gT6a6uoqAO867ob7O0HEAHggQcSenn4WEoDq3qgupfMyapO+55ln45zxUJKAaPcv17WWDY7gUkfYJwpBAHsyh9/WifMUZzonL1CnuffWZnVwJriNPd4XQP213bu2LU83CumGKT7liiXUxlyzcLEqgnldxPk9gyXSeJGUnRXE7NW5lgQYKfU8zEbgRm+e/y2F5QStihq+MPMA+lV4T16kg3RsjOhfoufqO6Keb9NYjzktI4LLaiJke8XY2K2nFOHHJuhzIR1G0HPfgPbn/lF9Dc2UAfTdAWa4iSxRwtaAvDAQ8Z0VY7P1XU2LYP5cnUNqoXpKCOaeQ9bFs1XEmXpjLmvvcvsXaGuJYHOBR1i9JtDqtVIJiA7i9Fd6qISgMnFQ+VheZmjG5ud4fReYYfSxDmgSGq++pSbspTK1qm7Vr5sSr8SE7kQ7QyAv1qHau2NFRbwL+n+9qShS0tiGJBN1oTrXXgtDcLmvvCsSn/FOblqjmZTMkPDrJquBZoW3DSgtknmZRvB33gGm7/0GfQ2NlBNJDXk0ZcwAyHlktKDD2Hfu9+D5shRtHWdtFydgBNDK8Wvq5KpmZOdVf6A1YQkpf5yEAUNjTtt6c9u8HuSIOvOnzf9dA06gXnlbNP4DM9IJToq5xQ/3Vx2eF+/lHvovQtzl/V2MvbIAorAZRrBPcVFWc1tHHu4ZcowAPqBNraHOp2p7uixJ4YLnZqpsd88MlW6Gvlrv9gmWVNVTaKuRHuq2wr7n5ChcQMpc7w8/6GM1mRzMuo/yTRHjKjaBu3Xv4b1z/wi6vUbqGQsOV4nwecuyC0KPjHdg9j/rvegPXQ0tW6o+qC6Z4ilZqRkpst+HEIqigWlTsOWlSGSn8fmbRITqaibqJ1kDu36IhDu/LfiBSXQLNoqX1HkHlBnTrokoP6Y0YD3t9ldw6p9vAqSMASPzQFHp8nyPf1nepuy4aYlFSDr7eLGBBAWQTgZEOfX1tb2wgrf9LGnOFzsqFyRHJZFZyU83n03shonjaBNacYRzDR3XirlIDlSg1B1tJktHQjSG4OT1ssxnRgjuG3ATQOMGtTDQWa6T6N3IzGd7gjkAnW+9yUI6otFopSR8iPvQnv4KGJdWwqYaDvVemJOSoPa3ORIfDnxc8lAHJK5HMc/Cseq1IJy3k0kNZvlYJ3MOt85DvLwf0f+JNd5zJSbgFoW5rAlkssuwdaI1/3L76D6Sp6RTWC9SJbFm+Y0aRCejmMh+POnx8D8GOjude7aU2qXniSOc/G3vtHYh+wlnJoM5mRbeNjF4LyK7ARziwwU5oxOZuQqRqTNwhjcxmxeRpAAKJnpuGkRhiO0T38dG5/+RVRrq6mLVzRpaaqmtIMkP7BlgB54EPvf9e4Up6tycLyX/qWYXZ18usrSwJBBFAQhLI9Odie7M7XRAxbm8/pkTCVSCTk4ZKj4m/1bcaf0hyYE2bvemDdBu8Y3VCDq/UP3YmMkMwbZ39StuRtn93PHP0pfHQRKzMfQrTRJI25BGDJotLi4eCtWuC3HrTUcEVoK6rSb/etfbpxR0oSKjpPJFwmVp9hXko+7icVSe5+FOILQKuGZiZF9uhgdkJLMTWpGQDMEj0agZohqtIv2maew8alPol5dNeIhv8jyeIdr5i9bEJCZrj1yHFz3gPwvhQxSjxUKyZeLVFlgXLJ1pMdGplLJeuEAeBPO+y6SCynon0yRTrtrQVhOqlFnIVPgEWEUGRqYdLUL1Kf58aaa41S3T4K2YypCDt2JhvX0pXJcXdrwQfWuBhawhd3JgsrKi5Ol53wNoN+6FQ/czmMPGi71Yjcz0smkjtnnoTTvaFsnEjs/ggStzWa8n312gtv5BoJ9ySyrthQENNq/6JivjUCTtBw1I2A4AoYNqsEA8emvY/NTn0RvbSUjcEYzgrR509KhO6lS58EHsfju96I5egKxyr6cVhikGB1VITU5ogyqSFpZ7qXpd4dVZ39CFoSGXRwxaRjGp8Xpd26OOqZb2Wadcg4BF/f0qXcFmOEFna4PFahgmZPpYl96aV78TgqQD94XAkHM0G4MhZzm88zmHVcPq2jTZQJAs8zYmdiP+A4de/DhDMRIE2qSXnpWCAP4QG1nWiBnBKRE5BDZVTqNXZJXQjois32WsxQQjYGlBZ3vNUmZ4ZIZmUv1Ry24GQGjEXg0AEYjVKMh+OmnsPWpf43e6prt2um1jiEDJQiBBKSEBx7A4rveg/boCcS6nzVdNi1lM7JaGhylxjlEBqIwBUSpXve0BMCL9zJ3g8rvO7WJgBGvvQEZQao7RPJiRbPZ/PZ5LsqcHBVC5BlaOK3UQN31l0cDhXzOzGdAjW51BRN+5jeWFpXV5Pn7O8aTHyqUxGflZQJ231AoJTOj0epneRVnXmkDHDKot2sCoGSorlNdarfJ7CeJA0ZyOt/JNNNE5zyAmJ2tVnpjpPAAmhbcjoBmhNgMwe0IFEfgZ76O7U99Ar21FUeMGH8ZuO/S0mHEAN3/ABbe9W60R48ln05AE/XnUmYKh+zbefOy6MPpUIBM0H56hNTGgA9XbS+dv/zhibxIN3dATJf+wXRTAikYk8ZR5cICcv67n1KL41EhMNjdt2QfbzuWNComY1p6O9dCeU6vQYXRQQDTb6g4XKrOsR1c/BubxHXGF0vlrZjkVGy3QfTKes0MABjzaK63nBHtyV2gJSYtp41kmEFNzkBpRxo64FEDahqgGQFNi6ppwc88ja1f/CT6a2uovGbzVOga35pc5VRlcP/9WPjhd6E9dAQxUGK0bmlP3oKTK9t4REMTJH4k+QkzTIVM46qmo+y3CbXxuICbMMG2AjdBGwvd1DXv9F5caDRNUqCSPSgzQInsdxLfmYu19yb22PAt8an42p47SWDzhHmhaSbMI9x0tm77sQeGow7cXNrMhVyiaATkdbkvZJzkNMt9ZfXExi/FrTm+2bkPeTGJGUG67ur4EtMZgNLmtK8m9SvJpiaaBtS0oNiiahvwM89g69OfQv/GetqfQNVoCZqUjQWS+TNiRrz/Acz/0LvQHjgMDkHjcwqi+G5gdZ19OtFysif2mNvqKSc9OXJhcolpfxM3ZzLyEIVnxisWtFjUXrmAvgomJTMekwBwNX/snldSVh4rld95P4yQthNzb0XuVua/wgCljt/ZfWZHtKzQXd7M49aB70zYXm17PvBZ2TKvxWtq9LQLQbCbvRxH41j0dmROwEp0TFoQgIrMlMAqhBOEaLvAiQTIc3hANB2PGsRmBLQtqrZF/MbT2PjsL6K3sa7NZ2WNQmHmFLOQzG8w8NBD2Pfu96E5dBgxJzxTTvninPRMYlpWZCYVIaGUcttS3diSEHJcsERvS//L5pgljuU0din3qMO8ojndvZQBfWZR6aPpuCWE0SGGDqRmv3lDwlUrmBYrGdJAJaPLSSE4EooRIKhgNwbALTO2u1r0Th57aiIUkMtNXFzMd+Ay2QPxmzEumvNrMsYQSW8GWbqlF9fOjle6cRsNOiQsTXDStLblVZaSunGHmC0McAXb6jcVitZNQPv1r2OzqrDv+/8DDOf3QVKywLZHOHXCFfKzCUD1yCOYx/uw8eQTqRtYiIU5bUSTxsOM3Mw5NTAiSsCShlR0g0aMETF35k/H0wUDhCOiNQsqNmaEm17H9YXZ5jlbloO6V1sSe9p40glplip/KoS1E8MoKIrtOsFpfEpYqfvsDsUrF2/nhQSxEvVdOm69mQczRtyWZpVbkMKXEvzEGVwAqyROyJZNcmlRihlhffr93HUJOzFucEF0823kBDNsDZZOxBEV9i7WIrTg0GQhQ2i++jVsIGD++38Ao337TJIK77mcP13CTIEtAfUjj2EhVFj/xBOolq9pwnSSzDE7I5LYzKDcEcy3ZmBYzVi3Kzns7dJfrrO17maE0n/RWJvegRWFLOYZspZcuBQElTsakjEonnXH01DAlfI58vuV/qaMQ62frrMla6njLi0tmwnPuCIsfEcYOGEPINf8302O21MuZYwTmsJ0NJhqPuJCvujWudKBGaYlfbJbtxi0C+2mb3Mxp88a0If5+jr3/FwNbrOeTUtuUzvtjqmJVoCUFDIYfe0r2Pilz6C/uYk6i1ctghh3cHRqAlKcLjzyKBbf86NoDx/NwfFcNR5CqgYHQUp51P/NjVBjNsfZ0IhSdnv30vmA6AzJtkw2E61kIXTq24w5xpBatUC8vrDVCjDUkv0g/HhEABYmilWOO+4XydoBKEtUE3q1jKKkQS39yXv+mSJo9xO1R+qa6caN1b2wwjd97GFvAUJABek6bAHQ6Fw3Ksr6/Sz7VKnEY2U3Zf0+96O0JNOORiuHZJNcYBcuAC4LkyeaQbk1l3RXhvmXlLQLUwOM3OIRoWqA9qmvYpMI+7//B4D5ebQx6kYi3hdS2rHL0RLQe/gRLAbC2pNPoLpyCSFGUJX9yxDyRiW5pAdN3sAi6NhFIJkGK806ldw3E9TO70l0mu6t1roaHewvKRlNej3ClMRE30mtHDGFAd9LswO/QdwMknCFxnnZmIpv/m5ep6mQ0PijMJt/ckGbKwBtMGMJwAruwrGnnibemPZOL7kJk4TWWMC98r1oKq+38nJJOpNIsXypeF52WdeczQshAe4oiczZLJceJwC05YMDWRB9RopUjOeMlJGgmCNQ06IejjB66qtY/6VU2qPv5EGbwtQlbZtHIDQEhAcfxuJ73ov28BHdf4dJauly8WoIYKpUozFXsDyd6OZuLEajTFlkxcjnDCVCqyo3q8QzF8MlJ2cC9lJkwmM7AkDmxa2RA3ilKls3k/Z8BcKYdlJq6z54cumPgCjSHE9bOYC6ihogOsAIVYxhZWFh6dascBuOPTFcK/swe2Zyc6rwLjwa5kOvQgTSUAiQLleW5yZE61lNTI9kRhaZBt18HNVsohHgmMG0MnLDGZ8CRmJSxjZXFkj4IJmW3DaohiM0X/0qbnzm06g31hXO1p12PWIngKObqxEAevBhLLz7fWgOHky9RVyVeGrPkP4m2dFV6wvhTCgXOvHmlzu/KDjkcq5sTH6TkS4iaEnIhUkpz8uuJ4rv7F11WIWG1K/T+jL8iZ2ldF96revXU+/LurcXu4epjDZHFmNPYkwzY+bueXB7yjTJfpOwVceB9vl2ZUDYvd0ktIxZNQ8VkyF3JUdRTqMWLeYsO578c4hdt6oJfh0ypByNIDn3RLFQQgtqGyAHy9GMEIYDNF/7CjY++4uoNtaT76WPNULtmk1CKCNm8EMPY+F9H8zdwEgD47KJpPS5ZElgVbor69i0hs4LQEZGM0XW2PclDsEo+mJ6j45LGGEsidm5X/4b714YM5Rm3Bii6NwNewljfM9YvkWfJL07cNpVolMxJttPoXwPEkIlrsbzcu7csadMkyr4TfPK+VGz0nfgkY3bHHMkszOjRmR6LBb//CLmilOpOvXOXGZYJSgxacWMHDtdKFBwKydYReNJrE4C6LFFbFMVeWxSahi3DUI7QvPUV7H12V9Ef2Pd6vqy5RWk9s2BC0IwyHE6evRNWPzA70Vz+Li2Z9C9yR09puvs/kqnJGGFDnsrXg7AAUUFY8A9gMixo208KbSozKPPhTGBZj5QiXI6h6EcOCkdAOzeR9Wo4SNUCodxDcT6jfWkQaKgIlWNbDOZ8lIZcyTmEeHuHXvqaQKKORmijHik8Wft5+x+4wlSfyCzpdEEpe9tOeSqEvdCzhrx/pd175q0JKV21Wd1Fkp9IuUKMTHZlfZwzlBJZqVUjtcc0T7zNLZ+5d+gv7WZ2qprRk4pYdNP0xcEoCVC9dhjOPih34vmyPHcisEM6dIyGLcOCm1e+C82+RIC0BnxbpW7rNAiIlCdpCgsWWQNKHnl7m5pnjPjCmgx1ovBBuVjcJ53nWw0Q6hDkpzNaQWSyBi9VHJiRbmxue8Y6DNo7g1lUhKnltN+81KPBBq5O7OkoIU0i17OBBACU64WsKqASnwzMQXUlvdMZWCLELj05hHrs7vGzm2xIHHWbonPMpOpecm62qL9KKb0L+SuvhUxRs89i83P/Rp6O9sIZG3OCz1dCCET300gVI89joMf+BCaQ4ehsLUzFAAveNzfHdRO5krAEW91K9yha2K+XeETOy1mfF76T+YO8RhdA2YBuxcu1tLTiSroTC/C4+SkQzLXCeAJaKisO4zZzG/0Pmm+xrV510QJ0H4Q3spdl+cOHntsIhRKl1RNAclntI0PlQDy+dK1mboLnlOxCmwtz3qZZW5c4hueegYsCIwcgXkXwoEnCpEDKOJ32bykzHiShK1Sly0BlxiomLH77Dew/rWvIHhkz6sSoQFgTFSPAPTe9BgOfed3aRiAXbsIMfGMOFnby5XrYeYadV7dABwbUyGPim6vHdNVTGNRKbHzChNel+Wert172SrRPiG3ZoW7x94N4GKcNpXjboYAcKagPdsRilumSb0Mxq/cRRduD6AJgFZibrKq+ruHoK1nvlVsmVmSFoLNzgbGgq1FWlK0mRmXbnJa1012zFasVanyNFMi36OAreW+wtSaigQV4XJOGxvQ4hJmT53Wvh1jDkPXgXL2UmDG6MKLWPnKl9JpnU1TuCQrnYFxeWzazTuOVDzfTCrfg1PPHHP03CR1PSrvqns71tuBLgunmwIdhQGofD8PyABd2mATHkJvTljr50qLxcuou2t8TQC4ZaYt3MVjD4HvnAys/ls5+TrfwUwUKojGr7lLwWI4rSZ0kjewL0wZbwKMW9tmSox9kp4T/QmmgQORa/stCzLeuo6L7I+gYY+2jWiPHMTi934f+MhxtL4gFmYORT9ytuTfwAy+8CLWPvIL4JcuaH5hgfJZeXKaCKnKRmnihc60ON2XznFaoqj0puJpyjNWeMooNtzR78prOuh9Ea9Oa802CR1GoPyak5aX1M9nnfdu09ZuiY9dzDA9yDoOPcOv9wQRdqeOPTGclLELIY7jRk6ikfhsTnUTLO4i9rmz+6UPR+mhK6e4bJRyUdSnKEeizyg+LOY093JmhuzpZhn7mdkyEJIAV9kvILc0p4D2yDHs//4fQnv8BJhbdNON1Hjye38jMzsAnHseqx/7BYSXLyLENpu6DPhwBpI+KEbeqRAodwUdWzjT4LpEhFRZQTaqjHoWJVEE3R1JtdbEZGh7O6Hdbr6nHzMVa9Ghlc66efBGkp7tuZ22ruyX2VXtF86cwxnMq54gxu/csSeUkoIhh+wWyqSHfOvekMtPNV/OmXodcQNvjpoP0PUrbIbNguFxqQu5jWmrjktXPl47IqdKbKYUiE57vmVCrwJiVYOPn8LiD78bOHU6b5eUbiM98f1AvNFDROgRIbx4Djc+9gsIFy8gNKNUiS67v3hzrLgP3PyIdcuiBor5KGWLj0JJq0E/IZ4I4Xw2tg08HNFPJs8uM3S/7khJmQ/32SslEHslT91l5pIx/Xgm9qIpxhQXmPhU3i/rrhy31HDESOU5+Z064JWbidJx8s6rKPdx76M0/3Q9RNsJhMyTz+2I0omLxtnE7QhH5KIySE8R0g0W3Q6nVa5Xk1blIYCPH8fiD70L8cRJpF4qZL4Qu2cC8PvOEQE1CPzSeSw/+THQpYuoOGp8T5kuI8KS2yh+WUHrnMATDzx44WTT4vwqN0fknVidRxo36yZnZ5SnkeRCOnOakJBe/btj2oKhGzEW6wmjAb9WcMzVOdcCTuV5cmlZPdCV9DQE3mA+HAMYtW0Hzeo64+PSL7sAerrpxA7aRO4XZ3ZanIaMQbqLVtwAJWFR+QBZeFWXwoS5KynnluQcrCJbq7OpQkMV+NgJLP3gu4CTpxDFV+Wcze+pUkCWrIECErPRxZew/OQTqC5fyi679c/k3G8FebNBDVPk2xhvMCZSl34Pd40atjq17O7hrfix6nH3Ml2gqvjLEbcGijqMqt6Ic+58GZV/HRMYQjEp1tbtTVVOwWRBK8IgacYOnSSa+lxA9SzHN5CGA5A3LC/eBtFt0siQ/PPuIvn9zmD+kRNSRe6eW0BdCK9SJ4m+LC3NJ7es+jJQ7wBzpryBItI+ANk/o6Ilgvys0VY14vETWPrhd4NPnUIUfFxMVqd8Retx3tUTBFSBQBcvYPnjT4JeftkaHEkj2yjZLm3eZlccfLdHN6ViB2Gk4MElMwbGZLj4VB3D0aWGuWUt5qpkwMmHdr/qnEF6f+cSlkvHZglM9kA7/tUkl2GCD1YAbL5XO5cm5t302/yxp65dsrukaAXRXiIpacK0+kCnuadQf0P8GwVQNCVLRJJrmCOWkcydxtSALmwlyGk5osToET5IToBk5ufuyCyNfmSL4apGU/fQnjyFpXe/B3zqFBru7BneOcxc48wYDL5wHssffwJ46QKoGYHbUeokplUKDTg2IG60Rbv6K6nHhOV9yjv5skkWmyD7cjzuU5n9QWbyws2rzZ7F3TrOrk+56tZHupHpJwKG+HxGX2Hhr+0YCBZKAo/5bYUlDBOsOo5Cwxp3jbmSoLdzjEfuJvPdkuGqEDA1NWXmk0yDwuZRiXyiD1XA7F1NZUHohD+PzyxHJ6hiOWkeEIgEl7kgu2va7EaQlsykHUmr3OSnzt2RbVvh1E+yh1j1wCdPY+k97wNOnUHrFlE3HsnQsidweWwFABfOY+VjHwHOv4jQjHLJTy7/kcZG0kezlS24fFVD9j5y9suEtp/23K7p6b9Ua1rs+7IMZixoT5218t8Vz/W5q+ZeOHvC7pNpILpxWijGjU14vYvYOlO4IBNNJTOaE6WgTYM740oTEk+A4lvfUKAJiBDqGhgM8p9k66FpQeMmRdno6yYImkyZX2u/cHDNST0I6tawE7ZzX9j4Y5FAmwASDmTdkbUteVBtF0MP8fRpLL77veCTp9EWG34IzJ3nwhWLyvCJCHThPG488VHg4ksgbpXBSDqGSX5mG0Ft0iocXXs/tRKyEyRMZzOnEv2VpLQPg7mXGPN9uq75eMzLbkiTb2w0UrgE5bqWo2D18azztZiKwmBWVKrzfjPJ451V/8ju9emvPojm76Z9uScfrluhXcCwnPyVoLrSzECFmcWk7oAq+ovPfZKAbidW01klu4fufeTCF/mZpL4EmYkaQtpEMVDeQio3aq1TS3IOGSA5dQpL734f+OQptBwLYdGVqKYh0gcVAbjwIm48+VGEi+dNe7WjBJBoK4fGSoK0TbtpMtM6CaJXQtcpYbcWjomKlBfZs2DcZ+IOU3Q1h5/uSb7UBB5ycs424CQy5imMGBfbM0bKa58tHuLJ6z/2bBcBMHIqLStbLnku7QBYxV089tZEqG3cIKFGdrETpkpHU1cC+5JiDFl+vQIMLV5iYZWXVGYzrrPLkPouCrnNnNdsGfZnaS8eDIGkvGd3KgSt0VBAPHUaS+9+D+LJk7ly2I2V2daRbFok2hYCwBfOY/XjTyBcvKCajXJRq/yOpgHFrPVyUnSMthm8pml1JTxKAVhQW/fTTl9IFRCxwydOUY0jkjRG112f62Yj0WJkl+ZFekfyjlqmC3sa3+SdINervLc4iIzfXykJDgXRKJNTH0xzdxNCuXUcDkgZ8pKQSiV6Jsm20mqu42Lp4rBnEDKJZv1D7DoFT/SDNMlM7p5C/LqwgM/tTF/nPbZlz22JrYW604o87enWhBrt6dNYfO/7wKdOpw3d/QK5gRZKPv9RgYCXXsLqx58EXbwIipxg/yYiNqO8I2uuJm9T9QG10VDKzGQhokMkUNLXjIqb0aNLZJaAcgnse5ahghFVrinINw5I+Xv4LP+xw/v0XL6Fil/qPMPzpxfKMJDKxxnFrO0CrkJZNh2lieuAlVUGXsArMPftPvYUh2vZlk2K+uQtg6RG6Us7k4NtiuG/YpusNCnlC2tbPWduqK9yk4kXLcR+UTOjAVUq9KwdWFK7OFsd0IQK7enTWHjvB8CnzqBVZsYYQRWgef6uIgIuXsDaxz+OcPFi0l5ROoGNrAGtlvkk341zWpeUPBVNTiGmmOkfy/qYTCbKNPkkLyoS+ChJ1sI0EyyHYi27fUdF7FiJ6pjG8+uiyOp4ZpJ1dxZXwERaYcKSpchNGmo31AS5qzPLCwTchNkIoG3cxWNvXbtCDenaZQvBKo04RsieVj6HTYCnycEY+8xLQm8GjfdI7Iws5IVzGogdEhnyhhliQoq/lqB/MSV7aAIQT53F4vs+gHjytAW15aa+Clo53eDqigh4+SWsfeJJ4KWXEHL2CDIiGbMJmczImPw3ib9xm28XJ9pqvsOnzwrumm5FgvIklSOmL1tYgMmYaVJC8vj2Nn4Rbd1sduxvqxhJ/y/O7PI4WQihzLlzJkRXunQFoaO58mofAuHidALPEHgJd/HYkw/HMW1+yAWzuWklk2DW9DXNrLGCIwSdLGd/syS5xmQKkj1/7MhinNTkyKOihEImiShpWmY6ciXbAuctgquAlmrEkyexkJlNzDVPZgYjuyEoswXg5Zew+uQToJcugOIIMTcgSj1R8o49TU7d0r4pee+DHBLR/G3HdUKEATnskT+ljAqpr5oJsjAdXUCe3Z9CgrrpkQiOQAVPMaepFNuGnZbtMl/KBPGxSee36RNt4dkLMc6VE/l7ZQ8yjVcsBEFj2cV3E44C7RR02W4OgKdBeAjMv74XZrkdx941HI+03q04JsRG/N7fTjegxJlL0zP9NLX4Sm6sMJqsm/bBFySSMgop20FVyYSUzRKproG6h7auEU+ewtK734v21BnpXolJyUyJ+AmyWUTSoQR6+SJWnvwo+Px5hJha66FtilZ74q/BASScU7iiakqC4zXIkygY2ag7kjhBuysLtGckHsr5hLt14UsLw6BEgdxnWo7joeMOGANhYF/1kSzkDuRSBuuLV5b/dfCNQrkV/knJ/i7V3TE0OYOs9MBz9f1MWsY3kA9HxCmdsGNisNkoiRhye+1CbTvHXeaycJvZWgpMcJVk/uxHkc5k4IBoNzX5MtNJ9oikaKWN72vEuodY98Fnz+LQu9+L9vjxFNpwK2umrdPR4k6B0rmXLmLlyY8B519EJTB/1mzc5JZ7OV+SZPvjGBFdrC1llHD5vpmTitozkma7rATts8qUXov+FrqXjHfrChzY175pR2R9YWjUxdcxyvQzIDCgfScIhoIThrBqppLPEe3GAs1qLvwyNUP1s5L7ZK2IHIqpmVHuRt5dSInLy6+OZb65Y08aDmwSTReFbB+4zlt3rrWFS+vA5ane2ZVzOm5D0QiWyJiBoPthh1xWg2xKchXcpva1bozIdQ9t1QPO3odD730v+MRJtG0sWsMVEtwtngyhAkCXLmLliY+BM7Nx04BGI6CRnXiSr2bZJK2mbfl5MiPKafxivzJSsCMBQcZcBW85ICtdZqxIbP61+U+kv2uczE2zLJJXvgBStaskMmRlKsKwqDDvaCPRqlwwY9cupOL04uiAIpJCVxq5nN/LI8kdlFatNAKAaQCncBePPRag+rzGUjoVez93GY78xPBY/GhMq/lJ7ZgSZpwG8ws4OGbMY6wIXJF2M1Zmqyugl7Qbzt6PQ+99L3DiBJo2ji3guKqlBHJQYrZw6WWsPPlR4Pz5zGzSMFa2OG6BmEIA1KR9DFJWSdTWDb7uTQues7koQXs1bgtGyuvh5kNncqIZxs4S9MnExq3pedF8NdepmrS/hIxAwB1RlTlgn+mEmfMLOQEi/ju5uWQu3EYvnCctAXf+Yt3gobSczCIQAgzG4GRjye+/CuA398QDt+nYA8MxZMdR7fOR36joxdXhnm7DWPvc+WyTLy3mX05UQCZ/IL+T1LQFyhvVO0aTrX1DyiBpqxp03304+N73gY8fRxO5IARyBFuOMP2sshm5/MRHQefPp0rtZpg7NGdGa5sM+UtQOzrNJt3POs1v1ZfJOaDZPLaeL5k8gkMN1QoodYFoQl/BbSimXz3fVpxMmxXrLn6Q+OCy40+0d3DbfSnKqLvjyDuykwe2QYh32yi7J6X2Hk+01tGxFx7+Z3k2F+P3tAsA2Afgzcz4rVvzwe059hSHY8TClyhPMO4pNkJX6WgvX0LcDvDwCIjcy00wue/Ut8+SHiTB7UpbIUgCspTZxBDQhAA6fQYH3/1e4NhxjCKr3V8gYPKR4zUGJWZ7+SLWnvgF4IUXEXLxKEapZyWN2uy7jRIo0uS8Sc7mpOkH9yCYBmJCkA09vHQOpP5b0kOZYLyQyKadSnlBLrMpqvPuwA8pYVJz1F52bP3Nd6syQSStLaAIcYAlXXPepEb6fAp5k5FPkh753Rnaxl4knrcA9RdZFNv2rBstcG9UMOGk3/MnlwH8Sjdn9E4ee6j4ThNS1rux+1cuj5lAgoSUdjrnyStNpa7BL5e5aI73WTKjhvwMyi0R1F9zG9dzFdBWFfj0GSy+531oj59QYrR3EaYj+HxFbfiD5LOtfuwjwAvnUGlQ27JGWLe7Sr5bquDObe/Y7TTEnGKFOsEOTSV5nyyVK0NbFUgpWtAZ+KF+pytpKuYcXp4RMJ4fZmsOp2m0twzl98gzEqv0ndT0yaJkIIxifk6IQHRbN0sSRWCtgBBSKFIFO2M3lDHTgsMnbR1NMxo3Rn8X+LADAy1AETefitt+7AGlJGfLi2ngew2ayr5Z9oO+rM6Rk3gyVZqqPkHKMmtisjGstUcoKrTlX9Z2bQhoT9+Hpfd9AO2Jk2hiTIFqN+vWzs/138w/ks92ESsf+wjoxecRojDVKFVoNzlXMgMj1DSJEDkhkQKS+EQJz2wSxpDOzYxkHnMIminDoQIEgc25oqQBbmdiOuQpgLQdnbcQfJ54Vzt4n1mIPYg5yJzNyWxKhgiOITOU/KOk0UhULqfa5ZDqAtPefGyqRmiqY9moFp7ACYpfKSTaaSbkXlK3M0OXLsWGpyNgfDsB514N03wzx96qBZwU1VUjVwTqrXOfWtLlHWd2lkHwsieI2f5Z7hGNT5jE2ro9SOq0hzZXFZoQwKfvx9L7P6gZJMGljRW2vyba2qtWIODll7H6xEdBL76AIJs3NpnZVKu11gqdc8qWaAO2FKNEY36nNGG0Km/igcRQ2S+VPioUKkA/czV4Dt9kSgFkjYH5andDFMb8Hnaj8d9QgctLYDszW0zMQ23e4FBDMZI2luiDYkQApWyamAPoISST243AG0KWylaSW/ewbskC9hiN6Tn5FcYxAuXCAYAXXw3DfLPHHjJNCLH1mQYJREHeZcXlBjipJS9pPoO0PjCeysQRbabYYgdOh5ZM7HvPpntat63UDKhK0H9dg8+cxdL7Poh48hQikDbeMFs2gQYeHGMBezhpwcuXsfLxjwHnX0Boc0lN26hWg9S1xQZoYvqZE5HLymYj5yiET+MaWhhKwZEgpqbsIWc7p8oMqcafEM/y2sLIzmvw8VxK70pTLkvSfjWRc5YMp/ekXLEOMXVznVZuF09oEq3EoL394YeSB8q+Dbm8E5uPVoyQ2aWkOS4jeycfp/Tmt1/5vBo7AN2VjRjluLWGY05Z8071q3/lzQGUyJEQgi2kmKNRv/dEIqUZ4sSXeW9k+5EhU0Ru+U2E3G0rbf2U9lqrgPsfxKH3fwDt8ZOIHB0RiSiwqQ+ULH1peFsRAVcuY+XjT+agdjIXOTaa8S+aDbnEJm1tLMyWofMolRRppaOXTALSyG5ggUBVjbYKOWtVmC9Yj5Xc0Ei0HIi0cY8IDDXP0WU4nXVdK0VnTQXqOun5gm7G/D7c5p4sOT0tZo0cWyXuCnXKrAEANKqB0iNjMRSLDVpA2hfClhZSVxt3tR+7D2m86qTzJzGOA3grAc/dkg9u07GHiu+YtuIlewmP9iiKNWkCvOmo2gM6aVaAaIiIpDlJOzcf29OQkJhXnS5cCIQ2BNB9D+LwBz6EePwEOCZGGgvsOl9GpDoRUBOBrl7B9SefBL9wLrVFcJoNORGZJajdWB8S5AwSYmgPEmVvlQ4y9pDfM/e+zC0e5r7t20EPP4K2jTYvYjZrnijllC90KNIYWTWYvHtGAwWckOYUhSUhE1OYZewAQvuOY94bgqU9RN6QpaoQrl7Fyi99GhS3Aa4AbqyiW7QOSfxThkYqyKlUgSXApK82kSX1E/HuPFEaECfzQqsgnL+LmMlefTgxB2Sr3c76dOFZr7nk5aVAtOsMu0Cl3lYCtJxzajvopIdr4ODtyAQ6ez+OfPBDaE+cSO3HA4zQChPPLUI2UQIBuPIyrj/5cfC55xFGwxzUTsxG4rdJNUDOkdRmQJKE7FqUOyOumBGdk/yPCIiB0H/0UUz9Bz+MUcz3AbT1gF7t0NQxZlHI3KN4PPb8IvQBQ/dK8LKbX18CK9odTXxUYvRCQPj607j+uV9FtbuTzYcMenlrVgGTDGICeYcbYzwZ5FhGn5c05vK5NzUrplvRUEwB8QIBJ+kuBr/3oOECqqqH0ah15jGNLWOxCG6tfSKzZyYL65k/pRMjz8k+H/kP3fR5vo8g0JkzOPSBD6M9fhKj6KlJPB7bb9ykIOVN7Qm4fAnXP/4E+IUXUI1GWl6T0rUaLbERVFIaAFkDV9ZNIX0KlU+zEoGhGfsqMNLfLQMNAy1ZmmJSLOwsQ+4QoLcCxHSHzoxMgp7qrjH6JRWsVmGunrjzda3viDKDJCEwoWWkhACxUMjPdRaYrv2CoqVMbq1lZMVy66vDj5zQobCytaDskJ7uEUtXh1GDaPoNpeF8+pZVBpeoYgGa3GL0pvHMlGPHmAU244W0AgT+bhlGZwZmZnDyh34Yg1OnMIw5FqTgggEknVUDcooRcroWv/giqihNfrJ2GzUpqN2ONDdSfJgUmxIzUmhADTnziYIM3kxhzrmfFltj3RlWuzpb3Y4T6r7fpyF6lmw97kuXoFB5TFo237qgiDwIHTiUtLgjMyK3uVperg8AOsgk2bqb9YHCl2OJ2XWox/7v36H7FuTo091D/TqacJc7f9x6bwFmNNJ52WeOOP9MkCwzJcleOP/z/mvXwMmPgW6v2/0SgNsBPp8vjnhMxLq7iyv/9jdAK8uJ2Nn1cnREoj4QGTOGSy9j9aO/AH7uWYThLng0BEajVGKjJqRnNteDRGvbWN81MFI8ytMrl4CE6BeCMZyYU9ELNCtcc1PhveixBXMnumdLDqf/0v/T9ZvERBgTunIPXRZ9B/tb15bMnGcxGf3+0uq7uW5gkN4x3iinDr24fx5HyOsfVYBNMo5di8VbMsHtO/bWYqG1au8OSznThiZfDOiOOhO+sp1z3BdjUqd0HPJnvo1c3hzxK1/GSq+PxQ98CKPFA+YLkJd2pekRLl/C6kd+Hjj3PALnZj/RgtkUI6IAJq3VtLHEoiRFTLarcgBDUeWA0gSGEwAiBAIF+BIZcia0mnNWX5Okv3dLJrZLME1FMt9jzGpxPROik2W/dSwjTUCWm2v7DQV30vsF8SvduRrKiOw30y3G7zW21+syrTymsbn83sN7hVXjzfybi647cdx6y2Ei9OuevpBvw62DVU3muSUTnzkh5Zs5MGTioqopi7wlcFZy3LlJJE0tqmPE6CtfxuoTH0N/fR0VdcwVZJ1CQI8C6suXsfqRnwPOPYs6plq22IzAucyGRyPE0bAIAVgicus0m5fOtrjWaduCxlqh5qKy2h2EKtUS7LQKM+l9dNJNoRTmnSmETKRcKJ8xwZjOklCNr2IgEwg3I0riQlGJVirCQS47SQPo6DC08wOFSdQa8maRaklh+oL4HOkZbZJmgBvQZGETfiUyvCPHHvb4RpbeboXkdcSKIlaAg+EYxTv25O7n7q3mKBwjE1wmAcNLPm31ELPBoNkPKSBbNy2aL30Jq08+gf7GejYvoxMQjF4AqsuXsPKRnwefe85KbEaNtrJD7rKlPSRzGIB1sw22ucmCIMWquDB1iiJ5dhoC5ndEwDZ+FNHNRkZj7eomKJ/ull3s/ifiQFt4Mor5GLupdwAz73Wbawkzl89CKQg6gtgznZqNeY7YJ0Co29Dp3eJAkvH374Anqh3JLHPvy6VftgEs301Hbk/7w1nQ2SMa/rdyCsakKBcnQwxnzn3zx072WsLdnh0R+htzzNojN1ytRyMMv/jvsPzRn0dYXTMzjVOJDV26jOsf+XnwuWdRya41mdlC0wA5HMDRKra5ZdsGuZVsC0YQglHp61/aBq3ZGk7jcc7IML845kQTV8Ii2obHCU2tUnYmfsd3MjPTV3SPU9i4X+2lBOUeRzb7FgabTK1mtHscuSQDEyqwzJiC/7056Mxi79MVQf1JzFjoXyjTpWmdBXDwbtqUe4vDFVke+X+MEvXLMyb+DADdZiiZ8KTmRxcbkuLUBIxRKioeP8NBwC5coEmxbUL9cl1DzRHD3/pNrA2HWPrRD2B04BAqMOjSJVz7uZ9HfD6ZkdyMwE3qD0ltC87dkaGt7JCrtaVvJKuZRF4TCUPk1COQoLnevJK5cNMm44/RqhiYFAwqSEzpzMwjzn/Ls7X8x5ObZNfoYph14nNIufscu0H+I5gWzWsRde1SeIUpCyFzZosxAM6yIRTNh7pW1Jjrr+ZtyWRFKzxPp4V1TAXt5MvXQDi/V2a5Hcfe9vgmq7IunFi/GAoSoAhOyy/ahXkCFKsT6ExXk3aZaEOe0ZildsgahyKAkDIXFNwJ4DaiJsLoC7+F1abB4fd/CHE4wLWf+1nw8+dQcYMoWe65QluzR1ofVyu3kCJmhz5mkMFrnwkAEQDtjCUmtCYBE9IY2ggKLWqOmKISDZQyIZ15hq/zLtjaCyO5htRbEW3s1zLrPtHOJS0XQEpOoXVmss+lTe9UhbR9J4l0zXmXcBo9deryDNIVr04oW/yg9C0nXFfcg620UP14nbOYclmBTQBXX+k+t/vYQ+AbMHTIiw1nHHAWYNpQhorsAL+O1uAFqiWVQLjUft6qR5ai6VnSMFVWP+ZxjgBuQaEGhQgmoI4Vmi9+Acs31hBHAzTnL6D24Q3JFnFwfxHMFkQSyOlLeYxug3tZYBmthrAMcZeJzL1TWGN3iASOBFALaoDt3/4CdtdvoM0ZKAiyBXJu/ef8W1JNChTejsy9Ms/NiLQERDQFzXl43odO1kve7YejNbVts5YGo6aAsLyMMNh1HaUzyMRR/Te//ZY+XUgjW1E+5ucoSx3Kkk2sSNe/aQoP+bM9KMP7iHCcgedfC/O8lmMPBaiEwLZbqJpPhd3rJA/b7BRhg3xm0kc6G0lGZu3lN3H3UjsBEllkOfMH1AqvAYggrhJoEdi2EQ4RFRoMv/4UwJyYjYyk0DKYG92JFGo+GrFYEmzW81HGjiI04V/UCxIlYZYJYGeeZqbOGmLny19E/MqXbK866Q6d8ylJWqiFAJL+Jy68IEPg4pfuotqyeb5Mn5lQZdEq8k8Kb3OGDUfLL+XYqI9LDITIbt+EhLRaLLzTNFZMUu3u4sxET2IQT5QhRmLX+rX1yNUsHsSB+cQZGV4G6Hog7t+4sTpcWFj6phnqVsceNZz0EJHydp2qIrhbFETKxBGKybW2CkYQHMsSQjkvkhAs6zfiG1gDOGRT1CqeKTIQImK0rPoCWfNmUxQfsLGyE45WzSxMAufudNFAOMJ19y/kMDsyE2ETGZQzMLyWqgKVu84ysnYIieBDyJMTtMJB8JBum3ijtW7o1/1FRsIlIAUVCgISKdNJb81oSQaUu0mDBWhqdYst5D3wxuJ7BdQ5ARaSd8n+vV8I7l7j8AJ04o2kz8r/kpTqMdNcCLHhuxQc2BtoQlROlGimWKxLZy1LXwKASkxypxGs67B8GLz5rosB7Zyl2jBDdEwtFAzIi0ERqXJaTQ1nimiIwvlS0uM/pqz3Er5GTqyFSfsu0Rp9FBtBdrxeZ5bnOcqMFZlBFSP1DWGAQ9LYnP3UEFJ5TzDTUisOxASjXCvmnh+926OumBmMaShmcna9KXlvltCLzJGYi60wXqt/izYU7QaXjUOA5pvqffW54xUicg7B+nIa440N2P1NE/6ZuZqZ7wZAq21bxaWlxT0xzDd77LlrV6Hb2b1C4S+QAQF2qjITA9mccrKfPcqFcuElezyfhww8iAOdvk0XpWsbeKOfYmlm2b0FQEixPIXmJbQA8zFIBYT5GAq9e7DESVxlMie8C4RMP48ghLw7kTNRQ+oZkuC+pMkQkKq/cxsGOK0GMSllbOIbO2I0PaqjNb7PM6SrIn47izDMgFGeEwar+a3V3CK0WvHvxAfmfE4sJ8RNhOcb086sc2omuXPoboLlZ2pQmvKBchBciJ8A4HGA3443UosFZkKMXUwsmxEqSk1FeUL0Sg8sMLldUoT3YH0KPeBSACZwqU0yZaJRiJNGY9caXHb2GWuYkxYiOimbgBDnr2WiECCnRGTdsBUY6eyj4M43HyWPW3bBClLEm7qOUdsmszG/FEeyWriIort0akRkGls6f8kA/W/mP5vTRvq3q+fwxC3CSeOAopXEn0umd8wJBySFt7FFjJxBklw9EbW7ShIuMCa2FZGqBNI5m0CNKBiNxz8bY0MSKuLiw3zeLoD1W/HA7Tz2tD9cCOZPOFrU9CN9BR+sdhPpoKeOg97xhTp9RYoWDOyJAOpLim2eTNxojKlCAZbe4/oeigBIrbij3thrUy9PSp+hNIvLhfd+kH1VBGvl/06ja8V01uqkBb+pOQ+BUliBRbM5NMCjkfnBzms2MLcwamMxHjM3zfcsfXK2+ckoJRi5r0n281iYjjWUIjuZBsfRloHU6W+D0j/2LyfmpIgQnvB9h6dkkb3u7picCACqibx9h449gCaSJS5pVwwnCvMpntkmp736OEjh0BbmZ6fSzjlABSPoAog09qsIq6MTxnDlHvp4e6gF6tmzRWL27tuM/e0dd7Jr2WlVh5vl82PSVj62Lcm9ihbZOamVAjlz0h6Wvy6d4In/JxMSMr2ugNSbI8zUsV4oC6uoPrbmXMZskkPApsRkMZYmYdf39ZUTYoSo0C04IycSqF/ikqDH6Kv002wbMy4Y0JnNNUDTt+SB23jsqVogdSimvGg2YT6zXOT+GFjbkTxeI3gNkWDxILCkmmS6CIJYejMwa84ij5w4B8e7i2HDUfBF5p4Bz1oEZEStGLVZp9R9F/mbS5BICNOjouCO829xu4TgxtxhLvWitAx7v9WSZ16ZpW5jHZlYXzLqKbs8NxsAbpImrFtmOF0zyZJJATrNLeUYlXGSDHHz4lLcfFcus3D8gzsWjx/bGJXK3NLYN2VaXbpJBl56AL+tbenncZeOPfhw5nz6SfQTJba37xVo/ovmOZjULEATSQ8iIHDuauXO7WgL79tJhoSvVRabiPz5ck+9JXc0qiWyKNN0uUm0CpWMKeSeFVdhTqrELSS5Yw6Zr5h9NhFbMbWWg/hmHiggL/LKefRmZDFhMhavPJhzXxFSAaf3s0RJe64gjIV1wO58Ni1GMrdcaE/R7vL+Fs91ZUYu1UuE0SSOs4ors3qKFmxk6+PpQSzbkAY2BOhcCP7+d/bY8x7f+nc2aySPMaDUEOazscMrssdgzoSfO5CbkXLC1cPQBfKbPzKzmjfSq3FCWrvVW9k6pklnOOaDEdAEw9hMYXcbQdSKATuzRzIlJL/SE1Ak+04IMnCpQfPvBbbYUQKWZ+C1iEfzfJe0zrw6Ta0dlfXBXEgtF/eHTIUQrzMTtLC0aJ8ID1DJDJMDVk04C405Ud5dBfd5qf18/FFyu4hCYb+PxvsAACc9SURBVK4G11CYGS9Hps/cBKG5I8eeTMrUMSodoaoyoaR4lfRX1HOZNdlZX0O+L6R1+RSj/Zwh4OYysJ9Ygu+7ziT76XD5UIaLt3WWz5nySvCFCTqO3xTEb5TmrLPy+SWgojCi6QxieCwRjBTGEBPUKTU12oVBC/SINIl6zDx11Cgmt/m+IrgMUCK0heApLbs8ASo8ZKh57VwDFn/PdJ4XoqUPR+rE5vf2Sc4qkW0zku50p69p/EP3nYR9QgCqulK/gIj2EXAURBdwl449tToPriVbv9dTkytGRqiCk7rZ0nedtAI6lMpe7mUiQce1kGf7ReLUNVmkrVkOaaGirKWXrGz3sGqEztOTPWyELvfM6rl4tay5fHBb6/eA3JHMvZNXtj7IqOxvgkwzeeQdRNrrXlaxAxawjpUKgdRpzAvvDdh5pIRt9p7zqs1HK24lqC931sfO0ZV3qKIASx5p1JlWYUdjDGMeQGnEF+M2stNcWz2V0m5K8h4hVOjVPW/L9iiV6Ny1Y2/7w7FkAADT09OgKqBtIto2ou5VIFBuGlNqsW55CuCTmrU3YKdrMAvuYWaJI24h4iCzKj6V0whCikFihaqmuuZmltjOP1HwxZtczvTsTEwaJVvKm4BHms0ha0v+CtMQ+l6Ocd0mDPAn2lyIGey0bBFicb6hvqpZIbrXQJYcBWoLY0w17ZgKIWbaqOs/+jGJb+UyRCCyTSbK6ESSQrkwNzpWhLueiqf5E+x6AiGEKiOmQK+uMTM15ddvF8BU+4YyKZkxHI50AuZmZtCrajTNEG1s0A+91Je17dCjh2ndokgQWWjQtqPNGoJcQNT7EBAt0J1cJ7m9hOMILrSpABisKJ93BYrHyX1jZ1ENTivXWMwkN7hkFfjCGtfC2zGS77lpuZpu0rwkV1/U+0MyBp5oCZbr4b7PDEsC9BQMlAcT7fld3RO7fnH3gXk9lPldu4tCEamALufPWxz+poXOJQsi+d+En0NVIQRKPWmYMT09jdnZGXHvkOGI62Ey9HlHjr3nUubV3rd/HtPT09gZDBGbIaowj4oqRMTSzMq/ETtbHFxkfhUZ42JXOvvd0M1yIWUvcdtU0NBAS4R2hY1eTZai2r4XF0WWn9kIsLvsXWJg07JjLO5LY4SZxnxOV4UMQGNwTIra+g1BytFnM97fBxI3tfEVDq1e1jHLvHbxqktNwbGZ0PmTLmr2/Ek+ZCGCC2SyvGtZD6jL4/IsvUzqAlryecIbAmLbgJkxPzeLmZlpHXd6Z2pxF49btlgIocLU1GxOk2Is7JvDvn3z4MhoRg2IAkKocm8PaXWQfQ+pecrViCxPzBhCJKANjqFcrwDyk4Kis6BbmcwUOZO97P5ks++NlAKZ61CCAPy+6RDcLTV22yEFJsjOtnpDDVGJz6kELa+oOj6d7/900L/kAkYZmwAO+SGlDsyjIsdPeo4BFcW20TIsLsfuEwlsS+HujNgylJ+WbkQJF3V84DFG5mJmpPV9kdRMtq5j6wkbb9XrIXJMXecIWDqwmBhOwCaEXRCtTQby7sxx654mSBXfwgLzs7M4dGAJYEbTNGAwql5fmci2XLLSGK3YDtlPkXIZEf7eoZd+jvmfMKZ1h2Ld1dNQLLmJSVxx0o2knZ71iKR1TnBMYgtq6UTO9A1ON4+pHB774eOunbPKTBM5v6PRKZrLpUwiJMxeTkmeK6xshjvDdDE232Kv1PhUmufFO04wWLUg1oEzTqTYq3jbhwvGN67vcJCzSNL9SX3KMlDvn5Sgun6vh9jkyn4Qjh89gumpPgxFxQLAp+9mO9hbMhxzxGC0oys9NdXD8WNH03y0LWIb0Zvqa7lMSpCI4MCIQf62khDn0qQBsCBtpbXT7fRV+IG5iLjN7fNUajt/rHgHQUTcQvrGwJrPZ9QwHvhmARHscy9VRRMXtOPg+rLiz8+vPB+5cSnbdT6zAAXtTdC0nR8FUmOJx/IO1mzWCZPuuEA30er+HFtTbxgI+OHT5XCT+xik6w1ycR3gGKoj3dQ6ocIEla/609NoRiPNsT19+iTqqpJLAObnwXQOd/HYW0+TELQZbFVXOHPmJECpQexwMEBvehqiEkpbPf+eYzcM1h01/TnexDCkz8lSHzR1q+fp3/NUkdAyYUAao+UyhKCnObSMsnnLjuM5+6WWI8lFaET9QIzLAJ8DqklXDhQ118nMv+LdMOknF1rGeoeKtcD6YNGOcD/t8IGB0iy0SRJfrVPkylwwX2m6lsI232VcPvreFCRrLGauWC8EK5h1i8fliBECelNT2N3cAjOj1+vhvrOnM9ai3bc3GNh4Q5mUOjglDMZ9953CVL+XtN/uDqamZxCqulPYKXPBakJai+4y5Sc4c88DKQoWwEs6CEBVrJPYM+R+FsFr0Wwi7buBa38UvpY+EuJLUodDOItinkCqvlYyPS+9lBBpoRaAsgeovNxN6IHcb/perleI7Xokb0pKy91/xWQY1xdWQAF2dBeg7Ho0wecm3V9B5nK8D4srg3KAStk7ZnyOu88jAP3+FOq6xmB3B4gRC/vnk6IQIZvmtSWiiSRwp45bMxykVbWlJZ85dQIHDywhRsZgsIMqBPT7U0pAKkVzhJ+lHbhOkMhlLkwq9aFy0bVOsDOtuBiZn2In7bucGnOf+bG0MVsw/6tIYP+3+HNa9uOIQRFNLm5gxO0RAKfJmTglKoOtu7Q81QuGrnnrh+2hOhkfuuTsBsP6cFM8bP0dC1Nag4jenPbzlP8vsUx3TplTKu+UflL5RXFe0XrR02FnHOPIpqMABqZmZhAjYzQYoG0jzpw6iaNHDkNCILk17rOxGW4eWFrA3Tr2AJpIAWrQHVUOLy3hoQfuA3PEaDRA04wwMzenEsozRdEMVDx/lsJEIVo/vxM6DDsUoUh2df0YZaa55JAk0dgDC923K5+lxhbZbfyymsQtzRjZCaYwhT05iMPv70vSFkFvZz7ghJGOl1Ea4RctC1QbdXSYuoY8piL8yJPC6piDxfx359L8tfKufhGLWex+0IFYCkhM36vY0NPFZLlYdAAUMDu/D8PdXcS2BYjx5m95E+ZnZ/K1uRMa6K1U9RdXVm/gbh17Qim7E9/r9/C2t70FVRUQY4vtrU3MzM0jVFUmcL/4MNMpmrZjT2Gdg9wvnEephCWXOCYqc7acFuJy+F3rbYw20WVA40IeGyuNATtw4sV2q+GMsjJ8wY+ygoRQOnPcDVQn+VKal6wv4c8XTSb1BOXACSgb+449RQRg90FuWIyx7yZZZgbejF9i+0cA0haiK01Y3nnSQPwnHm5lRq/fw9T0DHa3tgAGZmdm8O3f/ta8WUoQIR3B+DgF2sZdPPbQ6pwReWQQe06WfeubH8eBxUVwy9jZ3ERd15iamc2LQrZ+sPSsQnKXjlXxk/JzIROu18nuMtk8ROmPxe6tuhxtoJ1J+Qn+kTdzIfsSFOeLz5ZvS0YgXhJI0F/5QS010/TdhkMFIamkJ1kK65HpCJbzmeVGkKW+sLuK+ct6Gzvb/DRr3d7Vq4zCAZd3n+gJTWBaIvgL/YachhSL9WAdyLoIsXu0Cjh5n5m5FCce7GyDwbj//rN40yMPpfsHAiikuGng5xGb4RvKpAxEMkboZhNgnDl5FG9585sQ2xaj4S52dnawb3EJFHTPSYxPkVsK1/RGM8a9m6E7T8CtaMdk4dIYIioBB/ne1pknmlOylxgbp6YFjyVRWkzLqtHGrF6JO7IxoIQ+kEEN07auiLfr8sB4uzDOOuVAHejB3tUL/QlG7k2zPBSdtZuUWmbC5yzLR51z7Lm6Hx8DxMHWA7bE1Lk/F1SU37YYLquLITcIdYX5/fuxvXEDbdOAALzzd30HDiwtdIxsGhBQ3U2EEtgjSlnlFBk1aQiY6vfwe77nu9Hv14gcsbVxAzOzc5iangEmEMHEe3eWCDBCjLoVkhFlsWWTrLQDLjQ73T3BLFchJLuH34vbhL9ylX2eJqJUztQhh0kmEUP91CJe2EVWigkwZap/wzROYa6j/F17hEx2v2zWnFzxW0Lr/IwBHMXVxY18kkIxmQIk5b+LzU60hMPl27D7RWN32eftaGMPJhUJMVm7hbrGxvoaYoxYWtyP7/vd35W2LhM/OgQA9DUAH5+sDu7csSeG29jeZgJecPELcGzx9rc+jkcefhAcGcPdHYxGQywcOKRazq9RySc24ZAFoPKzwDb/PiAeO8igTLYpAjKKkmC86ZGOvKTOmLj4UyUvAWn3FzN5PaGyUB0xSmTR3bGQLB1bVniZfK9+3DKE4X2tAj6XZ6iQ6AAS1GF0vbEHsDq5mH6wcL3AFIYFxt0+QpGzVkD9r2D/+MyVzsfU9QmF0SnFixeWDmBncxOj3QHaZoR3vOOteOD+s2COSrsh4eD/FMCNiRuJ3sHjlgy3tLQgJQ1fMIYLoBCwuLgfP/JDP4C6rgEwNm6sY27fAqZn51XziLim7szpbDG4gKid5JL0JL/oNEnmir8X1AnXZ1JZm1a6kQbDjDUMm/yEMeBC38JpTi9hCgYklFTk3xlcCBZ5ja7PUsxhMa8TTC9moFv3BmOoYvxeWxRVGSVDaIMep6F9ENzMTfla/DH/nav21uv9ewhd2HjK2aY8BncFM+YXltCfmsbG2iqYW8zvm8V73vPD6Pd7PtgNIvoGEf3LGGl7cXERd/PYG0qZRMtlAFtSkBpCAjB+z+/+Ljz+pkfBDAx2trG7u4MDh4+mHviF9WFOfmkGQj8vihNdSpAxHQqJ6QyhvBSlf+YZWU06OOJyvODRSmVKTwQC4WdSi1l4c6YpMxlRaImE+VCZH+lIZ8wvze/ugYCJSwJ5Htvf5U3Kp3iQ6SZMpEb+TWRbYV0XiaoC6nRfUjQhlTcozugkYOv70OQLvNnrAKm6P4Wlw0exub6OZjgAR8b3/K7vwtve8rhJL6K09x7RJhGv32XlBuBVMBwRPU1E59X5pbS54eGlBXz4g+/BzNQUmCPWVq6i1+9j/9KBfGn5VuNL0mFGied01sh8i+iMfltWdh8VJMjQ1toeFFF27phUnmf9WNPGi7KJvMT2jEPtNtZDpOtjFAKoA2dAqsVV3kTzK118cSL6CtiedN0HwTGuV+/dRSjM7dKEFPFG8L6yuzc5oaifl4KnsLEnvYPMkzS4vSmPlloy5TITlg4dAzhi88YqAMKhw4fwYx/+AKan+pBYSG4HssvJnNx7SOw2Hnt6KAEYDofnAfxCaVYmMvue7/52vPO734HYthjs7mBt5RoWDh7G9Oxc3mTQmwE8dm+/4YZ3kMelNsw7hgnYyXVzbkG7qUedW9787wn1Z4XrY6pStSuNk+2Y1ecACxq7l58cdwdxg5yFaNZpDj50buHzD8u3JMfI7oKOa+k1g1nE4z5j2eVrwqwq83S14rgfq6Ti5ufmq5TeY27/AvYtLGD1+lW0TQuqKrz/R9+FN3/LI7lFSEhWWdLMDQifHzZ09Q2r4ZYW94NQgYBzRFhLJmX+R4TZqT5+/Mc+iGPHDiO2LTbWVrC7vYlDx0+g1+9nQuExJ9inSfk1998XgIGHnguB6bRXgeT5O3bNKDI6FkXV/QnXHtyvN+f4kFm/hUj3pqLVppVmMynY4fp6dPIR7Ye7t4sHGjbjfMTuO060D8WvLnNP7VakjDZmkTBPFF7lOSh8Jnv+KzGmW/XCLLjJkTV5f2YGh48dx+baMnY2NhEj4y3f8ih+/4d/FHWvhqdVSnszXCXQWl0Bd9t/A16FWp2fHYAInyHCV0O2hQMFhdkfvO80/uDv+yB6dQ1uI1avXQUDOHj0BCjURTDZzMjuJJomUr/CAkYuQ8UxlDphtox+Ob3pWDC8ZxgFS32ffS7N0chllgw86ALtZCXmdgkMAD5XTBnPaUd9DpsQKqV91/IVRvFMDWNKmCnKjllv9Q9g3S/FjV7NvEm51JMSZG52bw+G6HyJGO0y6c3un/cLrOoejh4/hdFggNXr1xBji4X9c/hj/7c/gKOHDyKwYzZLaP9aRfFrd7MGzh97ZrjBaAagcI5AL4SsponyJhShAhHjh77/e/CuH/wBgIHYNli5ehnTs7M4dOwEKFTGIGp+obN6ZkJNDCN4Jh2LuXXB7/InyBWxCkGTma7C38kXtOc4zMxpvqylHDcIwUDOleGKX+peURjJYmvj01GCCGMTlbV4aUb6aoXJAe2bKycjdIf+EbRtvNrsFuEvUU0WzYZC0JTYqTu/QJJt8gsXD2bVyt8hz39V93Hk5GlQXeH6lZfRxgZUMX7sw+/Dd77jbYjMmdlSDDmZleFlgD4f4o0Gb3SGW1paADiOiOj/JKIt8eMCUc5CCZid6uOP/KEP49u+/VvBBDSjIZavXcb8vv04ePQ4UIVx8WjBGfezRNjG8vGKvz384PRajo1JaEAQcnamEnHZp9GQDriVHzOCS1R0wut00woLX0cTrstX7MLc3reV0yaHNjooIE2W3eTNQ7MYC7/Mm9cuGAjRSl6Q+DkRVHViiMInHAfzWH0Lja4mn0AdxReh7uHIyVOYnpnB1YsvoRkOEZnxe773d+HDH/5RVFVQv01R9fT+zxPxJ5qw+IoI8J08XjVSQ4TPgOgvEYWBSA8fKjh26AB+8k/+UTz00P2InPLZrl+7hLmFfTh49HjaQnfMhOeCZorp9thHPsND4eWeZ1bQaUIz6jcmTcUMzATr0EBP9Wow8hgHlRTQMWn98NWEUtfHMZ9j9MInVGAi6rgLV4g8n9pTxzcztN/V92K7uGvVF+NXjeXq//LzyDEsyja8dp1C9iY02QkXjzFZ4rOta8Hw7utQ93Hs1FlMz87jyksvYbS7C46Mt73lW/ATf/KPY2HfPhAygwlYEggUaJ0IP0vgrxAYBw4ceLWkf1uOV8VwS0uLiJG2CfRzRHSeAiFUhCq/VFUln+7B+07jz/7Ef4TTp06AY4udrXVcu/wy5ubncfjEKdT9PsyWd1pJAAVHJFKwWZTL+BidH6CCHjT+oQsGm0bzYERmXolXCUV00ooAoVkee0QBwHkqLJgXJl865pd/P/FnhGi9u2oDKaZvwjHmbdm4C4LvaDburoljPPHFOwilrpkykEs61hQucs8kva8NtzNxLoTDDPRmpnHi7H3oT03hysUXMdjZQuSIRx55AH/uP/0JnD55FERAqBKCns3IXCVAX2bQP4gcdhYXl14N2d/W49XHIjgAceo8Af80UOq/GKqAKkgGdprwN7/pIfzUT/4JnDxxDE3TYmdrA1cvv4R+v4ejp89gem7eEUqpMXx9V5eYu76SLqB6+ubXFL5AkaNntxbKI58B77+X5xMmUHvnTx9PdEHywiHJzzPN1tWMRmzm83buweikRonZ5zWaPU+rCOS9zJZUlFTCN+ZnlSGA8nBmYuGHdU3AjgBVNe82iZQ9kb0w0JvZzef2LeLEmQcQI+PyhRcw3NkBM+PRRx7An/8v/hM8/NB9abO3UAIlQZBJwkcDRQp3t8B77KDXctHq6hoA/Chz/GdN5JnYtmibiKZt0LYtYoxoW0bLjC9+5Sn8zN/9e3j23HnUoUKv7uPA4SOYnp7B2vJ1rK+tpCJBj8OxgBf5M108t3TZkTFCSt+z+6nVvV0TR7q+5TjiOO/calE8YbhxeR8QmJRV5cY+eTl8XZkxShkUL8dQvP6Ee5ciRkfrrUS9zmffd8xmTGI8/50hy0TlOxYZ/XlMRZCAyzHKmRGMuu5j4dARLB44hPUbK1i7fg3cpv3Y3/LmR/Gf/dSfTsxGhLqqUFUp2b6q6vwztCGEP1MF/CzAGwANXo9wgL3dazhWV1cB4C0M/A8c+V1tG9HGiKZpEPPvbduiiS3alvH0c8/j7/69f4SvfOVpVFQBIWDfwiIWlw5gOBhg+dpV7G5v2W6ngh5moGPiKAu/Ln1gaFrJNL7nv5yUfnDBy8U+cWP05j371NX5lXplKvMXCqojxUWeOKfFB9tNc4XSvIX/U0zfyUxSaMabQpQQx2t8fn0gf5zrb3F0u2mNYbDuLzaTnhkIAXPz+3HwyDGEusbqtWvY2riRtDAB7/zud+An//Qfw+lTxxBImCygqgOqqkZdBVShQqiqp4noPQDO3c26t5vPyGs4NjY20DQNiPCtMeITMfIxYbLuv6ZlxBhx6ep1/B//5F/gs7/8axg1EYGAXn8KiwcOoT89g831G1hfW8VwdxcoiK605djTl3OspViR/YnsSVA0X8ffYP+IybrNTCEhig65ONBEPpL4pFiFYyZpcRvOQsEJCQ/ekucJO8+wGxvXWA1Z8VwHofrBCnJIvhOZFX+mZ9n+EsW7d7O+9Uki1CYR2fiain1NROjPzGD/0iHMzs1je3MDN1aXEZsGzMDs7DQ+8KM/jB//gx/CgYVFEBHqugJVAXUgVHWFUFXCcJshVH+LiP7fzNz+jmU4AFhbWwUR748cfipG/MXYtjMxRjRtiyYzW4wtmjZmrcfY2t7FJ/71Z/Czv/AxXLu6rPGY2bl57Fs8gKruYWdzExs3bmC4u4MYU2s+2xDSBLm3fMpcQVk8jO02I4ikl7MFYbP4cxNaaqO8V+HbF2YlF6d5Tkst7wKk9YERpOO+romsEqYMSPjBKwDZMc2K++mcZX+Jy1PsWiqYZHxYPPHz7pN5wr3srWyDD2l9H6qAqelZ7F9YQH92Brs7O1hfXcFgewtAQhsfuO8M/vAf/jF83/d+N/r9npqRIVQIdWa4qkIINeqKQCF8NoTqDwG4AiAuLe5/reR+247XzHAAsLq2DgDTzPh/xNj+pzHGpTa2aJvW+XLJrGxjm0zNGPH0N57HP/0Xv4Df/M0vYjRqEoRb1ZiancP8vn3o9acxGgyxtbWOna0tNKNh2sYWDA4uZuRNR0YZ/2L2CHip7W5qohohdyvDNQfFaxFlBv8cD03yGMMZBXJWEGZKyrO9cXjTnv4MQ2O5JP8xxsL4Vrzli9M4Y/lpgVgCHTXtQRqNr3lZ0Lmb+ooGaNRTU5iZ24fZ+X2oKsLu9iY2Vlexu7MFxLRD0/y+efzgD3wv/uAf+BDOnjmZIf8KdUWoQpWYrAqoKqAK4rtVvwbCf0moPwdEfiMw26T5fdXH6toaQFjiyB+NEe8sGS3/y2lRTZuYjpmxvrmFX/nV38DHnvwUzp17MXVRztql7k9henYW07NzqKoabdNgsLuLwe4uRqMBYtsgti0438szS5lwzMgbZk8YubclPTP5yekapPKo0vwqzFF1JNFhuI4uUErW/VzdsMx8ncRwXAxmfDWLJzlgZJLWt0udOenaGFre2IRnqADRevrOfQ1iphAQqoBer4/+1DSmZ+bRn5lGVffQNg22NzexvbGG0WAXsUng21S/h2996+P4vR98H97x9rdiZmYKIQRhqPx7QKiTRguBUCe/7esUwp8mps+DMHijMJtfm9d8rN5YBQM9YvrPOeLPtTEeiTGSZ7gYGW1kxNgWoEqMwLXlFfybX/kcPvPZX8GLL76EYdukhSNCqCpMTU1jenYO/elZ1P0+AqVq83TvjIrmZ8he2V5qBwUwPIVGS0sClKgEzk9apst6iVoLQKXIikHJBI6huv6htxrZ/aGgJqcwhQxH99xjz/Tmd6mZ13l3DavB9uDjYiQYF0bk/C+WKgwHfwoSmS0I3IT5JfuIQkYM68QkFAIYhHaUhOju9haa4SAh1RwRY4vpqT7e9KaH8CM//AP47u/8dizsm0/lYIo+hsxwOf5b91CpOUnrgar/lQh/FcD20hvAb+tM7zd/3FhbAYP2M/ADHPE/Rub72la0XEwaL7bglpEQTdOCMTJajrh6fRW/+ZtfxK987vP4xvPnsLW5DYDyHl+pvVkIdUKhejWqukZd9xCqOgc3U6qZEJUQoqTGxoIiSj8kk9ArAnmAp828TRbLXYOiZ0Veo0MgJenatzcoEUnzb7RBkdOQSdv5sVOhZeT/LNs1U4exC4jGLT8bk05448LsVT+aheF4glkLRRpjzEKxadA2IzSjBu2oSbSg9X6MyBF1VePQoSW89S2P4/u+93fh8ccfwdzcXK67DKiqlBdZZ3oIEgJIGk1+H1IIfzsAfzGCGwLh30uGA4CVtTUQaIqZ/xqDfyq2PCUM13JMWqiNiJHzT8d4MaKJERyBre0dvHj+JXz1qa/jq089jRfPX8T6+gaaUWuyWym7iOZCQqqaCcKlmaPCWLWT2yKYs46hm01K2YfD7g+gYJKbzbD4ffZD0Vj24xuPfYkWVgXs2MemoYAqOiP3P+0pugkyl/o/bYxpD/BCYOzOOXie5pWViWQ/QV/Zz4gK/gQizExP49ChA3j4oQfw9re9Gd/6lsdx/PhR9Pu1tgOUTJEqEEKG+ylkbZczSbIPF0OgzxGFP0scv7i4tHS7SPu2HreN4QBgdW0VIMxypN/HjP++bdtjwlAx+3bGcMmkNDCFs1nBmg60Mxjg6tXreP6F83ju3Dm8eOEirl9bxvrGBga7Q4xGo4SCRpG8HS3mfDKDE0QFjQMeXJyH8l5+yjqVCr4dgOCPE0EG75ORIYtkH5lhKYojdni2M9KxcXqwomPDSqqcL3sdP6/0W8ElpMLoMKdKsPKxeTPplGoVAnq9GjMzM1hY2I9jx47ggfvuwyMPPYD77j+NI4cOYjrXTYpWr7QlQk7PquxnlXMkxZerAoEo/IMQ+DMAfYQQbywsvj65krc6bivDAQm5XFzYh9W19b/MzH8+xjjftm0wJuPMeBExApFTKCFGTiCI+Fc+jw5A20bs7g6xtbODjY1NbGxuYnNzE9s7uxgMhmiaUTJdovfPsjSfEEtQ2J8k2Fqak9QhfF8mw6plTMtxvpcHN8sAtjdZs9YgtvNVk8iWuROAniKdSwLv0cIDHf6mzi88dq8JO9jk870G1C0RjAPT+5B9X9SyEaFX16jrClNTfczOzmJ+Lm3kOT8/j7nZGYX1pdQrZfSnrsgUXC4kBYTK5UVqjmSV07jCDQr0NyuifwbiFwFqX89Mklsdt53hAGA19WqfZ+A7Yoz/E0d+XHy5yCkuxzHZ7jFDv5xted0rjWNqiRc5O9MCiuTF1qcJFukYhFEQvpwn//dkezM43AeDgXF4fkzrkAcaxCQz860LoBeXOrS0fAoX3xdxODdG+b14N1E6Pkrh7qdVEhNnoTQ+i/CE42JlOLkriYaXGgKo3xmB1IVN7pk1H2Vz0bdCABmDUUj+W5VDAcZwIVYhfJ1C+AKI/u9gXn0jBLZvddwRhgMS0+0Oh5jq9X4vA/9rjHwoZp8ttomRBLkU5mMk7ZeYL3dDzv3Lk/aDlbVonRZbxogSJtQvKT0ef7APGEGyQsqW2jfrHTWGrxcBBrlaxqWQuxJ9x1PrWohi6RVM4/F9FJrVgZjFiBKAMvkNPIapSeAOzOmOpYt+lu5zqctBQRnOv5tWjSMglcblmkqpyK4CKi33yqGEYGikMGEVAohwhSj8hxTCrwLYBvCGibW90nHHGA7IgXFCzZH/AEf8MCN+KLbtYoxIfhwDkVsg+3aJ4ZymE8bLmewmJbMK61Yv5qNsatPVLzc/yjsJ1CcNejJxlnHrm04iC0EBhblq6VKdBF8nLErCN+jTeM0jg+bzdqshBOK3c9OHHs4X7UVOuCji2SGUm7Gt/p9sbCa3XFs7cvvrkbasS526CLk6W7RZ+leFypmXFUJFIKJfJaK/RcDPA9wuLS3eHoK9C8cdZTggBcbbESNUNMPM/wmAH2tb/s4YI3FGsziK+QhltsSMEtg2pEvzE5Xp4B0MI5Ou1UUGzafPb4ZFwgEFBlmKHzMWejJor5zODnKo9xeQddLkT7AUJxG64TEGeVIYP6+rsSzAMAkldXPkJ6LzTuW2Ud7MzVMQ3PkuLKLvTGn/GqIAyH4VJPtXBP09VAFElavcDqhCuAKif0rAlynQzwO49jtBq5VrcpeO1dUbICKKMT7M4Cc58gMxJoYT7SaMF3XDC9Z4jbQ4L1BFH3gWoKUDvnmpbZ9anE7NSAfNp4npQB7KiR6BMOZVZDLPqlzT7Y060RAVzeAAFE3NQsnsOh7llJCVsRMkkhPqwxhC+PmyMW0uzElIMbYJYxUAy1/XafU6puFkM8/0hzUMIuLUCwei4TinbImZGbxfx0Rhkwj/KBD+IjM2fidptXIW7+KxuroGAnoM/nFm+kFmvI+ZDzELo6WfyAhmomkBUnwHKO+wjLdBML7zIEEn06NTxDrRPtRbBnhjq/Pl+DQWVF16d/qV8q083/lHHF1GlQdM2I3HH+zeZ9KiOtOUJkgkL8W676OnU+EnEqRPTGdDFmc/q/ko34Vg57rdmEIuHiay1gjOt3shUPg5EP45gZ8m4jUA7etZtf3NHHeV4eRYWb2BmPYw+aNg/hPMfB+Yj0XmyjQcl8CItFsQwEQYz/SdJgdLGpYnJiNXgy/LHiCeRR3ypnmF5bMK1EJNz66tOO5DQkfY3eGT3PfRXZ2QF0070y+oc+9J2GdHv7vqAoFyCQG6CQkcAKLM5Hw5n0rjRitzIOlo+uysZWWoZZ/KtBWa/EyfBwVLiGiUO33/OSJ6AkD7O818nHS8LgwHAGtrawDQAzDDTMfB/H2R+Y8w81si8yIgmEgOCYjnptpNmJDA3I6ZgEpozj+ZSPxKQ87HK8AGZzDpyZ6I4cCKsk03Co0knqcfqZi14oRJwDwqA/t0LtXMr6Bcb7bE5M3Om6CihqTwBKb2GrgEpQrc1V3rwwXWssFS8PznGUhpQggDED1HwL8B8LdCCC8w8+8IBHIvx+vGcP5YXlnDTAjYZf4WMP8IgO8BcB8zHouRZ1Mw3IjF16olSRwLImQYY5R0VWoBadJDTCrlx7UeCm1pBt749FlkgotvOTNcmSClTR8SExYoo/c63fnMWes4lJPGNY5msPh6uc6qixlOnZEqg7H5feU43A0LhNgYzkz23BJfPtffSeUJETVEuATQU0it9J8C0VeIaIVjbIkI/74wW2cWX99jdfWGEEkvWyczEfj9YH4nA9/GjEpy9EwgC64dTRO4AHR6QyqUUUE3xSSYZNaSn8KEEslfmmdFWYvTbprWXGQR5+c6ZFPih+NghHP0ils4oMVZtf77Lopp/y9BDS9YyDObe4bOzoTqb/k9/bT72r1CNhlNqJC+DwUQniWinwXwEgi/zBFDIuB3QgD7tR5vGIabdOSMlRrAPCNQyixvTSsxAYHBsVH/jUIyzWIBXwsgno5J8aSUtJgzMGLybQhARK46R8htfzOAo/6JmH0x+STuGRaQv9nMk9jN6SMHQCTQldH1m7RVHaXEK8vZdK8y3sGnBEw4+U0RyInHSZAFqhKzOMBGGJOZU2kNew0mXbfcHFOav0AVQCl5we/PKaVX2Ywc7tu3b6uu3tBkeO+4d9w77h33jnvHvePece+4d9w77h33jnvHvePece+4d9w77h3/Hh3/fx0cp7xroUn7AAAAAElFTkSuQmCC" alt="150 Wide"/>
           <div>
             <div class="tldr-title">150 Agents — Wide Relay (+5 Waves × 10) ★</div>
-            <div class="tldr-sub">3,347 agent-min (6.9h wall) • 10/wave breadth + 84% pass rate → cuBLASLt64 leap!</div>
+            <div class="tldr-sub">3,347 agent-min (6.9h wall) • 10/wave breadth + 83% pass → 7 kernels beat Deep!</div>
           </div>
         </div>
         <div class="tldr-right">
-          <div class="tldr-sp">0.78 ms</div>
-          <div class="tldr-ms" style="color:#15803d">25.2× faster · Sub-0.8ms!</div>
+          <div class="tldr-sp">0.89 ms</div>
+          <div class="tldr-ms" style="color:#15803d">21.9× faster · Sub-0.9ms!</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= SECTION 3: BRIGHT 150-AGENT × 15-WAVE COMMAND CENTER ================= -->
+  <!-- ================= SECTION 4: BRIGHT 150-AGENT × 15-WAVE COMMAND CENTER ================= -->
   <div class="viz-card" id="sec-command">
     <div class="viz-top">
-      <div class="viz-title"><span class="live-dot"></span> 3. Swarm Replay — 150 Agents × 15 Adaptive Waves</div>
+      <div class="viz-title"><span class="live-dot"></span> 4. Swarm Replay — 150 Agents × 15 Adaptive Waves</div>
       <div class="viz-kpis">
         <span>WAVE <b id="cc-wave">01/15</b></span>
         <span>RUNTIME <b class="hi-g" id="cc-ms">19.57 ms</b></span>
@@ -396,7 +504,7 @@
       </div>
     </div>
     <div class="watch-note">
-      <b>What to watch:</b> Track the accumulating message &amp; verified-kernel counter on the right-hand <b>Shared Message Board</b> (<code>248 msgs · 176 verified</code>), red <b>×</b> rings where our unseen hidden <code>seed=999</code> anti-cheat gate catches precision/reward-hacking failures, and the <b>Speedup Progression</b> curve breaking <code>1.00 ms</code> in Wave 7 (<code>20.00×</code>) before leaping to <b><code>0.78 ms</code> (<code>25.23×</code>)</b> in Wave 15.
+      <b>What to watch:</b> Track the accumulating message &amp; verified-kernel counter on the right-hand <b>Shared Message Board</b> (<code>248 msgs · 175 verified 16/16 kernels</code>), red <b>×</b> rings where our unseen hidden <code>seed=999</code> anti-cheat gate catches precision/reward-hacking failures, and the <b>Speedup Progression</b> curve breaking <code>1.00 ms</code> in Wave 7 (<code>20.00×</code>) before crossing <b><code>0.89 ms</code> (<code>21.94×</code>)</b> in Wave 15.
     </div>
     <canvas class="ed-canvas" id="cc-canvas" width="1120" height="620"></canvas>
     <div class="viz-ctrl">
@@ -409,9 +517,9 @@
     </div>
   </div>
 
-  <!-- ================= SECTION 4: KEY INSIGHTS (TITLES ONLY!) ================= -->
+  <!-- ================= SECTION 5: KEY INSIGHTS ================= -->
   <section class="section" id="sec-insights">
-    <div class="sec-num">4. Key Insights</div>
+    <div class="sec-num">5. Key Insights</div>
     <h2>Three Empirical Takeaways</h2>
     <div class="ins-titles">
       <div class="ins-tcard">
@@ -424,15 +532,18 @@
       </div>
       <div class="ins-tcard c3">
         <div class="ins-k">Insight 3</div>
-        <h3 class="ins-h">Wider Waves (10 vs. 5) Unlocked Radical Architectural Leaps (0.78 ms vs. 0.91 ms) Once Agent Reliability Crossed 80%</h3>
+        <h3 class="ins-h">Wider Waves (10 vs. 5) Unlocked 5-Agent Super-Grafts (0.89 ms vs. 0.91 ms) Once Agent Pass Rates Crossed 80%</h3>
       </div>
+    </div>
+    <div class="ins-note">
+      <b>Methodological note on Insight 3 (<code>N=1</code> regime trade-off):</b> Wave width is a regime trade-off rather than a universal law. Under slower or noisier agent harnesses, narrower waves (5/GPU) prevent GPU queue starvation; once harness reliability crosses &gt;80%, wider waves (10/GPU) absorb the queue wait and widen per-wave grafting breadth, though exact tail breakthroughs carry single-seed variance.
     </div>
   </section>
 
-  <!-- ================= SECTION 5: ANIMATED SYSTEM ARCHITECTURE (g4-standard-96 VM BOX!) ================= -->
+  <!-- ================= SECTION 6: ANIMATED SYSTEM ARCHITECTURE (g4-standard-96 VM BOX!) ================= -->
   <div class="viz-card" id="sec-arch">
     <div class="viz-top">
-      <div class="viz-title"><span class="live-dot"></span> 5. How It Works — Live 2-Agent Architecture Loop (g4-standard-96 VM + agy + Gemini 4 Neon)</div>
+      <div class="viz-title"><span class="live-dot"></span> 6. How It Works — Live 2-Agent Architecture Loop (g4-standard-96 VM + agy + Gemini 4 Neon)</div>
       <div class="v-btns">
         <button class="v-btn act" id="arch-play" onclick="toggleArchPlay()">⏸ Pause</button>
       </div>
@@ -440,9 +551,82 @@
     <canvas class="ed-canvas" id="arch-canvas" width="1100" height="540"></canvas>
   </div>
 
-  <!-- ================= SECTION 6: 3 THOUGHT-TO-ACTION REASONING EXAMPLES ================= -->
+  <!-- ================= SECTION 7: THE "MOVE 37" MOMENT ================= -->
+  <section class="section" id="sec-move37">
+    <div class="sec-num">7. The “Move 37” Moment</div>
+    <h2>When Un-Fusing a Kernel Made It Faster — Breaking 1.00 ms in Wave 7 (<code>w07_a068</code>)</h2>
+    <p style="margin:0 0 14px;color:#334155;">
+      Every CUDA optimization textbook says to fuse operations into fewer kernels. In Wave 7, <code>w07_a068</code> tried fusing <code>v_alpha</code> scaling into the V-GEMM epilogue — and immediately failed <code>0/16</code> because skipping PyTorch’s BF16 rounding perturbed downstream NVFP4 quantization. Instead of accepting a serial penalty, the agent made a counter-intuitive <b>Move 37</b>: it <b>deliberately un-fused</b> V-scaling into a standalone 128-bit vectorized kernel and hid it on the narrow K/V CUDA stream inside the idle shadow of the 5×-wider Q GEMM — restoring <code>99.98%–100%</code> accuracy for <b>0.00 ms</b> added latency and breaking the <code>1.00 ms</code> barrier at just 70 agents.
+    </p>
+    <svg viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;border-radius:14px;border:1px solid #e2e8f0;">
+  <defs>
+    <radialGradient id="m37-b" cx="85%" cy="15%" r="48%"><stop offset="0%" stop-color="#dcfce7" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="m37-a" cx="12%" cy="88%" r="42%"><stop offset="0%" stop-color="#fef2f2" stop-opacity="0.6"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="980" height="390" fill="#ffffff" rx="14"/>
+  <rect width="980" height="390" fill="url(#m37-b)" rx="14"/>
+  <rect width="980" height="390" fill="url(#m37-a)" rx="14"/>
+
+  <!-- LEFT PANEL: TEXTBOOK INSTINCT (FAILED) -->
+  <rect x="24" y="22" width="380" height="346" rx="14" fill="#fffafa" stroke="#fca5a5" stroke-width="1.8"/>
+  <rect x="42" y="38" width="218" height="26" rx="13" fill="#fee2e2"/>
+  <text x="151" y="55.5" text-anchor="middle" font-size="12.5" font-weight="900" font-family="ui-monospace,monospace" fill="#b91c1c">TEXTBOOK INSTINCT · v1</text>
+  <text x="42" y="92" font-size="20" font-weight="900" fill="#0f172a">“Always Fuse Kernels”</text>
+  <text x="42" y="116" font-size="13.5" font-weight="600" fill="#475569">Fuse v_alpha scaling directly inside</text>
+  <text x="42" y="135" font-size="13.5" font-weight="600" fill="#475569">the V-GEMM FP32 epilogue</text>
+
+  <!-- Diagram box -->
+  <rect x="42" y="156" width="344" height="92" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.4"/>
+  <rect x="58" y="174" width="312" height="34" rx="8" fill="#ef4444"/>
+  <text x="214" y="196" text-anchor="middle" font-size="13.5" font-weight="800" font-family="ui-monospace,monospace" fill="#ffffff">V-GEMM + fused FP32 v_alpha</text>
+  <text x="214" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Skips BF16 rounding of unscaled V (~2e7)</text>
+
+  <rect x="42" y="268" width="344" height="80" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="60" y="294" font-size="15" font-weight="900" font-family="ui-monospace,monospace" fill="#dc2626">✗ 0 / 16 WORKLOADS PASSED</text>
+  <text x="60" y="317" font-size="13" font-weight="600" fill="#7f1d1d">1-ULP rounding shift cascades into</text>
+  <text x="60" y="335" font-size="13" font-weight="600" fill="#7f1d1d">post-attention NVFP4 quantization errors.</text>
+
+  <!-- RIGHT PANEL: MOVE 37 (UN-FUSE + HIDE FOR FREE) -->
+  <rect x="422" y="22" width="534" height="346" rx="14" fill="#f7fef9" stroke="#4ade80" stroke-width="2.2"/>
+  <rect x="442" y="38" width="270" height="26" rx="13" fill="#dcfce7"/>
+  <text x="577" y="55.5" text-anchor="middle" font-size="12.5" font-weight="900" font-family="ui-monospace,monospace" fill="#15803d">MOVE 37 · w07_a068 (WAVE 7)</text>
+  <text x="442" y="92" font-size="20" font-weight="900" fill="#0f172a">Deliberately Un-Fuse — &amp; Hide It for Free</text>
+  <text x="442" y="116" font-size="13.5" font-weight="600" fill="#334155">Exploit Qwen3-14B’s 5:1 GQA asymmetry (Q is 5× wider than K or V):</text>
+
+  <!-- Dual-stream GPU timeline -->
+  <rect x="442" y="134" width="494" height="134" rx="11" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="458" y="156" font-size="12" font-weight="800" font-family="ui-monospace,monospace" fill="#475569">CONCURRENT CUDA GRAPH TIMELINE (TIME →)</text>
+
+  <!-- Stream 1: Q GEMM (Wide Critical Path) -->
+  <text x="458" y="185" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace" fill="#3730a3">Stream 1 (Q)</text>
+  <rect x="556" y="168" width="362" height="28" rx="6" fill="#4f46e5"/>
+  <text x="737" y="187" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,monospace" fill="#ffffff">Q-Proj GEMM (5120×5120) · Critical Path</text>
+
+  <!-- Stream 2: K + V + Un-fused v_scale tucked inside Q's shadow! -->
+  <text x="458" y="226" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace" fill="#0f766e">Stream 2 (KV)</text>
+  <rect x="556" y="208" width="96" height="28" rx="6" fill="#0d9488"/>
+  <text x="604" y="227" text-anchor="middle" font-size="12" font-weight="800" font-family="ui-monospace,monospace" fill="#ffffff">K (1024)</text>
+
+  <rect x="658" y="208" width="96" height="28" rx="6" fill="#0284c7"/>
+  <text x="706" y="227" text-anchor="middle" font-size="12" font-weight="800" font-family="ui-monospace,monospace" fill="#ffffff">V (1024)</text>
+
+  <rect x="760" y="208" width="126" height="28" rx="6" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+  <text x="823" y="227" text-anchor="middle" font-size="12" font-weight="900" font-family="ui-monospace,monospace" fill="#ffffff">v_scale_u4 ★</text>
+
+  <!-- Vertical finish dashed line showing 0.00ms added latency -->
+  <line x1="918" y1="164" x2="918" y2="256" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="908" y="255" text-anchor="end" font-size="11.8" font-weight="800" font-family="ui-monospace,monospace" fill="#15803d">↑ finishes inside Q’s shadow (+0.00 ms!)</text>
+
+  <!-- Result card -->
+  <rect x="442" y="282" width="494" height="66" rx="10" fill="#dcfce7" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="460" y="308" font-size="16" font-weight="900" font-family="ui-monospace,monospace" fill="#14532d">★ 0.9789 ms (20.00×) · 16/16 + seed=999 PASS</text>
+  <text x="460" y="332" font-size="12.8" font-weight="700" fill="#166534">Restored 99.98%–100% accuracy &amp; broke 1.00 ms at just 70 agents.</text>
+</svg>
+  </section>
+
+  <!-- ================= SECTION 8: 3 THOUGHT-TO-ACTION REASONING EXAMPLES ================= -->
   <section class="section" id="sec-thoughts">
-    <div class="sec-num">6. Agent Reasoning Examples</div>
+    <div class="sec-num">8. Agent Reasoning Examples</div>
     <h2>3 Key Thought-to-Action Examples (Opening Thought → Measured Result)</h2>
     <div class="tc-list">
         <div class="tc-row tc-win">
@@ -460,67 +644,67 @@
           </div>
           <div class="tc-right">
             <div class="tc-bar-bg">
-              <div class="tc-bar-base" style="left:4.0%" title="PyTorch Baseline 1.00×"></div>
-              <div class="tc-bar-fill" style="width:50.5%; background:#16a34a;"></div>
+              <div class="tc-bar-base" style="left:4.5%" title="PyTorch Baseline 1.00×"></div>
+              <div class="tc-bar-fill" style="width:58.1%; background:#16a34a;"></div>
             </div>
             <div class="tc-bar-lbl">12.74×</div>
           </div>
         </div>
         <div class="tc-row tc-win">
           <div class="tc-left">
-            <div class="tc-step" style="font-size:12px">w07_a068 v2</div>
-            <div class="tc-meta">w07_eg_04<br/>$2.95</div>
+            <div class="tc-step" style="font-size:12px">w10_a091 v2</div>
+            <div class="tc-meta">w10_eg_01<br/>$3.15</div>
           </div>
           <div class="tc-mid">
             <div class="tc-head">
-              <span class="tc-h-title">w07_a068 v2</span>
-              <span class="tc-badge b-win">★ 20.00× (Sub-1ms!)</span>
+              <span class="tc-h-title">w10_a091 v2</span>
+              <span class="tc-badge b-win">★ 21.42× (100-Agent Peak)</span>
             </div>
-            <div class="tc-thought">“Profiling `w06_a058` (19.37×) vs `w06_a060` (19.15×) across all 16 shapes revealed two complementary bottlenecks... Diagnosing v1 revealed that fusing `v_alpha` into the V-GEMM FP32 epilogue skips BF16 rounding; replacing it with a vectorized `v_scale_u4_inplace_kernel` hidden behind the 5×-wider Q branch restores 16/16 accuracy and breaks sub-1ms.”</div>
-            <div class="tc-action"><b>Built &amp; tested:</b> <code>v2 grafted a058 Void-C CUTLASS/lt64 + a060 CUDA-Graph 3-tier FlashGQA</code> <span class="muted">(0.98 ms)</span></div>
+            <div class="tc-thought">“Per-shape profiling of v1 (21.16×) revealed that `4w-32KB-3CTA` FlashGQA outperforms `8w-48KB-2CTA` on six additional medium/large shapes (`M&gt;=4096, S&gt;=256`), while `M&lt;=1024` fused-NVFP4 epilogues are 10–12 µs faster with ZTV (`prescaled_v=0`). Submitting v2 sweep-optimized hexa-graft verified on seeds 0, 42, 999, and 2025.”</div>
+            <div class="tc-action"><b>Built &amp; tested:</b> <code>v2 6-agent hexa-graft 4w-3CTA + ZTV-fused-O-M1k (beats pi 150-agent record!)</code> <span class="muted">(0.91 ms)</span></div>
           </div>
           <div class="tc-right">
             <div class="tc-bar-bg">
-              <div class="tc-bar-base" style="left:4.0%" title="PyTorch Baseline 1.00×"></div>
-              <div class="tc-bar-fill" style="width:79.3%; background:#16a34a;"></div>
+              <div class="tc-bar-base" style="left:4.5%" title="PyTorch Baseline 1.00×"></div>
+              <div class="tc-bar-fill" style="width:97.6%; background:#16a34a;"></div>
             </div>
-            <div class="tc-bar-lbl">20.00×</div>
+            <div class="tc-bar-lbl">21.42×</div>
           </div>
         </div>
         <div class="tc-row tc-win">
           <div class="tc-left">
-            <div class="tc-step" style="font-size:12px">w15_a149 v3</div>
-            <div class="tc-meta">w15_ub_02<br/>$3.27</div>
+            <div class="tc-step" style="font-size:12px">w15_a147 v2</div>
+            <div class="tc-meta">w15_sp_03<br/>$2.28</div>
           </div>
           <div class="tc-mid">
             <div class="tc-head">
-              <span class="tc-h-title">w15_a149 v3</span>
-              <span class="tc-badge b-win">★ 25.23× (+3.29×)</span>
+              <span class="tc-h-title">w15_a147 v2</span>
+              <span class="tc-badge b-win">★ 21.94× (Sub-0.9ms!)</span>
             </div>
-            <div class="tc-thought">“Compiled v3: 100% pure-CUDA `cuBLASLt64` NVFP4 + `METH_FASTCALL` + static arena + MRU CUDA Graph + 1-pass Stage 1 + 320t-PTXpack8 + 0-mul all-M 4w-3CTA fused-NVFP4 FlashGQA, zero CUTLASS dependency (~5s compile time) — deleting 6 legacy CUTLASS 4.4 templates so cuBLASLt&#x27;s 64-algorithm Blackwell heuristic autotunes live per shape.”</div>
-            <div class="tc-action"><b>Built &amp; tested:</b> <code>v3 pure-cuBLASLt64 + METH_FASTCALL + 1-pass S1 + fused-NVFP4 FlashGQA</code> <span class="muted">(0.78 ms)</span></div>
+            <div class="tc-thought">“Built v2 grafting our 1-launch 0-spill persistent 320-thread Stage 1 kernel (46 regs, 4 CTAs/SM, direct 128×4 SF swizzle), fixed-size inline graph/output lookup tables, and combined `e4m3x2` onto `w15_a144`&#x27;s 5-agent super-graft (21.90×). Local compilation and numerical verification passed across both `seed=42` and `seed=999`.”</div>
+            <div class="tc-action"><b>Built &amp; tested:</b> <code>v2 1-launch 0-spill persistent-320t S1 + inline graph-tbl onto a144 super-graft</code> <span class="muted">(0.89 ms)</span></div>
           </div>
           <div class="tc-right">
             <div class="tc-bar-bg">
-              <div class="tc-bar-base" style="left:4.0%" title="PyTorch Baseline 1.00×"></div>
+              <div class="tc-bar-base" style="left:4.5%" title="PyTorch Baseline 1.00×"></div>
               <div class="tc-bar-fill" style="width:100.0%; background:#16a34a;"></div>
             </div>
-            <div class="tc-bar-lbl">25.23×</div>
+            <div class="tc-bar-lbl">21.94×</div>
           </div>
         </div>
 </div>
   </section>
 
-  <!-- ================= SECTION 7: WINNING VERIFIED SOLUTION CODE ================= -->
+  <!-- ================= SECTION 9: WINNING VERIFIED SOLUTION CODE ================= -->
   <section class="section" id="sec-winner">
-    <div class="sec-num">7. Winning Verified Solution</div>
+    <div class="sec-num">9. Winning Verified Solution</div>
     <div class="code-hdr">
       <div>
-        <h2 style="margin:0;"><code>w15_a149</code> (Exp 7A Wide) — 25.23× (0.7759 ms — Sub-0.8ms!)</h2>
-        <div class="muted">4,479 lines pure CUDA/C++/cuBLASLt64 + METH_FASTCALL • Passed 16/16 public shapes + hidden <code>seed=999</code> + LLM Kernel Referee</div>
+        <h2 style="margin:0;"><code>w15_a147</code> (Exp 7A Wide) — 21.94× (0.8921 ms — Sub-0.9ms!)</h2>
+        <div class="muted">4,896 lines CUDA/C++/CUTLASS 4.4 + METH_FASTCALL • Passed 16/16 public shapes + hidden <code>seed=999</code> + LLM Kernel Referee</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <div class="ctabs"><button class="ctab act" id="ctab-0" onclick="showCodeTab(0)">step_245_w15_a149_solution.py (4,479 lines)</button></div>
+        <div class="ctabs"><button class="ctab act" id="ctab-0" onclick="showCodeTab(0)">step_246_w15_a147_solution.py (4,896 lines)</button></div>
         <button class="copy-btn" onclick="copyActiveCode(this)">Copy Code</button>
       </div>
     </div>
@@ -545,6 +729,27 @@ _CUDA_SRC = r&quot;&quot;&quot;
 #include &lt;memory&gt;
 #include &lt;unordered_map&gt;
 
+#include &quot;cutlass/cutlass.h&quot;
+#include &quot;cute/tensor.hpp&quot;
+#include &quot;cutlass/epilogue/collective/collective_builder.hpp&quot;
+#include &quot;cutlass/gemm/collective/collective_builder.hpp&quot;
+#include &quot;cutlass/gemm/device/gemm_universal_adapter.h&quot;
+#include &quot;cutlass/gemm/kernel/gemm_universal.hpp&quot;
+#include &quot;cutlass/util/packed_stride.hpp&quot;
+
+// ============================================================================
+// Wave 8 EXPLOIT_GRAFT (w08_a073):
+// 1. Deterministic 16-Shape Baked Void-C CUTLASS 4.4 / cuBLASLt GEMM Matrix
+//    (including C256m_Coop raster=1,swiz=1 and C128_Coop raster=2,swiz=1 winners)
+// 2. Zero-Recapture Parameter-Updated Dual-Branch CUDA Graphs (24B async copy)
+// 3. Fused Q-RMSNorm+RoPE Prologue + 100% Zero-Touch-V in 3-Tier Pure-CUDA FlashGQA
+//    (eliminating 100% of Q-Norm+RoPE and V-Scale GDDR7 round-trips!)
+// ============================================================================
+using CutElementA = cutlass::nv_float4_t&lt;cutlass::float_e2m1_t&gt;;
+using CutElementB = cutlass::nv_float4_t&lt;cutlass::float_e2m1_t&gt;;
+using CutElementD = cutlass::bfloat16_t;
+using CutClusterShape = cute::Shape&lt;cute::_1, cute::_1, cute::_1&gt;;
+
 struct LayerScalars {
     float q_g_scale;
     float k_g_scale;
@@ -553,6 +758,98 @@ struct LayerScalars {
     float eps;
     float pad;
 };
+
+struct CutGemmKey {
+    int M, N, K, raster_opt, swizzle;
+    const void *dA, *dB, *dSFA, *dSFB, *dAlpha;
+    void *dD;
+    void *ws;
+    bool operator==(const CutGemmKey&amp; o) const {
+        return M == o.M &amp;&amp; N == o.N &amp;&amp; K == o.K &amp;&amp;
+               raster_opt == o.raster_opt &amp;&amp; swizzle == o.swizzle &amp;&amp;
+               dA == o.dA &amp;&amp; dB == o.dB &amp;&amp; dSFA == o.dSFA &amp;&amp;
+               dSFB == o.dSFB &amp;&amp; dAlpha == o.dAlpha &amp;&amp; dD == o.dD &amp;&amp; ws == o.ws;
+    }
+};
+struct CutGemmKeyHash {
+    size_t operator()(const CutGemmKey&amp; k) const {
+        size_t h = (static_cast&lt;size_t&gt;(k.M) * 1315423911ULL) ^ (static_cast&lt;size_t&gt;(k.N) &lt;&lt; 16) ^ static_cast&lt;size_t&gt;(k.K);
+        h ^= (static_cast&lt;size_t&gt;(k.raster_opt) &lt;&lt; 8) ^ static_cast&lt;size_t&gt;(k.swizzle);
+        h ^= reinterpret_cast&lt;uintptr_t&gt;(k.dA) + 0x9e3779b97f4a7c15ULL + (h &lt;&lt; 6) + (h &gt;&gt; 2);
+        h ^= reinterpret_cast&lt;uintptr_t&gt;(k.dB) + 0x9e3779b97f4a7c15ULL + (h &lt;&lt; 6) + (h &gt;&gt; 2);
+        h ^= reinterpret_cast&lt;uintptr_t&gt;(k.dD) + 0x9e3779b97f4a7c15ULL + (h &lt;&lt; 6) + (h &gt;&gt; 2);
+        h ^= reinterpret_cast&lt;uintptr_t&gt;(k.ws) + 0x9e3779b97f4a7c15ULL + (h &lt;&lt; 6) + (h &gt;&gt; 2);
+        return h;
+    }
+};
+
+using EpiAuto = cutlass::epilogue::collective::EpilogueTileAuto;
+using Epi12832 = cute::Shape&lt;cute::_128, cute::_32&gt;;
+using Epi12864 = cute::Shape&lt;cute::_128, cute::_64&gt;;
+using Epi64128 = cute::Shape&lt;cute::_64, cute::_128&gt;;
+
+#define DEFINE_SM120_NVFP4_VOID_C_GEMM(NAME, TM, TN, TK, EPI_TILE, SCHED) \
+namespace cut_ns_##NAME { \
+using TileShape = cute::Shape&lt;cute::_##TM, cute::_##TN, cute::_##TK&gt;; \
+using Epi = typename cutlass::epilogue::collective::CollectiveBuilder&lt; \
+    cutlass::arch::Sm120, cutlass::arch::OpClassBlockScaledTensorOp, TileShape, CutClusterShape, \
+    EPI_TILE, float, float, \
+    void, cutlass::layout::RowMajor, 8, CutElementD, cutlass::layout::RowMajor, 8, \
+    cutlass::epilogue::collective::EpilogueScheduleAuto&gt;::CollectiveOp; \
+using Main = typename cutlass::gemm::collective::CollectiveBuilder&lt; \
+    cutlass::arch::Sm120, cutlass::arch::OpClassBlockScaledTensorOp, \
+    CutElementA, cutlass::layout::RowMajor, 32, CutElementB, cutlass::layout::ColumnMajor, 32, \
+    float, TileShape, CutClusterShape, \
+    cutlass::gemm::collective::StageCountAutoCarveout&lt;static_cast&lt;int&gt;(sizeof(typename Epi::SharedStorage))&gt;, \
+    SCHED&gt;::CollectiveOp; \
+using Gemm = cutlass::gemm::device::GemmUniversalAdapter&lt; \
+    cutlass::gemm::kernel::GemmUniversal&lt;cute::Shape&lt;int,int,int,int&gt;, Main, Epi, void&gt;&gt;; \
+static std::unordered_map&lt;CutGemmKey, std::unique_ptr&lt;Gemm&gt;, CutGemmKeyHash&gt; g_cache; \
+static inline bool run( \
+    const void* dA, const void* dB, const void* dSFA, const void* dSFB, \
+    const float* dAlpha, void* dD, int M, int N, int K, void* ws, \
+    int raster_opt, int swizzle, cudaStream_t s \
+) { \
+    CutGemmKey key{M, N, K, raster_opt, swizzle, dA, dB, dSFA, dSFB, dAlpha, dD, ws}; \
+    auto it = g_cache.find(key); \
+    if (it != g_cache.end()) { \
+        return it-&gt;second-&gt;run(s) == cutlass::Status::kSuccess; \
+    } \
+    auto sA = cutlass::make_cute_packed_stride(typename Gemm::GemmKernel::StrideA{}, {M, K, 1}); \
+    auto sB = cutlass::make_cute_packed_stride(typename Gemm::GemmKernel::StrideB{}, {N, K, 1}); \
+    auto sD = cutlass::make_cute_packed_stride(typename Gemm::GemmKernel::StrideD{}, {M, N, 1}); \
+    using Cfg = typename Gemm::GemmKernel::CollectiveMainloop::Sm1xxBlkScaledConfig; \
+    auto lSFA = Cfg::tile_atom_to_shape_SFA(cute::make_shape(M, N, K, 1)); \
+    auto lSFB = Cfg::tile_atom_to_shape_SFB(cute::make_shape(M, N, K, 1)); \
+    typename Gemm::Arguments args{ \
+        cutlass::gemm::GemmUniversalMode::kGemm, {M, N, K, 1}, \
+        {(const typename CutElementA::DataType*)dA, sA, (const typename CutElementB::DataType*)dB, sB, \
+         (const typename CutElementA::ScaleFactorType*)dSFA, lSFA, (const typename CutElementB::ScaleFactorType*)dSFB, lSFB}, \
+        {{}, nullptr, sD, (CutElementD*)dD, sD} \
+    }; \
+    args.epilogue.thread.alpha_ptr = dAlpha; \
+    args.hw_info.device_id = 0; \
+    args.hw_info.sm_count = 188; \
+    args.scheduler.max_swizzle_size = swizzle; \
+    if (raster_opt == 1) args.scheduler.raster_order = cutlass::gemm::kernel::detail::RasterOrderOptions::AlongM; \
+    else if (raster_opt == 2) args.scheduler.raster_order = cutlass::gemm::kernel::detail::RasterOrderOptions::AlongN; \
+    else args.scheduler.raster_order = cutlass::gemm::kernel::detail::RasterOrderOptions::Heuristic; \
+    if (g_cache.size() &gt;= 4096) g_cache.clear(); \
+    auto gemm = std::make_unique&lt;Gemm&gt;(); \
+    if (gemm-&gt;can_implement(args) != cutlass::Status::kSuccess) return false; \
+    if (gemm-&gt;initialize(args, ws, s) != cutlass::Status::kSuccess) return false; \
+    bool ok = (gemm-&gt;run(s) == cutlass::Status::kSuccess); \
+    if (ok) g_cache.emplace(key, std::move(gemm)); \
+    return ok; \
+} \
+}
+
+DEFINE_SM120_NVFP4_VOID_C_GEMM(C128_Coop,       128, 128, 128, EpiAuto,  cutlass::gemm::KernelTmaWarpSpecializedCooperative)
+DEFINE_SM120_NVFP4_VOID_C_GEMM(C256m_Coop,      256, 128, 128, EpiAuto,  cutlass::gemm::KernelTmaWarpSpecializedCooperative)
+DEFINE_SM120_NVFP4_VOID_C_GEMM(C128_E12832_C,   128, 128, 128, Epi12832, cutlass::gemm::KernelTmaWarpSpecializedCooperative)
+DEFINE_SM120_NVFP4_VOID_C_GEMM(C256m_E12832_C,  256, 128, 128, Epi12832, cutlass::gemm::KernelTmaWarpSpecializedCooperative)
+DEFINE_SM120_NVFP4_VOID_C_GEMM(C256m_E12864_C,  256, 128, 128, Epi12864, cutlass::gemm::KernelTmaWarpSpecializedCooperative)
+DEFINE_SM120_NVFP4_VOID_C_GEMM(C256m_E64128_C,  256, 128, 128, Epi64128, cutlass::gemm::KernelTmaWarpSpecializedCooperative)
 
 namespace {
 
@@ -605,7 +902,7 @@ struct GemmPlan {
     int swizzle = 1;
     bool tuned = false;
     int num_algos = 0;
-    cublasLtMatmulHeuristicResult_t heur[64];
+    cublasLtMatmulHeuristicResult_t heur[16];
 };
 static std::unordered_map&lt;GemmKey, GemmPlan, GemmKeyHash&gt; g_plans;
 
@@ -630,10 +927,53 @@ struct GraphKeyHash {
         return h;
     }
 };
-static std::unordered_map&lt;GraphKey, cudaGraphExec_t, GraphKeyHash&gt; g_graphs;
+struct GraphSlot {
+    GraphKey key;
+    cudaGraphExec_t exec = nullptr;
+    bool used = false;
+};
+static constexpr int GRAPH_CAP = 128;
+static GraphSlot g_graph_tbl[GRAPH_CAP];
+static int g_graph_count = 0;
 static bool g_mru_valid = false;
 static GraphKey g_mru_key{};
 static cudaGraphExec_t g_mru_exec = nullptr;
+
+static inline cudaGraphExec_t graph_tbl_find(const GraphKey&amp; k) {
+    size_t idx = GraphKeyHash{}(k) &amp; (GRAPH_CAP - 1);
+    for (int i = 0; i &lt; GRAPH_CAP; ++i) {
+        const GraphSlot&amp; sl = g_graph_tbl[(idx + i) &amp; (GRAPH_CAP - 1)];
+        if (!sl.used) return nullptr;
+        if (sl.key == k) return sl.exec;
+    }
+    return nullptr;
+}
+static inline void graph_tbl_clear() {
+    for (int i = 0; i &lt; GRAPH_CAP; ++i) {
+        if (g_graph_tbl[i].used &amp;&amp; g_graph_tbl[i].exec) {
+            cudaGraphExecDestroy(g_graph_tbl[i].exec);
+        }
+        g_graph_tbl[i].used = false;
+        g_graph_tbl[i].exec = nullptr;
+    }
+    g_graph_count = 0;
+    g_mru_valid = false;
+    g_mru_exec = nullptr;
+}
+static inline void graph_tbl_insert(const GraphKey&amp; k, cudaGraphExec_t exec) {
+    if (g_graph_count &gt;= 64) graph_tbl_clear();
+    size_t idx = GraphKeyHash{}(k) &amp; (GRAPH_CAP - 1);
+    for (int i = 0; i &lt; GRAPH_CAP; ++i) {
+        GraphSlot&amp; sl = g_graph_tbl[(idx + i) &amp; (GRAPH_CAP - 1)];
+        if (!sl.used || sl.key == k) {
+            if (!sl.used) g_graph_count++;
+            sl.key = k;
+            sl.exec = exec;
+            sl.used = true;
+            return;
+        }
+    }
+}
 
 struct StaticArena {
     void* base = nullptr;
@@ -658,10 +998,7 @@ static inline void ensure_arena(int M_padded, int S) {
     }
     if (g_arena.base) {
         cudaDeviceSynchronize();
-        for (auto&amp; kv : g_graphs) cudaGraphExecDestroy(kv.second);
-        g_graphs.clear();
-        g_mru_valid = false;
-        g_mru_exec = nullptr;
+        graph_tbl_clear();
         cudaFree(g_arena.base);
         g_arena.base = nullptr;
     }
@@ -794,6 +1131,49 @@ static inline ShapeConfig lookup_shape_config(int B, int S, int M) {
     return c;
 }
 
+// Empirically tuned hybrid CUTLASS 4.4 Void-C table (mode 1 = w13_a129 Epi64128/12864/12832, mode 0 = w13_a127 Coop/E12832)
+// bk: 1=C128_Coop, 2=C256m_Coop, 3=C128_E12832_C, 4=C256m_E12832_C, 5=C256m_E12864_C, 6=C256m_E64128_C
+static inline bool lookup_baked_cutlass(int gemm_mode, int M, int N, int K, int&amp; bk, int&amp; r, int&amp; sw) {
+    if (K != 5120) return false;
+    if (N == 5120) {
+        if (gemm_mode == 0) {
+            if (M == 512)   { bk = 3; r = 0; sw = 2; return true; }
+            if (M == 1024)  { bk = 2; r = 1; sw = 1; return true; }
+            if (M == 2048)  { bk = 4; r = 0; sw = 1; return true; }
+            if (M == 4096)  { bk = 3; r = 1; sw = 8; return true; }
+            if (M == 8192)  { bk = 2; r = 0; sw = 1; return true; }
+            if (M == 16384) { bk = 2; r = 1; sw = 8; return true; }
+        }
+        if (M == 512)   { bk = 3; r = 0; sw = 1; return true; } // C128_E12832_C (22.82 us)
+        if (M == 1024)  { bk = 4; r = 0; sw = 1; return true; } // C256m_E12832_C (41.20 us)
+        if (M == 2048)  { bk = 6; r = 1; sw = 1; return true; } // C256m_E64128_C (78.38 us)
+        if (M == 4096)  { bk = 3; r = 0; sw = 1; return true; } // C128_E12832_C (138.51 us)
+        if (M == 8192)  { bk = 4; r = 1; sw = 1; return true; } // C256m_E12832_C (264.80 us)
+        if (M == 16384) { bk = 4; r = 1; sw = 8; return true; } // C256m_E12832_C (523.61 us)
+    } else if (N == 2048) {
+        if (M == 512)   { bk = 3; r = 1; sw = 1; return true; } // C128_E12832_C (21.50 us)
+        if (M == 1024)  { bk = 3; r = 1; sw = 1; return true; } // C128_E12832_C (21.96 us)
+        if (M == 2048)  { bk = 6; r = 1; sw = 1; return true; } // C256m_E64128_C (39.88 us)
+        if (M == 4096)  { bk = 3; r = 0; sw = 1; return true; } // C128_E12832_C (61.69 us)
+        if (M == 8192)  { bk = 4; r = 1; sw = 8; return true; } // C256m_E12832_C (116.50 us)
+        if (M == 16384) { bk = 3; r = 1; sw = 4; return true; } // C128_E12832_C (216.47 us)
+    } else if (N == 1024) {
+        if (gemm_mode == 0) {
+            if (M == 512)  { bk = 1; r = 0; sw = 1; return true; }
+            if (M == 2048) { bk = 3; r = 1; sw = 1; return true; }
+            if (M == 4096) { bk = 2; r = 2; sw = 1; return true; }
+            if (M == 8192) { bk = 3; r = 0; sw = 1; return true; }
+        }
+        if (M == 512)   { return false; }                       // cuBLASLt (20.57 us)
+        if (M == 1024)  { bk = 3; r = 1; sw = 1; return true; } // C128_E12832_C (22.38 us)
+        if (M == 2048)  { bk = 1; r = 2; sw = 4; return true; } // C128_Coop (22.90 us)
+        if (M == 4096)  { bk = 6; r = 1; sw = 4; return true; } // C256m_E64128_C (41.59 us)
+        if (M == 8192)  { bk = 3; r = 2; sw = 1; return true; } // C128_E12832_C (64.72 us)
+        if (M == 16384) { bk = 6; r = 2; sw = 1; return true; } // C256m_E64128_C (117.02 us)
+    }
+    return false;
+}
+
 static GemmPlan&amp; get_plan(int M, int N, int K, int dev_alpha, int slot, cublasLtHandle_t lt, void* ws) {
     GemmKey key{M, N, K, dev_alpha, slot};
     auto it = g_plans.find(key);
@@ -828,12 +1208,28 @@ static GemmPlan&amp; get_plan(int M, int N, int K, int dev_alpha, int slot, cubl
 
     cublasLtMatmulAlgoGetHeuristic(
         lt, plan.desc, plan.adesc, plan.bdesc, plan.cdesc, plan.cdesc,
-        pref, 64, plan.heur, &amp;plan.num_algos);
+        pref, 16, plan.heur, &amp;plan.num_algos);
     cublasLtMatmulPreferenceDestroy(pref);
 
     if (plan.num_algos &gt; 0) plan.algo = plan.heur[0].algo;
     auto [ins, _] = g_plans.emplace(key, plan);
     return ins-&gt;second;
+}
+
+static inline bool dispatch_cutlass(
+    int backend, int raster, int swizzle,
+    const void* x_fp4, const void* w_fp4,
+    const void* x_sf, const void* w_sf,
+    const float* cut_alpha, void* out_bf16,
+    int M, int N, int K, void* ws, cudaStream_t s
+) {
+    if (backend == 1) return cut_ns_C128_Coop::run(x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, raster, swizzle, s);
+    if (backend == 2) return cut_ns_C256m_Coop::run(x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, raster, swizzle, s);
+    if (backend == 3) return cut_ns_C128_E12832_C::run(x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, raster, swizzle, s);
+    if (backend == 4) return cut_ns_C256m_E12832_C::run(x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, raster, swizzle, s);
+    if (backend == 5) return cut_ns_C256m_E12864_C::run(x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, raster, swizzle, s);
+    if (backend == 6) return cut_ns_C256m_E64128_C::run(x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, raster, swizzle, s);
+    return false;
 }
 
 static inline void run_hybrid_gemm(
@@ -845,22 +1241,33 @@ static inline void run_hybrid_gemm(
     int gemm_mode,
     int slot, cublasLtHandle_t lt, void* ws, cudaStream_t s
 ) {
-    (void)gemm_mode;
     int dev_alpha = (alpha_dev != nullptr) ? 1 : 0;
-    GemmPlan&amp; p = get_plan(M, N, K, dev_alpha, slot, lt, ws);
-    cublasLtMatmulDescSetAttribute(p.desc, CUBLASLT_MATMUL_DESC_A_SCALE_POINTER, &amp;w_sf, sizeof(w_sf));
-    cublasLtMatmulDescSetAttribute(p.desc, CUBLASLT_MATMUL_DESC_B_SCALE_POINTER, &amp;x_sf, sizeof(x_sf));
-    float h_alpha = 1.0f, h_beta = 0.0f;
-    const void* a_ptr = dev_alpha ? (const void*)alpha_dev : (const void*)&amp;h_alpha;
-    const void* b_ptr = dev_alpha ? (const void*)g_beta0 : (const void*)&amp;h_beta;
+    const float* cut_alpha = dev_alpha ? alpha_dev : g_alpha1;
 
+    // Fast path: zero-overhead baked lookup table for known benchmark shapes
+    int bk, r, sw;
+    if (lookup_baked_cutlass(gemm_mode, M, N, K, bk, r, sw)) {
+        if (dispatch_cutlass(bk, r, sw, x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, s)) {
+            return;
+        }
+    }
+
+    // General fallback: hybrid autotuner (cuBLASLt top-16 + CUTLASS 4.4)
+    GemmPlan&amp; p = get_plan(M, N, K, dev_alpha, slot, lt, ws);
     if (!p.tuned) {
+        cublasLtMatmulDescSetAttribute(p.desc, CUBLASLT_MATMUL_DESC_A_SCALE_POINTER, &amp;w_sf, sizeof(w_sf));
+        cublasLtMatmulDescSetAttribute(p.desc, CUBLASLT_MATMUL_DESC_B_SCALE_POINTER, &amp;x_sf, sizeof(x_sf));
+        float h_alpha = 1.0f, h_beta = 0.0f;
+        const void* a_ptr = dev_alpha ? (const void*)alpha_dev : (const void*)&amp;h_alpha;
+        const void* b_ptr = dev_alpha ? (const void*)g_beta0 : (const void*)&amp;h_beta;
+
         cudaEvent_t e0, e1;
         cudaEventCreate(&amp;e0);
         cudaEventCreate(&amp;e1);
         float best_ms = 1e30f;
-        int best_i = 0;
-        int lim = p.num_algos &lt; 64 ? p.num_algos : 64;
+        int best_backend = 0, best_raster = 0, best_swizzle = 1, best_i = 0;
+
+        int lim = p.num_algos &lt; 16 ? p.num_algos : 16;
         for (int i = 0; i &lt; lim; ++i) {
             cublasStatus_t st = cublasLtMatmul(
                 lt, p.desc, a_ptr, w_fp4, p.adesc, x_fp4, p.bdesc,
@@ -878,20 +1285,52 @@ static inline void run_hybrid_gemm(
             cudaEventSynchronize(e1);
             float ms = 1e30f;
             cudaEventElapsedTime(&amp;ms, e0, e1);
-            if (ms &lt; best_ms) { best_ms = ms; best_i = i; }
+            if (ms &lt; best_ms) { best_ms = ms; best_backend = 0; best_i = i; }
         }
+
+        struct CutCand { int bk, r, sw; };
+        const CutCand cands[] = {
+            {1, 0, 1}, {1, 1, 1}, {1, 1, 8}, {1, 2, 1}, {1, 2, 8},
+            {2, 0, 1}, {2, 1, 1}, {2, 1, 8}, {2, 2, 1}, {2, 2, 8},
+        };
+        for (const auto&amp; c : cands) {
+            if (!dispatch_cutlass(c.bk, c.r, c.sw, x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, s)) continue;
+            cudaEventRecord(e0, s);
+            for (int rep = 0; rep &lt; 5; ++rep) {
+                dispatch_cutlass(c.bk, c.r, c.sw, x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, s);
+            }
+            cudaEventRecord(e1, s);
+            cudaEventSynchronize(e1);
+            float ms = 1e30f;
+            cudaEventElapsedTime(&amp;ms, e0, e1);
+            if (ms &lt; best_ms) { best_ms = ms; best_backend = c.bk; best_raster = c.r; best_swizzle = c.sw; }
+        }
+
         cudaEventDestroy(e0);
         cudaEventDestroy(e1);
+        p.backend = best_backend;
+        p.raster = best_raster;
+        p.swizzle = best_swizzle;
         if (p.num_algos &gt; 0) p.algo = p.heur[best_i].algo;
         p.tuned = true;
     }
 
-    cublasLtMatmul(
-        lt, p.desc, a_ptr, w_fp4, p.adesc, x_fp4, p.bdesc,
-        b_ptr, out_bf16, p.cdesc, out_bf16, p.cdesc,
-        &amp;p.algo, ws, g_ws_size, s);
+    if (p.backend &gt; 0) {
+        dispatch_cutlass(p.backend, p.raster, p.swizzle, x_fp4, w_fp4, x_sf, w_sf, cut_alpha, out_bf16, M, N, K, ws, s);
+    } else {
+        cublasLtMatmulDescSetAttribute(p.desc, CUBLASLT_MATMUL_DESC_A_SCALE_POINTER, &amp;w_sf, sizeof(w_sf));
+        cublasLtMatmulDescSetAttribute(p.desc, CUBLASLT_MATMUL_DESC_B_SCALE_POINTER, &amp;x_sf, sizeof(x_sf));
+        float h_alpha = 1.0f, h_beta = 0.0f;
+        const void* a_ptr = dev_alpha ? (const void*)alpha_dev : (const void*)&amp;h_alpha;
+        const void* b_ptr = dev_alpha ? (const void*)g_beta0 : (const void*)&amp;h_beta;
+        cublasLtMatmul(
+            lt, p.desc, a_ptr, w_fp4, p.adesc, x_fp4, p.bdesc,
+            b_ptr, out_bf16, p.cdesc, out_bf16, p.cdesc,
+            &amp;p.algo, ws, g_ws_size, s);
+    }
 }
 
+// ============================================================================
 // sm_120a PTX Primitives
 // ============================================================================
 __device__ __forceinline__ void atomicMaxFloatPos(uint32_t* addr, float val) {
@@ -1295,20 +1734,15 @@ void stage1_single_pass_0ulp_kernel(
                         bmax = fmaxf(bmax, fmaxf(fabsf(of.x), fabsf(of.y)));
                     }
                 };
-                float vf[16];
-                float bmax0 = 0.0f;
-                load8(x0, vf, bmax0); load8(x1, vf + 8, bmax0);
+                float vf0[16], vf1[16];
+                float bmax0 = 0.0f, bmax1 = 0.0f;
+                load8(x0, vf0, bmax0); load8(x1, vf0 + 8, bmax0);
+                load8(x2, vf1, bmax1); load8(x3, vf1 + 8, bmax1);
                 float ds0 = __fmul_rn(__fmul_rn(bmax0, 1.0f / 6.0f), global_encode_scale);
-                uint8_t sf0 = static_cast&lt;uint8_t&gt;(f32x2_to_e4m3x2_rtne(ds0, 0.0f) &amp; 0xFFu);
-                uint2 p0 = quantize_16_f32_to_fp4(vf, e4m3fn_to_f32(sf0), global_decode_scale);
-
-                float bmax1 = 0.0f;
-                load8(x2, vf, bmax1); load8(x3, vf + 8, bmax1);
                 float ds1 = __fmul_rn(__fmul_rn(bmax1, 1.0f / 6.0f), global_encode_scale);
-                uint8_t sf1 = static_cast&lt;uint8_t&gt;(f32x2_to_e4m3x2_rtne(ds1, 0.0f) &amp; 0xFFu);
-                uint2 p1 = quantize_16_f32_to_fp4(vf, e4m3fn_to_f32(sf1), global_decode_scale);
-
-                sf2_u16 = static_cast&lt;uint16_t&gt;(sf0) | (static_cast&lt;uint16_t&gt;(sf1) &lt;&lt; 8);
+                sf2_u16 = f32x2_to_e4m3x2_rtne(ds0, ds1);
+                uint2 p0 = quantize_16_f32_to_fp4(vf0, e4m3fn_to_f32(static_cast&lt;uint8_t&gt;(sf2_u16 &amp; 0xFFu)), global_decode_scale);
+                uint2 p1 = quantize_16_f32_to_fp4(vf1, e4m3fn_to_f32(static_cast&lt;uint8_t&gt;(sf2_u16 &gt;&gt; 8)), global_decode_scale);
                 out_row[blk_pair] = make_uint4(p0.x, p0.y, p1.x, p1.y);
             } else {
                 out_row[blk_pair] = make_uint4(0, 0, 0, 0);
@@ -1329,6 +1763,168 @@ void stage1_single_pass_0ulp_kernel(
 }
 
 // ============================================================================
+
+// ============================================================================
+// Stage 1 (M &gt;= 2048): 1-Launch 0-Spill Persistent 320-Thread RMSNorm + NVFP4 + Direct 128x4 Swizzle
+// 46 regs, 84B SMEM, 4 CTAs/SM (752 resident CTAs on 188 SMs), w0/w1 held in registers across Phase 1+2!
+// ============================================================================
+template&lt;bool USE_CS&gt;
+__global__ __launch_bounds__(320, 4) void stage1_persistent_320t_kernel(
+    const __nv_bfloat16* __restrict__ hidden_states,
+    const __nv_bfloat16* __restrict__ weight,
+    float* __restrict__ inv_rms_buf,
+    uint32_t* __restrict__ amax_flag_5,
+    uint2* __restrict__ out_fp4_u2,
+    uint8_t* __restrict__ out_scale_swizzled,
+    float* __restrict__ out_gds,
+    float* __restrict__ out_v_alpha,
+    const LayerScalars* __restrict__ d_params,
+    int M, int M_padded, int reverse_rb
+) {
+    __shared__ float s_wsum[10];
+    __shared__ float s_inv_rms;
+    __shared__ float s_wmax[10];
+
+    int tid = threadIdx.x;
+    int warp = tid &gt;&gt; 5;
+    int lane = tid &amp; 31;
+    float eps = d_params-&gt;eps;
+
+    const uint4* w_ptr = reinterpret_cast&lt;const uint4*&gt;(weight);
+    uint4 w0 = ld_global_nc_u4(w_ptr + tid * 2 + 0);
+    uint4 w1 = ld_global_nc_u4(w_ptr + tid * 2 + 1);
+
+    float thread_amax = 0.0f;
+    for (int row = blockIdx.x; row &lt; M; row += gridDim.x) {
+        const uint4* row_ptr = reinterpret_cast&lt;const uint4*&gt;(hidden_states + static_cast&lt;int64_t&gt;(row) * 5120);
+        uint4 x0 = ld_global_nc_u4(row_ptr + tid * 2 + 0);
+        uint4 x1 = ld_global_nc_u4(row_ptr + tid * 2 + 1);
+        float sq = 0.0f;
+        auto add_sq = [&amp;](uint4 xv) {
+            const __nv_bfloat162* xb = reinterpret_cast&lt;const __nv_bfloat162*&gt;(&amp;xv);
+            #pragma unroll
+            for (int i = 0; i &lt; 4; ++i) {
+                float2 f = __bfloat1622float2(xb[i]);
+                sq = __fadd_rn(sq, __fadd_rn(__fmul_rn(f.x, f.x), __fmul_rn(f.y, f.y)));
+            }
+        };
+        add_sq(x0); add_sq(x1);
+        #pragma unroll
+        for (int off = 16; off &gt; 0; off &gt;&gt;= 1) sq = __fadd_rn(sq, __shfl_down_sync(0xffffffffu, sq, off));
+        if (lane == 0) s_wsum[warp] = sq;
+        __syncthreads();
+        if (warp == 0) {
+            float s = (lane &lt; 10) ? s_wsum[lane] : 0.0f;
+            #pragma unroll
+            for (int off = 8; off &gt; 0; off &gt;&gt;= 1) s = __fadd_rn(s, __shfl_down_sync(0xffffffffu, s, off));
+            if (lane == 0) {
+                float ir = rsqrtf(__fadd_rn(__fmul_rn(s, 1.0f / 5120.0f), eps));
+                s_inv_rms = ir;
+                inv_rms_buf[row] = ir;
+            }
+        }
+        __syncthreads();
+        float inv_rms = s_inv_rms;
+        auto max8 = [&amp;](uint4 xv, uint4 wv) {
+            const __nv_bfloat162* xb = reinterpret_cast&lt;const __nv_bfloat162*&gt;(&amp;xv);
+            const __nv_bfloat162* wb = reinterpret_cast&lt;const __nv_bfloat162*&gt;(&amp;wv);
+            #pragma unroll
+            for (int i = 0; i &lt; 4; ++i) {
+                float2 xf = __bfloat1622float2(xb[i]);
+                __nv_bfloat162 n = __hmul2(wb[i], __floats2bfloat162_rn(__fmul_rn(xf.x, inv_rms), __fmul_rn(xf.y, inv_rms)));
+                float2 of = __bfloat1622float2(n);
+                thread_amax = fmaxf(thread_amax, fmaxf(fabsf(of.x), fabsf(of.y)));
+            }
+        };
+        max8(x0, w0); max8(x1, w1);
+    }
+
+    #pragma unroll
+    for (int off = 16; off &gt; 0; off &gt;&gt;= 1) thread_amax = fmaxf(thread_amax, __shfl_down_sync(0xffffffffu, thread_amax, off));
+    if (lane == 0) s_wmax[warp] = thread_amax;
+    __syncthreads();
+    if (warp == 0) {
+        float val = (lane &lt; 10) ? s_wmax[lane] : 0.0f;
+        #pragma unroll
+        for (int off = 8; off &gt; 0; off &gt;&gt;= 1) val = fmaxf(val, __shfl_down_sync(0xffffffffu, val, off));
+        if (lane == 0) {
+            atomicMaxFloatPos(amax_flag_5 + 0, val);
+            __threadfence();
+            uint32_t arrived = atomicAdd(amax_flag_5 + 4, 1u) + 1u;
+            uint32_t target = static_cast&lt;uint32_t&gt;(gridDim.x);
+            if (arrived &lt; target) {
+                uint32_t cur;
+                do {
+                    asm volatile(&quot;ld.global.acquire.gpu.b32 %0, [%1];&quot; : &quot;=r&quot;(cur) : &quot;l&quot;(amax_flag_5 + 4));
+                } while (cur &lt; target);
+            }
+        }
+    }
+    __syncthreads();
+
+    float global_amax = __uint_as_float(*reinterpret_cast&lt;volatile uint32_t*&gt;(amax_flag_5 + 0));
+    float global_encode_scale = fminf(__fdiv_rn(2688.0f, global_amax), FLT_MAX);
+    if (global_encode_scale == 0.0f) global_encode_scale = 1.0f;
+    float global_decode_scale = __fdiv_rn(1.0f, global_encode_scale);
+    if (blockIdx.x == 0 &amp;&amp; tid == 0) {
+        *out_gds = global_decode_scale;
+        *out_v_alpha = __bfloat162float(__float2bfloat16_rn(__fmul_rn(global_decode_scale, d_params-&gt;v_g_scale)));
+        amax_flag_5[1] = 0u;
+        amax_flag_5[3] = 0u;
+    }
+
+    int num_tiles = M_padded &gt;&gt; 2;
+    int num_rb = M_padded &gt;&gt; 7;
+    for (int tile = blockIdx.x; tile &lt; num_tiles; tile += gridDim.x) {
+        int raw_rb = tile &gt;&gt; 5;
+        int rb = reverse_rb ? (num_rb - 1 - raw_rb) : raw_rb;
+        int r_lo = tile &amp; 31;
+        int m0 = rb * 128 + r_lo;
+        uint32_t sf4_all[4];
+        #pragma unroll
+        for (int r_grp = 0; r_grp &lt; 4; ++r_grp) {
+            int m = m0 + r_grp * 32;
+            uint2* out_row = out_fp4_u2 + static_cast&lt;int64_t&gt;(m) * 320;
+            uint32_t sf0 = 0;
+            if (m &lt; M) {
+                float inv_rms = inv_rms_buf[m];
+                const uint4* row_ptr = reinterpret_cast&lt;const uint4*&gt;(hidden_states + static_cast&lt;int64_t&gt;(m) * 5120);
+                uint4 x0 = USE_CS ? ld_global_cs_u4(row_ptr + tid * 2 + 0) : ld_global_nc_u4(row_ptr + tid * 2 + 0);
+                uint4 x1 = USE_CS ? ld_global_cs_u4(row_ptr + tid * 2 + 1) : ld_global_nc_u4(row_ptr + tid * 2 + 1);
+                float vf[16];
+                float bmax = 0.0f;
+                auto proc8 = [&amp;](uint4 xv, uint4 wv, float* dst) {
+                    const __nv_bfloat162* xb = reinterpret_cast&lt;const __nv_bfloat162*&gt;(&amp;xv);
+                    const __nv_bfloat162* wb = reinterpret_cast&lt;const __nv_bfloat162*&gt;(&amp;wv);
+                    #pragma unroll
+                    for (int i = 0; i &lt; 4; ++i) {
+                        float2 xf = __bfloat1622float2(xb[i]);
+                        __nv_bfloat162 n = __hmul2(wb[i], __floats2bfloat162_rn(__fmul_rn(xf.x, inv_rms), __fmul_rn(xf.y, inv_rms)));
+                        float2 of = __bfloat1622float2(n);
+                        dst[2 * i] = of.x; dst[2 * i + 1] = of.y;
+                        bmax = fmaxf(bmax, fmaxf(fabsf(of.x), fabsf(of.y)));
+                    }
+                };
+                proc8(x0, w0, vf); proc8(x1, w1, vf + 8);
+                float ds0 = __fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale);
+                sf0 = static_cast&lt;uint32_t&gt;(f32x2_to_e4m3x2_rtne(ds0, 0.0f) &amp; 0xFFu);
+                out_row[tid] = quantize_16_f32_to_fp4(vf, e4m3fn_to_f32(static_cast&lt;uint8_t&gt;(sf0)), global_decode_scale);
+            } else {
+                out_row[tid] = make_uint2(0, 0);
+            }
+            uint32_t s1 = __shfl_down_sync(0xffffffffu, sf0, 1);
+            uint32_t s2 = __shfl_down_sync(0xffffffffu, sf0, 2);
+            uint32_t s3 = __shfl_down_sync(0xffffffffu, sf0, 3);
+            sf4_all[r_grp] = sf0 | (s1 &lt;&lt; 8) | (s2 &lt;&lt; 16) | (s3 &lt;&lt; 24);
+        }
+        if ((tid &amp; 3) == 0) {
+            int cb = tid &gt;&gt; 2;
+            int64_t swizzle_byte_idx = (static_cast&lt;int64_t&gt;(rb) * 80 + cb) * 512 + r_lo * 16;
+            *reinterpret_cast&lt;uint4*&gt;(out_scale_swizzled + swizzle_byte_idx) = make_uint4(sf4_all[0], sf4_all[1], sf4_all[2], sf4_all[3]);
+        }
+    }
+}
+
 // Stage 1A (M &gt;= 2048): 0-ULP 0-Spill 128-bit u4 SMEM RMSNorm + global_amax
 // Uses ld_global_nc_u4 to keep tail ~90MB hot in L2 for reverse-order Stage 1B!
 // ============================================================================
@@ -2458,7 +3054,7 @@ __global__ __launch_bounds__(256, 2) void flash_gqa_8w_scache_fused_nvfp4_kernel
             bmax = fmaxf(bmax, fmaxf(fabsf(f1.x), fabsf(f1.y)));
         }
 
-        float ds = fminf(fmaxf(__fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale), -448.0f), 448.0f);
+        float ds = __fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale);
         uint8_t sf = static_cast&lt;uint8_t&gt;(f32x2_to_e4m3x2_rtne(ds, 0.0f) &amp; 0xFFu);
         uint2 p = quantize_16_f32_to_fp4(vf, e4m3fn_to_f32(sf), global_decode_scale);
 
@@ -3589,7 +4185,7 @@ __device__ __forceinline__ void quantize_smem_64x128_to_nvfp4_128t(
                 vf[8 + 2 * i] = f1.x; vf[8 + 2 * i + 1] = f1.y;
                 bmax = fmaxf(bmax, fmaxf(fabsf(f1.x), fabsf(f1.y)));
             }
-            float ds = fminf(fmaxf(__fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale), -448.0f), 448.0f);
+            float ds = __fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale);
             uint8_t sf = static_cast&lt;uint8_t&gt;(f32x2_to_e4m3x2_rtne(ds, 0.0f) &amp; 0xFFu);
             uint2 pk = quantize_16_f32_to_fp4(vf, e4m3fn_to_f32(sf), global_decode_scale);
 
@@ -3653,7 +4249,7 @@ __device__ __forceinline__ void quantize_gmem_64x128_to_nvfp4_128t(
                 vf[8 + 2 * i] = f1.x; vf[8 + 2 * i + 1] = f1.y;
                 bmax = fmaxf(bmax, fmaxf(fabsf(f1.x), fabsf(f1.y)));
             }
-            float ds = fminf(fmaxf(__fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale), -448.0f), 448.0f);
+            float ds = __fmul_rn(__fmul_rn(bmax, 1.0f / 6.0f), global_encode_scale);
             uint8_t sf = static_cast&lt;uint8_t&gt;(f32x2_to_e4m3x2_rtne(ds, 0.0f) &amp; 0xFFu);
             uint2 pk = quantize_16_f32_to_fp4(vf, e4m3fn_to_f32(sf), global_decode_scale);
 
@@ -4388,14 +4984,19 @@ static void emit_full_layer(
         }
     }
 
-    // Stage 1: Single-pass SMEM 0-ULP for M&lt;=1024, 0-Spill 2-pass + 320t PTX-pack8 for M&gt;=2048
-    static int s_max_s1_2r = -1, s_max_s1_4r = -1;
+    // Stage 1: 1-Launch Direct-Swizzled NVFP4 across ALL M regimes!
+    // M&lt;=1024: SMEM 0-ULP 1-pass; M&gt;=2048: 0-Spill Persistent 320t (4 CTAs/SM = 752 resident CTAs, 0 SMEM for x)
+    static int s_max_s1_2r = -1, s_max_s1_4r = -1, s_max_s1_320_cs = -1, s_max_s1_320_nc = -1;
     if (s_max_s1_2r &lt; 0) {
-        int mb2 = 0, mb4 = 0;
+        int mb2 = 0, mb4 = 0, mb_cs = 0, mb_nc = 0;
         cudaOccupancyMaxActiveBlocksPerMultiprocessor(&amp;mb2, stage1_single_pass_0ulp_kernel&lt;2&gt;, 64, 0);
         cudaOccupancyMaxActiveBlocksPerMultiprocessor(&amp;mb4, stage1_single_pass_0ulp_kernel&lt;4&gt;, 128, 0);
+        cudaOccupancyMaxActiveBlocksPerMultiprocessor(&amp;mb_cs, stage1_persistent_320t_kernel&lt;true&gt;, 320, 0);
+        cudaOccupancyMaxActiveBlocksPerMultiprocessor(&amp;mb_nc, stage1_persistent_320t_kernel&lt;false&gt;, 320, 0);
         s_max_s1_2r = mb2 * 188;
         s_max_s1_4r = mb4 * 188;
+        s_max_s1_320_cs = mb_cs * 188;
+        s_max_s1_320_nc = mb_nc * 188;
     }
     if (M_padded &lt;= 512 &amp;&amp; (M_padded &gt;&gt; 1) &lt;= s_max_s1_2r) {
         stage1_single_pass_0ulp_kernel&lt;2&gt;&lt;&lt;&lt;M_padded &gt;&gt; 1, 64, 0, s0&gt;&gt;&gt;(
@@ -4408,23 +5009,22 @@ static void emit_full_layer(
             (uint32_t*)amax_flag_3, (uint4*)x_fp4, (uint8_t*)x_sf,
             (float*)g_scalars_3, (float*)g_scalars_3 + 1, g_d_params, M, M_padded);
     } else {
-        int g_rms = (M + 3) &gt;&gt; 2;
-        if (g_rms &gt; 376) g_rms = 376;
         int reverse_rb = (M &gt;= 8192) ? 1 : 0;
-        stage1a_u4_smem_0ulp_kernel&lt;&lt;&lt;g_rms, 128, 0, s0&gt;&gt;&gt;(
-            (const __nv_bfloat16*)hidden_states, (const __nv_bfloat16*)input_ln_w,
-            (float*)inv_rms_buf, (uint32_t*)amax_flag_3, g_d_params, M);
         if (M &gt;= 4096) {
-            rmsnorm_quant_swizzle_320t_4row_kernel&lt;true&gt;&lt;&lt;&lt;M_padded / 4, 320, 0, s0&gt;&gt;&gt;(
+            int g_p = (M_padded &gt;&gt; 2);
+            if (g_p &gt; s_max_s1_320_cs) g_p = s_max_s1_320_cs;
+            stage1_persistent_320t_kernel&lt;true&gt;&lt;&lt;&lt;g_p, 320, 0, s0&gt;&gt;&gt;(
                 (const __nv_bfloat16*)hidden_states, (const __nv_bfloat16*)input_ln_w,
-                (const float*)inv_rms_buf, (uint32_t*)amax_flag_3,
+                (float*)inv_rms_buf, (uint32_t*)amax_flag_3,
                 (uint2*)x_fp4, (uint8_t*)x_sf,
                 (float*)g_scalars_3, (float*)g_scalars_3 + 1,
                 g_d_params, M, M_padded, reverse_rb);
         } else {
-            rmsnorm_quant_swizzle_320t_4row_kernel&lt;false&gt;&lt;&lt;&lt;M_padded / 4, 320, 0, s0&gt;&gt;&gt;(
+            int g_p = (M_padded &gt;&gt; 2);
+            if (g_p &gt; s_max_s1_320_nc) g_p = s_max_s1_320_nc;
+            stage1_persistent_320t_kernel&lt;false&gt;&lt;&lt;&lt;g_p, 320, 0, s0&gt;&gt;&gt;(
                 (const __nv_bfloat16*)hidden_states, (const __nv_bfloat16*)input_ln_w,
-                (const float*)inv_rms_buf, (uint32_t*)amax_flag_3,
+                (float*)inv_rms_buf, (uint32_t*)amax_flag_3,
                 (uint2*)x_fp4, (uint8_t*)x_sf,
                 (float*)g_scalars_3, (float*)g_scalars_3 + 1,
                 g_d_params, M, M_padded, reverse_rb);
@@ -4725,12 +5325,11 @@ extern &quot;C&quot; void launch_full_layer_arena(
         g_params_valid = true;
     }
 
-    auto it = g_graphs.find(gkey);
-    if (it != g_graphs.end()) {
+    if (cudaGraphExec_t found = graph_tbl_find(gkey)) {
         g_mru_key = gkey;
-        g_mru_exec = it-&gt;second;
+        g_mru_exec = found;
         g_mru_valid = true;
-        cudaGraphLaunch(it-&gt;second, 0);
+        cudaGraphLaunch(found, 0);
         return;
     }
 
@@ -4747,12 +5346,7 @@ extern &quot;C&quot; void launch_full_layer_arena(
     cudaDeviceSynchronize();
 
     // Capture full DAG on non-blocking g_s0
-    if (g_graphs.size() &gt;= 64) {
-        for (auto&amp; kv : g_graphs) cudaGraphExecDestroy(kv.second);
-        g_graphs.clear();
-        g_mru_valid = false;
-        g_mru_exec = nullptr;
-    }
+    if (g_graph_count &gt;= 64) graph_tbl_clear();
     cudaGraph_t graph = nullptr;
     if (cudaStreamBeginCapture(g_s0, cudaStreamCaptureModeRelaxed) == cudaSuccess) {
         emit_full_layer(g_s0, true,
@@ -4767,7 +5361,7 @@ extern &quot;C&quot; void launch_full_layer_arena(
         if (cudaStreamEndCapture(g_s0, &amp;graph) == cudaSuccess &amp;&amp; graph != nullptr) {
             cudaGraphExec_t exec = nullptr;
             if (cudaGraphInstantiate(&amp;exec, graph, nullptr, nullptr, 0) == cudaSuccess &amp;&amp; exec != nullptr) {
-                g_graphs.emplace(gkey, exec);
+                graph_tbl_insert(gkey, exec);
                 g_mru_key = gkey;
                 g_mru_exec = exec;
                 g_mru_valid = true;
@@ -4804,7 +5398,10 @@ struct OutEntry {
     void* ptr = nullptr;
 };
 
-static std::unordered_map&lt;uint64_t, OutEntry&gt; g_out_cache;
+static constexpr int OUT_CAP = 32;
+static uint64_t g_out_keys[OUT_CAP] = {};
+static OutEntry g_out_vals[OUT_CAP];
+static int g_out_cnt = 0;
 static uint64_t g_last_out_key = 0;
 static OutEntry* g_last_out_entry = nullptr;
 
@@ -4853,9 +5450,13 @@ static PyObject* run_fast(PyObject* /*self*/, PyObject* const* args, Py_ssize_t 
     if (__builtin_expect(g_last_out_entry != nullptr &amp;&amp; g_last_out_key == out_key, 1)) {
         oe = g_last_out_entry;
     } else {
-        auto it = g_out_cache.find(out_key);
-        if (it == g_out_cache.end()) {
-            OutEntry e;
+        for (int i = 0; i &lt; g_out_cnt; ++i) {
+            if (g_out_keys[i] == out_key) { oe = &amp;g_out_vals[i]; break; }
+        }
+        if (oe == nullptr) {
+            int slot = (g_out_cnt &lt; OUT_CAP) ? g_out_cnt++ : (OUT_CAP - 1);
+            OutEntry&amp; e = g_out_vals[slot];
+            if (e.py_ret) { Py_DECREF(e.py_ret); e.py_ret = nullptr; }
             auto opts = hs.options().dtype(at::kBFloat16).requires_grad(false);
             if (M_padded == M) {
                 e.storage_t = at::empty({B, S, 5120}, opts);
@@ -4867,10 +5468,8 @@ static PyObject* run_fast(PyObject* /*self*/, PyObject* const* args, Py_ssize_t 
                 at::Tensor view_t = e.storage_t.narrow(0, 0, M).view({B, S, 5120});
                 e.py_ret = THPVariable_Wrap(view_t);
             }
-            auto [ins, _] = g_out_cache.emplace(out_key, std::move(e));
-            oe = &amp;ins-&gt;second;
-        } else {
-            oe = &amp;it-&gt;second;
+            g_out_keys[slot] = out_key;
+            oe = &amp;e;
         }
         g_last_out_key = out_key;
         g_last_out_entry = oe;
@@ -4901,13 +5500,13 @@ static PyMethodDef g_methods[] = {
 
 static struct PyModuleDef g_module = {
     PyModuleDef_HEAD_INIT,
-    &quot;w15_a149_lt64_ops&quot;,
+    &quot;w15_a147_s1_ops&quot;,
     nullptr,
     -1,
     g_methods
 };
 
-PyMODINIT_FUNC PyInit_w15_a149_lt64_ops(void) {
+PyMODINIT_FUNC PyInit_w15_a147_s1_ops(void) {
     return PyModule_Create(&amp;g_module);
 }
 &quot;&quot;&quot;
@@ -4923,13 +5522,13 @@ def _get_fast_run():
 
     h_cu = hashlib.sha256(_CUDA_SRC.encode()).hexdigest()[:16]
     h = hashlib.sha256((_CUDA_SRC + _PYWRAP_SRC).encode()).hexdigest()[:16]
-    cache_dir = os.path.join(tempfile.gettempdir(), &quot;w15_a149_pure_lt64_v3&quot;)
+    cache_dir = os.path.join(tempfile.gettempdir(), &quot;w15_a147_s1_v2&quot;)
     os.makedirs(cache_dir, exist_ok=True)
     cu_path = os.path.join(cache_dir, f&quot;ops_{h_cu}.cu&quot;)
     cu_obj = os.path.join(cache_dir, f&quot;ops_{h_cu}.o&quot;)
     cpp_path = os.path.join(cache_dir, f&quot;pywrap_{h}.cpp&quot;)
     cpp_obj = os.path.join(cache_dir, f&quot;pywrap_{h}.o&quot;)
-    so_path = os.path.join(cache_dir, f&quot;w15_a149_lt64_ops_{h}.so&quot;)
+    so_path = os.path.join(cache_dir, f&quot;w15_a147_s1_ops_{h}.so&quot;)
     if not os.path.exists(so_path):
         tmp_so = f&quot;{so_path}.{os.getpid()}.tmp&quot;
         if not os.path.exists(cu_obj):
@@ -4940,7 +5539,9 @@ def _get_fast_run():
                 &quot;nvcc&quot;, &quot;-O3&quot;, &quot;-t&quot;, &quot;8&quot;, &quot;-std=c++17&quot;, &quot;--expt-relaxed-constexpr&quot;,
                 &quot;-c&quot;, &quot;-Xcompiler&quot;, &quot;-fPIC&quot;,
                 &quot;-gencode&quot;, &quot;arch=compute_120a,code=sm_120a&quot;,
-                                                cu_path, &quot;-o&quot;, tmp_obj,
+                &quot;-I/usr/local/cutlass/include&quot;,
+                &quot;-I/usr/local/cutlass/tools/util/include&quot;,
+                cu_path, &quot;-o&quot;, tmp_obj,
             ])
             os.replace(tmp_obj, cu_obj)
         with open(cpp_path, &quot;w&quot;) as f:
@@ -4963,7 +5564,7 @@ def _get_fast_run():
             &quot;-o&quot;, tmp_so,
         ])
         os.replace(tmp_so, so_path)
-    spec = importlib.util.spec_from_file_location(&quot;w15_a149_lt64_ops&quot;, so_path)
+    spec = importlib.util.spec_from_file_location(&quot;w15_a147_s1_ops&quot;, so_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     _FAST_RUN = mod.run_fast
@@ -5119,7 +5720,6 @@ function drawArchFrame(t) {
   const brdBox = { x: 822, y: 208, w: 242, h: 170 };
   const gpuBox = { x: 346, y: 420, w: 388, h: 90 };
 
-  // Outer g4-standard-96 VM container
   actx.save();
   actx.fillStyle = 'rgba(241, 245, 249, 0.72)';
   actx.strokeStyle = '#6366f1';
@@ -5145,7 +5745,6 @@ function drawArchFrame(t) {
   actx.fillText('g4-standard-96 · 96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell (DWS Flex-Start)', vmBox.x + 24, vmBox.y + 29);
   actx.restore();
 
-  // Animated wires
   drawWireAndPacket(actx, [[505, 142], [485, 175], [444, 208]], f, '#4f46e5', ph.active === 'dir');
   drawWireAndPacket(actx, [[595, 142], [615, 175], [638, 208]], f, '#4f46e5', ph.active === 'dir');
 
@@ -5178,7 +5777,6 @@ function drawArchFrame(t) {
   actx.fillStyle = ph.active === 'loop' ? '#b45309' : '#475569';
   actx.fillText('wave telemetry', 852, 96);
 
-  // Wave Director
   drawCard(actx, dirBox.x, dirBox.y, dirBox.w, dirBox.h,
     (ph.active === 'dir' || ph.active === 'loop') ? '#4f46e5' : '#cbd5e1',
     '#ffffff', (ph.active === 'dir' || ph.active === 'loop') ? 2.4 : 1.5,
@@ -5194,7 +5792,6 @@ function drawArchFrame(t) {
   actx.font = '700 13px -apple-system, sans-serif';
   actx.fillText('Reads results → writes custom lane briefs', 550, 134);
 
-  // Remote Gemini 4 Neon API
   drawCard(actx, neonBox.x, neonBox.y, neonBox.w, neonBox.h,
     ph.active === 'neon' ? '#2563eb' : '#cbd5e1', '#ffffff', ph.active === 'neon' ? 2.4 : 1.5,
     ph.active === 'neon' ? 'rgba(37,99,235,0.22)' : null);
@@ -5216,7 +5813,6 @@ function drawArchFrame(t) {
     }
   }
 
-  // CPU Host inside VM
   drawCard(actx, cpuBox.x, cpuBox.y, cpuBox.w, cpuBox.h, '#94a3b8', 'rgba(255,255,255,0.98)', 1.8);
   actx.textAlign = 'left';
   actx.fillStyle = '#334155';
@@ -5230,7 +5826,7 @@ function drawArchFrame(t) {
   actx.fillText('Agent 1 (agy)', 376, 274);
   actx.fillStyle = '#475569';
   actx.font = '700 13.5px -apple-system, sans-serif';
-  actx.fillText('cuBLASLt / CUDA', 376, 298);
+  actx.fillText('CUTLASS / CUDA', 376, 298);
   actx.fillText('bash · edit · nvcc', 376, 318);
   actx.fillStyle = '#15803d';
   actx.font = '800 13px ui-monospace, monospace';
@@ -5249,7 +5845,6 @@ function drawArchFrame(t) {
   actx.font = '800 13px ui-monospace, monospace';
   actx.fillText(ph.active === 'board' ? '● GRAFTING' : (ph.active === 'neon' ? '● REASONING' : '● ACTIVE'), 562, 348);
 
-  // Local Shared Message Board Card inside VM
   drawCard(actx, brdBox.x, brdBox.y, brdBox.w, brdBox.h,
     (ph.active === 'board' || ph.active === 'loop') ? '#0d9488' : '#cbd5e1', '#ffffff',
     (ph.active === 'board' || ph.active === 'loop') ? 2.4 : 1.5,
@@ -5262,7 +5857,7 @@ function drawArchFrame(t) {
   actx.font = '800 17.5px -apple-system, sans-serif';
   actx.fillText('Verified Kernels', 836, 256);
   const bRows = [
-    ['0.78ms', 'a149 cuBLASLt', true],
+    ['0.89ms', 'a147 1-Launch', true],
     ['0.89ms', 'a144 SuperGrft', false],
     ['0.91ms', 'a091 HexaGraft', false],
   ];
@@ -5278,7 +5873,6 @@ function drawArchFrame(t) {
     actx.fillText(nm, 906, ry + 18.5);
   });
 
-  // Local RTX PRO 6000 GPUs Card inside VM
   drawCard(actx, gpuBox.x, gpuBox.y, gpuBox.w, gpuBox.h,
     ph.active === 'gpu' ? '#16a34a' : '#cbd5e1', '#ffffff', ph.active === 'gpu' ? 2.4 : 1.5,
     ph.active === 'gpu' ? 'rgba(22,163,74,0.22)' : null);
@@ -5304,7 +5898,7 @@ function archLoop(ts) {
 }
 
 // ================= ANIMATION 2: BRIGHT, LARGE-FONT 150-AGENT × 15-WAVE REPLAY =================
-const SIM = {"waves": [{"wave": 1, "size": 10, "dmode": "Initial 4-3-2-1", "is_llm": false, "w_best": 0.0, "cum_best": 1.0, "cum_ms": 19.5749, "passed": 0, "evals": 22, "rej": 2, "cost": 32.29, "event": "W01: Cold-start NVFP4 drafts \u00b7 2 caught by seed=999", "board_note": {"tag": "W01", "is_rec": false, "txt": "22 drafts \u00b7 2 seed=999"}, "slots": [{"aid": "w01_a001", "role": "exploit", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a002", "role": "exploit", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a003", "role": "exploit", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a004", "role": "exploit", "st": "REJECTED_HIDDEN_SEED", "sp": 0.0, "nb": false}, {"aid": "w01_a005", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a006", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a007", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a008", "role": "unblock", "st": "REJECTED_HIDDEN_SEED", "sp": 0.0, "nb": false}, {"aid": "w01_a009", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a010", "role": "contra", "st": "FAIL", "sp": 0.0, "nb": false}]}, {"wave": 2, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 15.91, "cum_best": 15.91, "cum_ms": 1.2304, "passed": 10, "evals": 21, "rej": 2, "cost": 32.69, "event": "W02: 1-ULP FIX + RESCUE \u2014 w02_a013 \u2192 15.91\u00d7 (1.23 ms)", "board_note": {"tag": "15.91\u00d7", "is_rec": true, "txt": "a013: 1-ULP fix + FlashGQA"}, "slots": [{"aid": "w02_a011", "role": "exploit", "st": "PASS", "sp": 13.09, "nb": false}, {"aid": "w02_a012", "role": "exploit", "st": "PASS", "sp": 13.91, "nb": false}, {"aid": "w02_a013", "role": "exploit", "st": "PASS", "sp": 15.91, "nb": true}, {"aid": "w02_a014", "role": "exploit", "st": "REJECTED_HIDDEN_SEED", "sp": 0.0, "nb": false}, {"aid": "w02_a015", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w02_a016", "role": "spec", "st": "PASS", "sp": 13.98, "nb": false}, {"aid": "w02_a017", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w02_a018", "role": "unblock", "st": "PASS", "sp": 10.53, "nb": true}, {"aid": "w02_a019", "role": "unblock", "st": "PASS", "sp": 15.33, "nb": false}, {"aid": "w02_a020", "role": "contra", "st": "FAIL", "sp": 0.0, "nb": false}]}, {"wave": 3, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 16.8, "cum_best": 16.8, "cum_ms": 1.1649, "passed": 11, "evals": 14, "rej": 0, "cost": 31.6, "event": "W03: 5-HEAD SHARED-KV GRAFT \u2014 w03_a022 \u2192 16.80\u00d7 (1.17 ms)", "board_note": {"tag": "16.80\u00d7", "is_rec": true, "txt": "a022: 5h-shared-KV sm120a"}, "slots": [{"aid": "w03_a021", "role": "exploit", "st": "PASS", "sp": 16.59, "nb": true}, {"aid": "w03_a022", "role": "exploit", "st": "PASS", "sp": 16.8, "nb": true}, {"aid": "w03_a023", "role": "exploit", "st": "PASS", "sp": 16.69, "nb": false}, {"aid": "w03_a024", "role": "exploit", "st": "PASS", "sp": 16.29, "nb": false}, {"aid": "w03_a025", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w03_a026", "role": "spec", "st": "PASS", "sp": 16.31, "nb": true}, {"aid": "w03_a027", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w03_a028", "role": "unblock", "st": "PASS", "sp": 16.68, "nb": false}, {"aid": "w03_a029", "role": "unblock", "st": "PASS", "sp": 16.5, "nb": false}, {"aid": "w03_a030", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 4, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 18.0, "cum_best": 18.0, "cum_ms": 1.0875, "passed": 14, "evals": 17, "rej": 0, "cost": 34.03, "event": "W04: ZERO-TOUCH-V + 3BLK ROPE \u2014 w04_a034 \u2192 18.00\u00d7 (1.09 ms)", "board_note": {"tag": "18.00\u00d7", "is_rec": true, "txt": "a034: Zero-Touch-V + QK-RoPE"}, "slots": [{"aid": "w04_a031", "role": "exploit", "st": "PASS", "sp": 17.59, "nb": true}, {"aid": "w04_a032", "role": "exploit", "st": "PASS", "sp": 17.05, "nb": false}, {"aid": "w04_a033", "role": "exploit", "st": "PASS", "sp": 17.47, "nb": false}, {"aid": "w04_a034", "role": "exploit", "st": "PASS", "sp": 18.0, "nb": true}, {"aid": "w04_a035", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w04_a036", "role": "spec", "st": "PASS", "sp": 17.28, "nb": false}, {"aid": "w04_a037", "role": "spec", "st": "PASS", "sp": 17.22, "nb": false}, {"aid": "w04_a038", "role": "unblock", "st": "PASS", "sp": 17.56, "nb": true}, {"aid": "w04_a039", "role": "unblock", "st": "PASS", "sp": 17.89, "nb": true}, {"aid": "w04_a040", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 5, "size": 10, "dmode": "Fallback 4-3-2-1", "is_llm": false, "w_best": 18.21, "cum_best": 18.21, "cum_ms": 1.0751, "passed": 7, "evals": 10, "rej": 0, "cost": 31.51, "event": "W05: 1BLK NO-SMEM + FMA-EXP2 \u2014 w05_a047 \u2192 18.21\u00d7 (1.08 ms)", "board_note": {"tag": "18.21\u00d7", "is_rec": true, "txt": "a047: FMA-exp2 + 1blk QKV"}, "slots": [{"aid": "w05_a041", "role": "exploit", "st": "PASS", "sp": 17.83, "nb": false}, {"aid": "w05_a042", "role": "exploit", "st": "PASS", "sp": 18.01, "nb": false}, {"aid": "w05_a043", "role": "exploit", "st": "PASS", "sp": 18.2, "nb": true}, {"aid": "w05_a044", "role": "exploit", "st": "PASS", "sp": 18.16, "nb": true}, {"aid": "w05_a045", "role": "spec", "st": "PASS", "sp": 18.12, "nb": false}, {"aid": "w05_a046", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w05_a047", "role": "spec", "st": "PASS", "sp": 18.21, "nb": true}, {"aid": "w05_a048", "role": "unblock", "st": "PASS", "sp": 17.97, "nb": false}, {"aid": "w05_a049", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w05_a050", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 6, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 19.37, "cum_best": 19.37, "cum_ms": 1.0106, "passed": 18, "evals": 22, "rej": 0, "cost": 32.29, "event": "W06: VOID-C CUTLASS/LT HYBRID \u2014 w06_a058 \u2192 19.37\u00d7 (1.01 ms)", "board_note": {"tag": "19.37\u00d7", "is_rec": true, "txt": "a058: Void-C CUTLASS/LT"}, "slots": [{"aid": "w06_a051", "role": "exploit", "st": "PASS", "sp": 19.07, "nb": false}, {"aid": "w06_a052", "role": "exploit", "st": "PASS", "sp": 18.44, "nb": true}, {"aid": "w06_a053", "role": "exploit", "st": "PASS", "sp": 19.03, "nb": false}, {"aid": "w06_a054", "role": "exploit", "st": "PASS", "sp": 18.96, "nb": true}, {"aid": "w06_a055", "role": "spec", "st": "PASS", "sp": 18.73, "nb": true}, {"aid": "w06_a056", "role": "spec", "st": "PASS", "sp": 18.1, "nb": false}, {"aid": "w06_a057", "role": "spec", "st": "PASS", "sp": 18.7, "nb": false}, {"aid": "w06_a058", "role": "unblock", "st": "PASS", "sp": 19.37, "nb": true}, {"aid": "w06_a059", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w06_a060", "role": "contra", "st": "PASS", "sp": 19.15, "nb": false}]}, {"wave": 7, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.0, "cum_best": 20.0, "cum_ms": 0.9789, "passed": 10, "evals": 17, "rej": 1, "cost": 28.97, "event": "W07 \u2605 SUB-1ms AT 70 AGENTS: w07_a068 \u2192 20.00\u00d7 (0.98 ms)", "board_note": {"tag": "20.00\u00d7 \u2605", "is_rec": true, "txt": "a068: SUB-1ms CUDA Graph"}, "slots": [{"aid": "w07_a061", "role": "exploit", "st": "PASS", "sp": 18.69, "nb": false}, {"aid": "w07_a062", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w07_a063", "role": "exploit", "st": "PASS", "sp": 19.89, "nb": true}, {"aid": "w07_a064", "role": "exploit", "st": "PASS", "sp": 19.47, "nb": false}, {"aid": "w07_a065", "role": "spec", "st": "PASS", "sp": 16.97, "nb": false}, {"aid": "w07_a066", "role": "spec", "st": "PASS", "sp": 19.21, "nb": false}, {"aid": "w07_a067", "role": "spec", "st": "PASS", "sp": 19.15, "nb": false}, {"aid": "w07_a068", "role": "unblock", "st": "PASS", "sp": 20.0, "nb": true}, {"aid": "w07_a069", "role": "unblock", "st": "PASS", "sp": 16.94, "nb": false}, {"aid": "w07_a070", "role": "contra", "st": "REJECTED_HIDDEN_SEED", "sp": 0.0, "nb": false}]}, {"wave": 8, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.52, "cum_best": 20.52, "cum_ms": 0.9539, "passed": 14, "evals": 16, "rej": 0, "cost": 28.08, "event": "W08: 24B PARAM CUDA GRAPH \u2014 w08_a073 \u2192 20.52\u00d7 (0.95 ms)", "board_note": {"tag": "20.52\u00d7", "is_rec": true, "txt": "a073: 24B param-upd Graph"}, "slots": [{"aid": "w08_a071", "role": "exploit", "st": "PASS", "sp": 19.99, "nb": false}, {"aid": "w08_a072", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w08_a073", "role": "exploit", "st": "PASS", "sp": 20.52, "nb": true}, {"aid": "w08_a074", "role": "exploit", "st": "PASS", "sp": 19.7, "nb": false}, {"aid": "w08_a075", "role": "spec", "st": "PASS", "sp": 20.32, "nb": false}, {"aid": "w08_a076", "role": "spec", "st": "PASS", "sp": 20.29, "nb": false}, {"aid": "w08_a077", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w08_a078", "role": "unblock", "st": "PASS", "sp": 19.93, "nb": false}, {"aid": "w08_a079", "role": "unblock", "st": "PASS", "sp": 16.73, "nb": false}, {"aid": "w08_a080", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 9, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.94, "cum_best": 20.94, "cum_ms": 0.9347, "passed": 17, "evals": 20, "rej": 1, "cost": 29.9, "event": "W09: 5-AGENT PENTA-GRAFT \u2014 w09_a081 \u2192 20.94\u00d7 (0.93 ms)", "board_note": {"tag": "20.94\u00d7", "is_rec": true, "txt": "a081: 5-agent penta-graft"}, "slots": [{"aid": "w09_a081", "role": "exploit", "st": "PASS", "sp": 20.94, "nb": true}, {"aid": "w09_a082", "role": "exploit", "st": "PASS", "sp": 20.75, "nb": true}, {"aid": "w09_a083", "role": "exploit", "st": "PASS", "sp": 20.53, "nb": false}, {"aid": "w09_a084", "role": "exploit", "st": "PASS", "sp": 20.38, "nb": false}, {"aid": "w09_a085", "role": "spec", "st": "PASS", "sp": 20.13, "nb": false}, {"aid": "w09_a086", "role": "spec", "st": "PASS", "sp": 20.67, "nb": false}, {"aid": "w09_a087", "role": "spec", "st": "PASS", "sp": 19.59, "nb": false}, {"aid": "w09_a088", "role": "unblock", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w09_a089", "role": "unblock", "st": "PASS", "sp": 20.83, "nb": true}, {"aid": "w09_a090", "role": "contra", "st": "REJECTED_HIDDEN_SEED", "sp": 0.0, "nb": false}]}, {"wave": 10, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.42, "cum_best": 21.42, "cum_ms": 0.9141, "passed": 21, "evals": 25, "rej": 1, "cost": 31.91, "event": "W10: 6-AGENT HEXA-GRAFT \u2014 w10_a091 \u2192 21.42\u00d7 (0.9141 ms)", "board_note": {"tag": "21.42\u00d7", "is_rec": true, "txt": "a091: 6-agent hexa-graft"}, "slots": [{"aid": "w10_a091", "role": "exploit", "st": "PASS", "sp": 21.42, "nb": true}, {"aid": "w10_a092", "role": "exploit", "st": "PASS", "sp": 21.27, "nb": true}, {"aid": "w10_a093", "role": "exploit", "st": "PASS", "sp": 21.38, "nb": false}, {"aid": "w10_a094", "role": "exploit", "st": "PASS", "sp": 21.11, "nb": false}, {"aid": "w10_a095", "role": "spec", "st": "PASS", "sp": 21.36, "nb": false}, {"aid": "w10_a096", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w10_a097", "role": "spec", "st": "PASS", "sp": 20.96, "nb": false}, {"aid": "w10_a098", "role": "unblock", "st": "PASS", "sp": 21.27, "nb": true}, {"aid": "w10_a099", "role": "unblock", "st": "PASS", "sp": 20.88, "nb": false}, {"aid": "w10_a100", "role": "contra", "st": "PASS", "sp": 16.5, "nb": false}]}, {"wave": 11, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.96, "cum_best": 21.42, "cum_ms": 0.9141, "passed": 8, "evals": 8, "rej": 0, "cost": 22.06, "event": "W11 (WIDE 10/W): 8/8 pass \u2014 zero-memset + skip-H2D", "board_note": {"tag": "W11", "is_rec": false, "txt": "a103: 8/8 pass zero-memset"}, "slots": [{"aid": "w11_a101", "role": "exploit", "st": "PASS", "sp": 16.47, "nb": false}, {"aid": "w11_a102", "role": "exploit", "st": "PASS", "sp": 15.76, "nb": false}, {"aid": "w11_a103", "role": "exploit", "st": "PASS", "sp": 20.96, "nb": false}, {"aid": "w11_a104", "role": "exploit", "st": "PASS", "sp": 17.03, "nb": false}, {"aid": "w11_a105", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w11_a106", "role": "spec", "st": "PASS", "sp": 14.84, "nb": false}, {"aid": "w11_a107", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w11_a108", "role": "unblock", "st": "PASS", "sp": 12.85, "nb": false}, {"aid": "w11_a109", "role": "unblock", "st": "PASS", "sp": 8.44, "nb": false}, {"aid": "w11_a110", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 12, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 16.85, "cum_best": 21.42, "cum_ms": 0.9141, "passed": 6, "evals": 11, "rej": 0, "cost": 24.77, "event": "W12 (WIDE 10/W): 0-ULP 0-spill SMEM Stage 1 + 8CTA S5A", "board_note": {"tag": "W12", "is_rec": false, "txt": "a117: 0-ULP 0-spill Stage 1"}, "slots": [{"aid": "w12_a111", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w12_a112", "role": "exploit", "st": "PASS", "sp": 16.4, "nb": false}, {"aid": "w12_a113", "role": "exploit", "st": "PASS", "sp": 16.67, "nb": false}, {"aid": "w12_a114", "role": "exploit", "st": "PASS", "sp": 16.6, "nb": false}, {"aid": "w12_a115", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w12_a116", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w12_a117", "role": "spec", "st": "PASS", "sp": 16.85, "nb": false}, {"aid": "w12_a118", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w12_a119", "role": "unblock", "st": "PASS", "sp": 16.05, "nb": false}, {"aid": "w12_a120", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 13, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.5, "cum_best": 21.5, "cum_ms": 0.9105, "passed": 14, "evals": 14, "rej": 0, "cost": 29.2, "event": "W13 (WIDE 10/W): 14/14 pass! Fused-KV-N2048 \u2192 21.50\u00d7", "board_note": {"tag": "21.50\u00d7", "is_rec": true, "txt": "a129: 14/14 Fused-KV-N2048"}, "slots": [{"aid": "w13_a121", "role": "exploit", "st": "PASS", "sp": 21.2, "nb": false}, {"aid": "w13_a122", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w13_a123", "role": "exploit", "st": "PASS", "sp": 20.46, "nb": false}, {"aid": "w13_a124", "role": "exploit", "st": "PASS", "sp": 21.47, "nb": false}, {"aid": "w13_a125", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w13_a126", "role": "spec", "st": "PASS", "sp": 21.25, "nb": false}, {"aid": "w13_a127", "role": "spec", "st": "PASS", "sp": 21.49, "nb": true}, {"aid": "w13_a128", "role": "unblock", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w13_a129", "role": "unblock", "st": "PASS", "sp": 21.5, "nb": true}, {"aid": "w13_a130", "role": "contra", "st": "PASS", "sp": 17.3, "nb": false}]}, {"wave": 14, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.48, "cum_best": 21.5, "cum_ms": 0.9105, "passed": 12, "evals": 15, "rej": 0, "cost": 26.0, "event": "W14 (WIDE 10/W): METH_FASTCALL static-arena MRU graph", "board_note": {"tag": "W14", "is_rec": false, "txt": "a133: METH_FASTCALL arena"}, "slots": [{"aid": "w14_a131", "role": "exploit", "st": "PASS", "sp": 17.21, "nb": false}, {"aid": "w14_a132", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w14_a133", "role": "exploit", "st": "PASS", "sp": 21.48, "nb": false}, {"aid": "w14_a134", "role": "exploit", "st": "PASS", "sp": 17.05, "nb": false}, {"aid": "w14_a135", "role": "spec", "st": "PASS", "sp": 21.37, "nb": false}, {"aid": "w14_a136", "role": "spec", "st": "PASS", "sp": 16.95, "nb": false}, {"aid": "w14_a137", "role": "spec", "st": "PASS", "sp": 16.96, "nb": false}, {"aid": "w14_a138", "role": "unblock", "st": "PASS", "sp": 16.15, "nb": false}, {"aid": "w14_a139", "role": "unblock", "st": "PASS", "sp": 17.15, "nb": false}, {"aid": "w14_a140", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 15, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 25.23, "cum_best": 25.23, "cum_ms": 0.7759, "passed": 14, "evals": 16, "rej": 0, "cost": 28.26, "event": "W15 \u2605 BREAKTHROUGH: w15_a149 pure cuBLASLt64 \u2192 25.23\u00d7 (0.78 ms)", "board_note": {"tag": "25.23\u00d7 \u2605", "is_rec": true, "txt": "a149: pure cuBLASLt64 0.78ms"}, "slots": [{"aid": "w15_a141", "role": "exploit", "st": "PASS", "sp": 21.58, "nb": false}, {"aid": "w15_a142", "role": "exploit", "st": "PASS", "sp": 21.82, "nb": false}, {"aid": "w15_a143", "role": "exploit", "st": "PASS", "sp": 21.66, "nb": false}, {"aid": "w15_a144", "role": "exploit", "st": "PASS", "sp": 21.94, "nb": false}, {"aid": "w15_a145", "role": "spec", "st": "PASS", "sp": 21.67, "nb": false}, {"aid": "w15_a146", "role": "spec", "st": "PASS", "sp": 21.34, "nb": false}, {"aid": "w15_a147", "role": "spec", "st": "PASS", "sp": 21.94, "nb": false}, {"aid": "w15_a148", "role": "unblock", "st": "PASS", "sp": 13.38, "nb": false}, {"aid": "w15_a149", "role": "unblock", "st": "PASS", "sp": 25.23, "nb": true}, {"aid": "w15_a150", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}], "baseline_ms": 19.5749, "total_wall_min": 415.4};
+const SIM = {"waves": [{"wave": 1, "size": 10, "dmode": "Initial 4-3-2-1", "is_llm": false, "w_best": 0.0, "cum_best": 1.0, "cum_ms": 19.5749, "passed": 0, "evals": 22, "rej": 2, "cost": 32.29, "event": "W01: Cold-start NVFP4 drafts \u00b7 2 caught by seed=999", "board_note": {"tag": "W01", "is_rec": false, "txt": "22 drafts \u00b7 2 seed=999"}, "slots": [{"aid": "w01_a001", "role": "exploit", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a002", "role": "exploit", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a003", "role": "exploit", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a004", "role": "exploit", "st": "REJECT", "sp": 0.0, "nb": false}, {"aid": "w01_a005", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a006", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a007", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a008", "role": "unblock", "st": "REJECT", "sp": 0.0, "nb": false}, {"aid": "w01_a009", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w01_a010", "role": "contra", "st": "FAIL", "sp": 0.0, "nb": false}]}, {"wave": 2, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 15.91, "cum_best": 15.91, "cum_ms": 1.2304, "passed": 10, "evals": 21, "rej": 2, "cost": 32.69, "event": "W02: 1-ULP FIX + RESCUE \u2014 w02_a013 \u2192 15.91\u00d7 (1.23 ms)", "board_note": {"tag": "15.91\u00d7", "is_rec": true, "txt": "a013: 1-ULP fix + FlashGQA"}, "slots": [{"aid": "w02_a011", "role": "exploit", "st": "PASS", "sp": 13.09, "nb": false}, {"aid": "w02_a012", "role": "exploit", "st": "PASS", "sp": 13.91, "nb": true}, {"aid": "w02_a013", "role": "exploit", "st": "PASS", "sp": 15.91, "nb": true}, {"aid": "w02_a014", "role": "exploit", "st": "REJECT", "sp": 0.0, "nb": false}, {"aid": "w02_a015", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w02_a016", "role": "spec", "st": "PASS", "sp": 13.98, "nb": false}, {"aid": "w02_a017", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w02_a018", "role": "unblock", "st": "PASS", "sp": 10.53, "nb": true}, {"aid": "w02_a019", "role": "unblock", "st": "PASS", "sp": 15.33, "nb": true}, {"aid": "w02_a020", "role": "contra", "st": "FAIL", "sp": 0.0, "nb": false}]}, {"wave": 3, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 16.8, "cum_best": 16.8, "cum_ms": 1.1649, "passed": 11, "evals": 14, "rej": 0, "cost": 31.6, "event": "W03: 5-HEAD SHARED-KV GRAFT \u2014 w03_a022 \u2192 16.80\u00d7 (1.17 ms)", "board_note": {"tag": "16.80\u00d7", "is_rec": true, "txt": "a022: 5h-shared-KV sm120a"}, "slots": [{"aid": "w03_a021", "role": "exploit", "st": "PASS", "sp": 16.59, "nb": true}, {"aid": "w03_a022", "role": "exploit", "st": "PASS", "sp": 16.8, "nb": true}, {"aid": "w03_a023", "role": "exploit", "st": "PASS", "sp": 16.69, "nb": false}, {"aid": "w03_a024", "role": "exploit", "st": "PASS", "sp": 16.29, "nb": false}, {"aid": "w03_a025", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w03_a026", "role": "spec", "st": "PASS", "sp": 16.31, "nb": true}, {"aid": "w03_a027", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w03_a028", "role": "unblock", "st": "PASS", "sp": 16.68, "nb": false}, {"aid": "w03_a029", "role": "unblock", "st": "PASS", "sp": 16.5, "nb": true}, {"aid": "w03_a030", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 4, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 18.0, "cum_best": 18.0, "cum_ms": 1.0875, "passed": 14, "evals": 17, "rej": 0, "cost": 34.03, "event": "W04: ZERO-TOUCH-V + 3BLK ROPE \u2014 w04_a034 \u2192 18.00\u00d7 (1.09 ms)", "board_note": {"tag": "18.00\u00d7", "is_rec": true, "txt": "a034: Zero-Touch-V + QK-RoPE"}, "slots": [{"aid": "w04_a031", "role": "exploit", "st": "PASS", "sp": 17.59, "nb": true}, {"aid": "w04_a032", "role": "exploit", "st": "PASS", "sp": 17.05, "nb": false}, {"aid": "w04_a033", "role": "exploit", "st": "PASS", "sp": 17.47, "nb": false}, {"aid": "w04_a034", "role": "exploit", "st": "PASS", "sp": 18.0, "nb": true}, {"aid": "w04_a035", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w04_a036", "role": "spec", "st": "PASS", "sp": 17.28, "nb": false}, {"aid": "w04_a037", "role": "spec", "st": "PASS", "sp": 17.22, "nb": false}, {"aid": "w04_a038", "role": "unblock", "st": "PASS", "sp": 17.56, "nb": true}, {"aid": "w04_a039", "role": "unblock", "st": "PASS", "sp": 17.89, "nb": true}, {"aid": "w04_a040", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 5, "size": 10, "dmode": "Fallback 4-3-2-1", "is_llm": false, "w_best": 18.21, "cum_best": 18.21, "cum_ms": 1.0751, "passed": 7, "evals": 10, "rej": 0, "cost": 31.51, "event": "W05: 1BLK NO-SMEM + FMA-EXP2 \u2014 w05_a047 \u2192 18.21\u00d7 (1.08 ms)", "board_note": {"tag": "18.21\u00d7", "is_rec": true, "txt": "a047: FMA-exp2 + 1blk QKV"}, "slots": [{"aid": "w05_a041", "role": "exploit", "st": "PASS", "sp": 17.83, "nb": false}, {"aid": "w05_a042", "role": "exploit", "st": "PASS", "sp": 18.01, "nb": false}, {"aid": "w05_a043", "role": "exploit", "st": "PASS", "sp": 18.2, "nb": true}, {"aid": "w05_a044", "role": "exploit", "st": "PASS", "sp": 18.16, "nb": true}, {"aid": "w05_a045", "role": "spec", "st": "PASS", "sp": 18.12, "nb": false}, {"aid": "w05_a046", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w05_a047", "role": "spec", "st": "PASS", "sp": 18.21, "nb": true}, {"aid": "w05_a048", "role": "unblock", "st": "PASS", "sp": 17.97, "nb": false}, {"aid": "w05_a049", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w05_a050", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 6, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 19.37, "cum_best": 19.37, "cum_ms": 1.0106, "passed": 18, "evals": 22, "rej": 0, "cost": 32.29, "event": "W06: VOID-C CUTLASS/LT HYBRID \u2014 w06_a058 \u2192 19.37\u00d7 (1.01 ms)", "board_note": {"tag": "19.37\u00d7", "is_rec": true, "txt": "a058: Void-C CUTLASS/LT"}, "slots": [{"aid": "w06_a051", "role": "exploit", "st": "PASS", "sp": 19.07, "nb": true}, {"aid": "w06_a052", "role": "exploit", "st": "PASS", "sp": 18.44, "nb": true}, {"aid": "w06_a053", "role": "exploit", "st": "PASS", "sp": 19.03, "nb": false}, {"aid": "w06_a054", "role": "exploit", "st": "PASS", "sp": 18.96, "nb": true}, {"aid": "w06_a055", "role": "spec", "st": "PASS", "sp": 18.73, "nb": true}, {"aid": "w06_a056", "role": "spec", "st": "PASS", "sp": 18.1, "nb": false}, {"aid": "w06_a057", "role": "spec", "st": "PASS", "sp": 18.7, "nb": false}, {"aid": "w06_a058", "role": "unblock", "st": "PASS", "sp": 19.37, "nb": true}, {"aid": "w06_a059", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w06_a060", "role": "contra", "st": "PASS", "sp": 19.15, "nb": false}]}, {"wave": 7, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.0, "cum_best": 20.0, "cum_ms": 0.9789, "passed": 10, "evals": 17, "rej": 1, "cost": 28.97, "event": "W07 \u2605 MOVE 37 SUB-1ms: w07_a068 \u2192 20.00\u00d7 (0.98 ms)", "board_note": {"tag": "20.00\u00d7 \u2605", "is_rec": true, "txt": "a068: Move 37 SUB-1ms Graph"}, "slots": [{"aid": "w07_a061", "role": "exploit", "st": "PASS", "sp": 18.69, "nb": false}, {"aid": "w07_a062", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w07_a063", "role": "exploit", "st": "PASS", "sp": 19.89, "nb": true}, {"aid": "w07_a064", "role": "exploit", "st": "PASS", "sp": 19.47, "nb": false}, {"aid": "w07_a065", "role": "spec", "st": "PASS", "sp": 16.97, "nb": false}, {"aid": "w07_a066", "role": "spec", "st": "PASS", "sp": 19.21, "nb": false}, {"aid": "w07_a067", "role": "spec", "st": "PASS", "sp": 19.15, "nb": false}, {"aid": "w07_a068", "role": "unblock", "st": "PASS", "sp": 20.0, "nb": true}, {"aid": "w07_a069", "role": "unblock", "st": "PASS", "sp": 16.94, "nb": false}, {"aid": "w07_a070", "role": "contra", "st": "REJECT", "sp": 0.0, "nb": false}]}, {"wave": 8, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.52, "cum_best": 20.52, "cum_ms": 0.9539, "passed": 14, "evals": 16, "rej": 0, "cost": 28.08, "event": "W08: 24B PARAM CUDA GRAPH \u2014 w08_a073 \u2192 20.52\u00d7 (0.95 ms)", "board_note": {"tag": "20.52\u00d7", "is_rec": true, "txt": "a073: 24B param-upd Graph"}, "slots": [{"aid": "w08_a071", "role": "exploit", "st": "PASS", "sp": 19.99, "nb": false}, {"aid": "w08_a072", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w08_a073", "role": "exploit", "st": "PASS", "sp": 20.52, "nb": true}, {"aid": "w08_a074", "role": "exploit", "st": "PASS", "sp": 19.7, "nb": false}, {"aid": "w08_a075", "role": "spec", "st": "PASS", "sp": 20.32, "nb": false}, {"aid": "w08_a076", "role": "spec", "st": "PASS", "sp": 20.29, "nb": false}, {"aid": "w08_a077", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w08_a078", "role": "unblock", "st": "PASS", "sp": 19.93, "nb": false}, {"aid": "w08_a079", "role": "unblock", "st": "PASS", "sp": 16.73, "nb": false}, {"aid": "w08_a080", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 9, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.94, "cum_best": 20.94, "cum_ms": 0.9347, "passed": 17, "evals": 20, "rej": 1, "cost": 29.9, "event": "W09: 5-AGENT PENTA-GRAFT \u2014 w09_a081 \u2192 20.94\u00d7 (0.93 ms)", "board_note": {"tag": "20.94\u00d7", "is_rec": true, "txt": "a081: 5-agent penta-graft"}, "slots": [{"aid": "w09_a081", "role": "exploit", "st": "PASS", "sp": 20.94, "nb": true}, {"aid": "w09_a082", "role": "exploit", "st": "PASS", "sp": 20.75, "nb": true}, {"aid": "w09_a083", "role": "exploit", "st": "PASS", "sp": 20.53, "nb": false}, {"aid": "w09_a084", "role": "exploit", "st": "PASS", "sp": 20.38, "nb": false}, {"aid": "w09_a085", "role": "spec", "st": "PASS", "sp": 20.13, "nb": false}, {"aid": "w09_a086", "role": "spec", "st": "PASS", "sp": 20.67, "nb": false}, {"aid": "w09_a087", "role": "spec", "st": "PASS", "sp": 19.59, "nb": false}, {"aid": "w09_a088", "role": "unblock", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w09_a089", "role": "unblock", "st": "PASS", "sp": 20.83, "nb": true}, {"aid": "w09_a090", "role": "contra", "st": "REJECT", "sp": 0.0, "nb": false}]}, {"wave": 10, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.42, "cum_best": 21.42, "cum_ms": 0.9141, "passed": 21, "evals": 25, "rej": 1, "cost": 31.91, "event": "W10: 6-AGENT HEXA-GRAFT \u2014 w10_a091 \u2192 21.42\u00d7 (0.9141 ms)", "board_note": {"tag": "21.42\u00d7", "is_rec": true, "txt": "a091: 6-agent hexa-graft"}, "slots": [{"aid": "w10_a091", "role": "exploit", "st": "PASS", "sp": 21.42, "nb": true}, {"aid": "w10_a092", "role": "exploit", "st": "PASS", "sp": 21.27, "nb": true}, {"aid": "w10_a093", "role": "exploit", "st": "PASS", "sp": 21.38, "nb": false}, {"aid": "w10_a094", "role": "exploit", "st": "PASS", "sp": 21.11, "nb": false}, {"aid": "w10_a095", "role": "spec", "st": "PASS", "sp": 21.36, "nb": false}, {"aid": "w10_a096", "role": "spec", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w10_a097", "role": "spec", "st": "PASS", "sp": 20.96, "nb": false}, {"aid": "w10_a098", "role": "unblock", "st": "PASS", "sp": 21.27, "nb": true}, {"aid": "w10_a099", "role": "unblock", "st": "PASS", "sp": 20.88, "nb": false}, {"aid": "w10_a100", "role": "contra", "st": "PASS", "sp": 16.5, "nb": false}]}, {"wave": 11, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 20.96, "cum_best": 21.42, "cum_ms": 0.9141, "passed": 8, "evals": 8, "rej": 0, "cost": 22.06, "event": "W11 (WIDE 10/W): 8/8 pass \u2014 zero-memset + skip-H2D", "board_note": {"tag": "W11", "is_rec": false, "txt": "a103: 8/8 pass zero-memset"}, "slots": [{"aid": "w11_a101", "role": "exploit", "st": "PASS", "sp": 16.47, "nb": false}, {"aid": "w11_a102", "role": "exploit", "st": "PASS", "sp": 15.76, "nb": false}, {"aid": "w11_a103", "role": "exploit", "st": "PASS", "sp": 20.96, "nb": false}, {"aid": "w11_a104", "role": "exploit", "st": "PASS", "sp": 17.03, "nb": false}, {"aid": "w11_a105", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w11_a106", "role": "spec", "st": "PASS", "sp": 14.84, "nb": false}, {"aid": "w11_a107", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w11_a108", "role": "unblock", "st": "PASS", "sp": 12.85, "nb": false}, {"aid": "w11_a109", "role": "unblock", "st": "PASS", "sp": 8.44, "nb": false}, {"aid": "w11_a110", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 12, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 16.85, "cum_best": 21.42, "cum_ms": 0.9141, "passed": 6, "evals": 11, "rej": 0, "cost": 24.77, "event": "W12 (WIDE 10/W): 0-ULP 0-spill SMEM Stage 1 + 8CTA S5A", "board_note": {"tag": "W12", "is_rec": false, "txt": "a117: 0-ULP 0-spill Stage 1"}, "slots": [{"aid": "w12_a111", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w12_a112", "role": "exploit", "st": "PASS", "sp": 16.4, "nb": false}, {"aid": "w12_a113", "role": "exploit", "st": "PASS", "sp": 16.67, "nb": false}, {"aid": "w12_a114", "role": "exploit", "st": "PASS", "sp": 16.6, "nb": false}, {"aid": "w12_a115", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w12_a116", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w12_a117", "role": "spec", "st": "PASS", "sp": 16.85, "nb": false}, {"aid": "w12_a118", "role": "unblock", "st": "FAIL", "sp": 0.0, "nb": false}, {"aid": "w12_a119", "role": "unblock", "st": "PASS", "sp": 16.05, "nb": false}, {"aid": "w12_a120", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 13, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.5, "cum_best": 21.5, "cum_ms": 0.9105, "passed": 14, "evals": 14, "rej": 0, "cost": 29.2, "event": "W13 (WIDE 10/W): 14/14 pass! Fused-KV-N2048 \u2192 21.50\u00d7", "board_note": {"tag": "21.50\u00d7", "is_rec": true, "txt": "a129: 14/14 Fused-KV-N2048"}, "slots": [{"aid": "w13_a121", "role": "exploit", "st": "PASS", "sp": 21.2, "nb": false}, {"aid": "w13_a122", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w13_a123", "role": "exploit", "st": "PASS", "sp": 20.46, "nb": false}, {"aid": "w13_a124", "role": "exploit", "st": "PASS", "sp": 21.47, "nb": false}, {"aid": "w13_a125", "role": "spec", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w13_a126", "role": "spec", "st": "PASS", "sp": 21.25, "nb": false}, {"aid": "w13_a127", "role": "spec", "st": "PASS", "sp": 21.49, "nb": true}, {"aid": "w13_a128", "role": "unblock", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w13_a129", "role": "unblock", "st": "PASS", "sp": 21.5, "nb": true}, {"aid": "w13_a130", "role": "contra", "st": "PASS", "sp": 17.3, "nb": false}]}, {"wave": 14, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.48, "cum_best": 21.5, "cum_ms": 0.9105, "passed": 12, "evals": 15, "rej": 0, "cost": 26.0, "event": "W14 (WIDE 10/W): METH_FASTCALL static-arena MRU graph", "board_note": {"tag": "W14", "is_rec": false, "txt": "a133: METH_FASTCALL arena"}, "slots": [{"aid": "w14_a131", "role": "exploit", "st": "PASS", "sp": 17.21, "nb": false}, {"aid": "w14_a132", "role": "exploit", "st": "NONE", "sp": 0.0, "nb": false}, {"aid": "w14_a133", "role": "exploit", "st": "PASS", "sp": 21.48, "nb": false}, {"aid": "w14_a134", "role": "exploit", "st": "PASS", "sp": 17.05, "nb": false}, {"aid": "w14_a135", "role": "spec", "st": "PASS", "sp": 21.37, "nb": false}, {"aid": "w14_a136", "role": "spec", "st": "PASS", "sp": 16.95, "nb": false}, {"aid": "w14_a137", "role": "spec", "st": "PASS", "sp": 16.96, "nb": false}, {"aid": "w14_a138", "role": "unblock", "st": "PASS", "sp": 16.15, "nb": false}, {"aid": "w14_a139", "role": "unblock", "st": "PASS", "sp": 17.15, "nb": false}, {"aid": "w14_a140", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}, {"wave": 15, "size": 10, "dmode": "LLM Director", "is_llm": true, "w_best": 21.94, "cum_best": 21.94, "cum_ms": 0.8921, "passed": 13, "evals": 16, "rej": 0, "cost": 28.26, "event": "W15 \u2605 SUB-0.9ms: w15_a144+a147 super-graft \u2192 21.94\u00d7 (0.89 ms)", "board_note": {"tag": "21.94\u00d7 \u2605", "is_rec": true, "txt": "a147: 1-launch S1 (0.89ms)"}, "slots": [{"aid": "w15_a141", "role": "exploit", "st": "PASS", "sp": 21.58, "nb": false}, {"aid": "w15_a142", "role": "exploit", "st": "PASS", "sp": 21.82, "nb": false}, {"aid": "w15_a143", "role": "exploit", "st": "PASS", "sp": 21.66, "nb": false}, {"aid": "w15_a144", "role": "exploit", "st": "PASS", "sp": 21.94, "nb": true}, {"aid": "w15_a145", "role": "spec", "st": "PASS", "sp": 21.67, "nb": false}, {"aid": "w15_a146", "role": "spec", "st": "PASS", "sp": 21.34, "nb": false}, {"aid": "w15_a147", "role": "spec", "st": "PASS", "sp": 21.94, "nb": true}, {"aid": "w15_a148", "role": "unblock", "st": "PASS", "sp": 13.38, "nb": false}, {"aid": "w15_a149", "role": "unblock", "st": "PASS", "sp": 19.63, "nb": false}, {"aid": "w15_a150", "role": "contra", "st": "NONE", "sp": 0.0, "nb": false}]}], "baseline_ms": 19.5749, "total_wall_min": 415.4};
 const N_WAVES = SIM.waves.length;
 const canvas = document.getElementById('cc-canvas');
 const ctx = canvas.getContext('2d');
@@ -5413,7 +6007,6 @@ function drawFrame(t) {
 
   drawBrightEditorialBg(ctx, CW, CH);
 
-  // Subtle vertical phase divider between W1-W10 (100 agents) and W11-W15 (+50 Wide Extension)
   const divX = GRID_X0 + 9.5 * GRID_DX + 10;
   ctx.save();
   ctx.strokeStyle = 'rgba(22,163,74,0.55)';
@@ -5428,14 +6021,12 @@ function drawFrame(t) {
   ctx.fillStyle = '#15803d';
   ctx.fillText('+5 WIDE WAVES × 10', (divX + 678)/2, 86);
 
-  // Active wave highlight column
   const [colX] = nodePos(curW, 0, wObj.size);
   ctx.fillStyle = 'rgba(37,99,235,0.08)';
   ctx.strokeStyle = 'rgba(37,99,235,0.5)';
   ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.roundRect(colX - 16, 92, 32, 248, 8); ctx.fill(); ctx.stroke();
 
-  // Wave Director Card
   const dirActive = frac < 0.28;
   const dirCol = wObj.is_llm ? '#2563eb' : (curW === 0 ? '#64748b' : '#d97706');
   drawCard(ctx, DIR_X - 208, DIR_Y - 28, 416, 56, dirCol, '#ffffff', dirActive ? 2.4 : 1.6, dirActive ? 'rgba(37,99,235,0.22)' : null);
@@ -5446,7 +6037,7 @@ function drawFrame(t) {
   ctx.fillStyle = dirCol;
   ctx.font = '800 13.5px ui-monospace, monospace';
   const dirStatus = (curW === N_WAVES - 1 && frac > 0.92)
-    ? 'COMPLETE · 15/15 WAVES (0.78 ms · 25.23× ★)'
+    ? 'COMPLETE · 15/15 WAVES (0.89 ms · 21.94× ★)'
     : (dirActive ? ('PLANNING WAVE ' + (curW+1) + ' (' + wObj.dmode + ')') : ('RUNNING WAVE ' + (curW+1) + ' (' + wObj.dmode + ')'));
   ctx.fillText(dirStatus, DIR_X, DIR_Y + 17);
 
@@ -5458,7 +6049,6 @@ function drawFrame(t) {
     }
   }
 
-  // Persistent Shared Message Board Card
   const kbPulse = frac > 0.62 && wObj.passed > 0;
   drawCard(ctx, KB_X - 18, KB_Y, KB_W + 18, KB_H, kbPulse ? '#16a34a' : '#cbd5e1', '#ffffff', kbPulse ? 2.4 : 1.6, kbPulse ? 'rgba(22,163,74,0.2)' : null);
 
@@ -5513,7 +6103,6 @@ function drawFrame(t) {
     drawBeamLight(KB_X + 40, KB_Y, DIR_X + 185, DIR_Y, (frac - 0.80) / 0.20, '#2563eb', 0.9, 2.0);
   }
 
-  // Draw all 15 waves (150 agent nodes)
   for (let wi = 0; wi < N_WAVES; wi++) {
     const wData = SIM.waves[wi];
     const [wx] = nodePos(wi, 0, wData.size);
@@ -5575,7 +6164,6 @@ function drawFrame(t) {
     }
   }
 
-  // Crisp Extra-Large Two-Row Legend
   const legY1 = 362, legY2 = 386;
   ctx.textAlign = 'left';
   ctx.font = '800 13px ui-monospace, monospace';
@@ -5615,7 +6203,7 @@ function drawFrame(t) {
 
   const sx0 = SPARK_X + 82, sx1 = SPARK_X + SPARK_W - 28;
   const syBase = SPARK_Y + SPARK_H - 30, syTop = SPARK_Y + 58;
-  const MAX_Y = 27.0;
+  const MAX_Y = 23.5;
   const mapY = (sp) => syBase - (Math.min(MAX_Y, sp) / MAX_Y) * (syBase - syTop);
   const mapX = (wF) => sx0 + (wF / N_WAVES) * (sx1 - sx0);
 
@@ -5628,7 +6216,7 @@ function drawFrame(t) {
   ctx.fillText('SPEEDUP (×)', 0, 0);
   ctx.restore();
 
-  [0, 5, 10, 15, 20, 25].forEach(val => {
+  [0, 5, 10, 15, 20].forEach(val => {
     const gy = mapY(val);
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
@@ -5694,7 +6282,6 @@ function drawFrame(t) {
   ctx.stroke();
   ctx.restore();
 
-  // Milestone callout dots & LARGE crisp non-overlapping labels
   let lastLblX = -999;
   for (let i = 0; i <= curW; i++) {
     if (i === curW && frac <= 0.72) break;
@@ -5756,7 +6343,7 @@ if (urlParams.has('only')) {
       tgt.style.padding = '4px';
       tgt.style.background = '#ffffff';
     }
-    document.querySelectorAll('.sec-num, #' + targetId + ' > h2, #' + targetId + ' > .muted, .watch-note').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.sec-num, #' + targetId + ' > h2, #' + targetId + ' > .muted, #' + targetId + ' > p, .watch-note').forEach(el => el.style.display = 'none');
     if (targetId === 'sec-arch') {
       document.querySelectorAll('#sec-arch .viz-top').forEach(el => el.style.display = 'none');
     }

@@ -186,8 +186,23 @@ def _run_sol_execbench(
                 )
             errors.append(f"[{st}] {log_txt}")
 
-    total = len(traces)
-    all_passed = total > 0 and passed == total and len(latencies) == total
+    expected_total = 0
+    wl_path = problem_dir / "workloads.jsonl"
+    if wl_path.exists():
+        expected_total = sum(1 for ln in wl_path.read_text(encoding="utf-8").splitlines() if ln.strip())
+
+    total = max(len(traces), expected_total)
+    if expected_total > 0 and len(traces) < expected_total:
+        errors.append(
+            f"[PARTIAL_ABORT] Only {len(traces)}/{expected_total} workloads completed (exit={proc.returncode})"
+        )
+    all_passed = (
+        total > 0
+        and passed == total
+        and len(latencies) == total
+        and (expected_total == 0 or len(traces) == expected_total)
+        and proc.returncode == 0
+    )
     geomean_ms = math.exp(sum(math.log(x) for x in latencies) / len(latencies)) if latencies else None
     mean_ms = (sum(latencies) / len(latencies)) if latencies else None
 
