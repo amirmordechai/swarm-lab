@@ -1,7 +1,7 @@
 # One Research Agent vs. 150: When Agent Swarms Scale — and When They Collapse
 ### Breaking 0.90 ms (21.9×) on NVIDIA Speed-of-Light ExecBench
 
-> **Live Interactive Report & Thinking Traces:** [Open Interactive Report](https://amirmordechai.github.io/swarm-lab/) (click **"Inspect All 7 Run Reports"** inside for every learning curve & thinking trace) · **Target Benchmark:** [NVIDIA SOL-ExecBench Kernel #206](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200)
+> **Live Report & Thinking Trace Explorer:** [Open All 7 Run Reports & Thinking Traces](https://amirmordechai.github.io/swarm-lab/) · **Target Benchmark:** [NVIDIA SOL-ExecBench Kernel #206](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200)
 
 Autonomous research swarms are unlocking real breakthroughs by pairing AI agents with fast, objective verification: the faster you can test an idea, the more shots on goal the swarm gets — and the faster discoveries compound. We put that to the test on **NVIDIA SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line Qwen3-14B NVFP4 fused decoder layer). Across 7 experiments, we ran **217 Gemini 4 Neon agents** (powered by **Google Antigravity CLI (`agy`)**), scaling from **1 agent to 150 across 15 adaptive waves** on a single `g4-standard-96` VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — slashing runtime from **19.57 ms to 0.89 ms (21.9× faster)** across all 16/16 workloads, with full code, interactive reports, and thinking traces included.
 
