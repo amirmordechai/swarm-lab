@@ -1,9 +1,9 @@
 # One Research Agent vs. 150: When Agent Swarms Scale — and When They Collapse
-### Breaking 0.90 ms (21.94×) on SOL-ExecBench (RTX PRO 6000)
+### Breaking 0.90 ms (21.9×) on NVIDIA Speed-of-Light ExecBench
 
 > **Interactive Report & Traces:** Open [`docs/index.html`](docs/index.html) locally (or view all 7 per-experiment reports in [`docs/reports/`](docs/reports/)) · **Target Benchmark:** [NVIDIA SOL-ExecBench Kernel #206](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/206/B200)
 
-We scaled autonomous research agents (**Google Antigravity CLI (`agy`)** + **`Gemini 4 Neon`**) from **1 solo agent** to **150 agents across 15 adaptive waves** on NVIDIA **SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line Qwen3-14B NVFP4 fused decoder layer) on a **`g4-standard-96`** VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — cutting kernel latency from **19.5749 ms → 0.8921 ms (21.94×)** across all 16/16 workloads.
+Autonomous research swarms are unlocking real breakthroughs by pairing AI agents with fast, objective verification: the faster you can test an idea, the more shots on goal the swarm gets — and the faster discoveries compound. We put that to the test on **NVIDIA SOL-ExecBench** (`Quant/030_nvfp4_fused_decoder_layer_pre_norm_attention`, 524-line Qwen3-14B NVFP4 fused decoder layer), scaling **Google Antigravity CLI (`agy`)** + **Gemini 4 Neon** from **1 agent to 150 across 15 adaptive waves** on a single `g4-standard-96` VM (96 vCPUs + 2× NVIDIA RTX PRO 6000 Blackwell) — slashing runtime from **19.57 ms to 0.89 ms (21.9× faster)** across all 16/16 workloads.
 
 ![150-Agent × 15-Wave Replay](docs/assets/04_swarm_150_waves.gif)
 
